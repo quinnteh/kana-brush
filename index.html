@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f6f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181d1b" media="(prefers-color-scheme: dark)">
+<title>Kana Brush — Hiragana writing practice</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&display=swap');
+:root{color-scheme:light dark;--bg:#f8f6f0;--paper:#fffdf8;--ink:#252f2b;--muted:#67716a;--line:#dcded3;--accent:#285c4b;--on-accent:#fff;--soft:#e8efe7;--red:#b14c4e;--red-soft:#fae9e5;--guide:#c9cec3;--shadow:0 8px 24px #273b2910;--kana:'Noto Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic',Meiryo,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#181d1b;--paper:#202824;--ink:#edf1e9;--muted:#a6b3a9;--line:#3b4941;--accent:#a8d7bb;--on-accent:#172d22;--soft:#2a3c32;--red:#f29191;--red-soft:#422b2b;--guide:#48594e;--shadow:none}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-tap-highlight-color:transparent}button,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:disabled{opacity:.4;cursor:default}button,select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--paper)}button{padding:10px 14px;font-weight:650}button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}button.secondary{background:var(--soft);border-color:transparent;color:var(--accent)}[hidden]{display:none!important}.shell{max-width:500px;margin:auto;padding:0 18px max(26px,env(safe-area-inset-bottom))}.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}.top-inner{max-width:500px;margin:auto;padding:12px 18px 0}.brand{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.brand-name{font-weight:760;font-size:20px;letter-spacing:-.7px;display:flex;align-items:center;gap:9px}.brand-icon{width:29px;height:29px;color:var(--accent)}.brand-sub{font-family:var(--kana);font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tabs button{background:transparent;border:0;border-radius:0;border-bottom:3px solid transparent;color:var(--muted);padding:10px 4px 11px;min-height:44px}.tabs button[aria-selected=true]{border-color:var(--accent);color:var(--accent)}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}.set-picker{display:flex;align-items:center;gap:7px;min-width:0}.set-picker label{color:var(--muted);font-size:12px;font-weight:650}.set-picker select{font-size:13px;font-weight:650;padding:8px 9px;min-height:40px;max-width:170px}.score{text-align:right;white-space:nowrap}.score strong{font-size:19px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}.score small{display:block;color:var(--muted);font-size:11px;line-height:1.1}.prompt{text-align:center;padding:13px 0 12px}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:650}.romaji{font-size:clamp(54px,15vw,78px);font-weight:700;letter-spacing:-.065em;line-height:1.02;margin:3px 0 4px}.prompt p{font-size:13px;color:var(--muted);margin:0}.drawing{position:relative;width:100%;max-width:360px;aspect-ratio:1;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;isolation:isolate}.guides,.ink,.reference{position:absolute;inset:0;width:100%;height:100%}.guides{pointer-events:none}.guides line{stroke:var(--guide);stroke-width:.45;stroke-dasharray:2 2}.ink{touch-action:none;cursor:crosshair;z-index:1}.reference{pointer-events:none;z-index:2;color:var(--red);opacity:.52}.reference path{fill:none;stroke:currentColor;stroke-width:3.7;stroke-linecap:round;stroke-linejoin:round}.drawing.locked .ink{cursor:default;opacity:.67}.canvas-caption{display:flex;justify-content:space-between;max-width:360px;margin:7px auto 0;color:var(--muted);font-size:11px}.actions{max-width:360px;margin:12px auto 0;display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:8px}.actions button{display:flex;justify-content:center;align-items:center;gap:6px;font-size:14px;padding:10px 7px}.actions svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.result{max-width:360px;margin:12px auto 0;padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--paper)}.result-top{display:flex;align-items:center;gap:11px}.answer-kana{font-family:var(--kana);font-size:39px;line-height:1.3;min-width:49px;text-align:center;color:var(--red)}.result-title{font-size:15px;font-weight:750}.result-tip{font-size:13px;color:var(--muted);margin:2px 0 0}.grade{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.grade button{font-size:14px}.grade button.suggest-yes{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}.grade button.suggest-no{background:var(--red-soft);color:var(--red);border:1px solid var(--red)}.grade-note{font-size:11px;color:var(--muted);text-align:center;margin:8px 0 0}.foot{max-width:360px;margin:15px auto 0;display:flex;align-items:center;justify-content:space-between;gap:8px}.foot small{font-size:11px;color:var(--muted)}.reset{border:0;background:transparent;min-height:44px;padding:4px 0 4px 8px;font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}.reset.armed{color:var(--red)}.sheet-intro{padding:23px 0 15px}.sheet-intro h1{font-size:26px;letter-spacing:-.7px;margin:0 0 4px}.sheet-intro p{font-size:14px;color:var(--muted);margin:0}.sheet-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.col-head{text-align:center;color:var(--muted);font-size:12px;font-weight:700;padding:0 0 3px}.kana-cell{min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;background:var(--paper);border:1px solid var(--line)}.kana-cell .char{font-family:var(--kana);font-weight:400;font-size:30px;line-height:1.2}.kana-cell .reading{font-size:12px;color:var(--muted);margin-top:4px}.sheet-note{font-size:12px;color:var(--muted);margin:14px 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:360px){.shell,.top-inner{padding-left:12px;padding-right:12px}.sheet-grid{gap:5px}.kana-cell .char{font-size:26px}.brand-sub{font-size:10px}.set-picker label{display:none}}@media(min-width:600px){.prompt{padding:17px 0 16px}}
+.tally{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;text-align:center;line-height:1.3;margin-top:3px}
+.set-label{font-size:12px;font-weight:650;color:var(--muted)}
+.set-menu{position:relative;min-width:0;max-width:225px}
+.set-menu summary{list-style:none;cursor:pointer;display:flex;gap:8px;align-items:center;min-height:44px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-size:13px;font-weight:650;white-space:nowrap}
+.set-menu summary::-webkit-details-marker{display:none}
+.set-menu summary::after{content:'⌄';margin-left:auto;color:var(--muted)}
+.set-menu summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.set-options{position:absolute;top:calc(100% + 6px);left:0;z-index:12;width:240px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);padding:8px;border-radius:14px}
+.set-options label{display:flex;align-items:center;gap:9px;min-height:44px;padding:6px 8px;border-radius:8px;font-size:13px;cursor:pointer;color:var(--ink);font-weight:600}
+.set-options label:hover{background:var(--soft)}
+.set-options label:has(input:disabled){opacity:.62}
+.set-options label span{flex:1;display:flex;justify-content:space-between;gap:4px;align-items:center}
+.set-options label small{font-size:11px;color:var(--muted)}
+.set-options input{width:19px;height:19px;accent-color:var(--accent);flex:none}
+.set-options button{width:100%;margin-top:5px;font-size:13px}
+.sheet-group{margin:22px 0 0}.sheet-group:first-child{margin-top:0}.sheet-group h2{font-size:17px;margin:0 0 3px}.sheet-group p{font-size:12px;color:var(--muted);margin:0 0 12px}
+.sheet-grid.yoon{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sheet-grid.yoon .kana-cell .char{font-size:29px}
+.kana-cell{min-height:79px}
+@media(max-width:360px){.set-label{display:none}}
+.sheet-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:-8px;margin-bottom:2px}
+.sheet-top .reset{min-height:44px}
+.tab-bar{background:var(--bg);border-bottom:1px solid var(--line)}
+.tab-bar .tabs{max-width:500px;margin:auto;padding:0 18px}
+@media(max-width:360px){.tab-bar .tabs{padding:0 12px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner"><div class="brand"><div class="brand-name"><svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor" opacity=".13"/><path d="M8 23c5-1 7-6 9-11l3-6 5 3-4 6c-4 5-7 8-13 8Z" fill="currentColor"/><path d="M6 26c7 1 14 0 20-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Kana Brush</div><div class="brand-sub">ひらがな · 104</div></div></div></header><div class="tab-bar"><nav class="tabs" role="tablist" aria-label="Kana Brush"><button id="practiceTab" role="tab" aria-selected="true" aria-controls="practice">Practise</button><button id="sheetTab" role="tab" aria-selected="false" aria-controls="sheet" tabindex="-1">Cheat sheet</button></nav></div>
+<main class="shell">
+<section id="practice" role="tabpanel" aria-labelledby="practiceTab">
+<div class="toolbar"><div class="set-picker"><span class="set-label">Sets</span><details class="set-menu" id="setMenu"><summary id="setSummary" aria-label="Choose practice sets">Basic (46)</summary><div class="set-options" role="group" aria-label="Practice sets"><label><input type="checkbox" value="basic" checked><span>Basic hiragana <small>46</small></span></label><label><input type="checkbox" value="dakuon"><span>Dakuon (濁音) <small>20</small></span></label><label><input type="checkbox" value="handakuon"><span>Handakuon (半濁音) <small>5</small></span></label><label><input type="checkbox" value="yoon"><span>Yōon (拗音) <small>33</small></span></label><button id="setsDone" type="button" class="secondary">Done</button></div></details></div><div class="score" aria-live="polite"><strong id="score">0 / 0</strong><small>correct this visit</small></div></div>
+<div id="complete" class="result" hidden><div class="result-title" role="status">Practice set complete!</div><p class="result-tip">Every character in the selected sets has passed both checks. Choose more sets, reload to keep this session’s results, or restart to undo them.</p></div><div id="exercise"><div class="prompt"><div class="eyebrow">Write in hiragana</div><div id="romaji" class="romaji" aria-live="polite">a</div><p id="promptHint">Draw the character from memory.</p></div>
+<div class="drawing" id="drawing"><svg class="guides" viewBox="0 0 100 100" aria-hidden="true"><line x1="50" y1="0" x2="50" y2="100"/><line x1="0" y1="50" x2="100" y2="50"/></svg><canvas id="ink" class="ink" aria-label="Drawing canvas. Use a finger, stylus or mouse to write the hiragana."></canvas><svg id="reference" class="reference" viewBox="0 0 100 100" aria-hidden="true" hidden></svg></div>
+<div class="canvas-caption"><span id="strokeCount">0 strokes</span><span id="canvasHint">Draw with your finger or mouse</span></div>
+<div class="actions" id="drawActions"><button id="undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5-5 5 5 5M4 10h10a5 5 0 0 1 0 10h-3"/></svg>Undo</button><button id="clear" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 15 9-10a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3l-8 8H8l-4-4Z M9 10l8 8 M12 20h8"/></svg>Clear</button><button id="check" class="primary">Check <span aria-hidden="true">✓</span></button></div>
+<div id="result" class="result" hidden><div class="result-top"><div class="answer-kana" id="answerKana" lang="ja"></div><div><div id="resultTitle" class="result-title" role="status"></div><p class="result-tip" id="resultTip"></p></div></div><div class="grade"><button id="got">Got it</button><button id="missed">Missed it</button></div><p class="grade-note" id="gradeNote">Your judgement is final.</p></div>
+</div><div class="foot"><small id="storageNote">Shape only · no stroke order</small><button class="reset" id="restart">Restart session</button></div>
+</section>
+<section id="sheet" role="tabpanel" aria-labelledby="sheetTab" hidden><div class="sheet-intro"><div class="sheet-top"><div class="eyebrow">Reference</div><button class="reset" id="reset">Reset progress</button></div><h1>Hiragana reference</h1><p>104 sounds and combinations. Tallies show correct / attempts across visits.</p></div><div id="sheetGrid"></div><p class="sheet-note">Printed and handwritten forms can differ slightly, especially き and さ.</p></section>
+<div id="announcement" class="sr-only" aria-live="polite"></div></main>
+<script>
+'use strict';
+// Original, simplified centre-line models of ordinary handwritten hiragana.
+// Coordinates are in a 100 x 100 writing square. Each path is a single pen stroke.
+const DATA=[
+['a','あ','M24 30 Q48 29 73 24|M48 13 Q35 48 44 76|M66 40 C65 55 49 76 30 80 C12 82 15 60 34 49 C61 32 87 49 84 67 Q81 82 64 88','Keep the top cross and the loop around the middle stroke.'],
+['i','い','M24 27 C19 43 21 67 31 75 Q36 77 43 61|M68 29 Q82 43 83 63','Keep the two strokes separate, with the longer curve on the left.'],
+['u','う','M40 18 Q53 23 64 23|M25 44 C57 29 78 38 70 61 Q64 78 42 88','Keep the small top stroke above the broad lower curve.'],
+['e','え','M39 17 Q51 23 62 23|M24 40 Q45 39 69 32 L37 68 Q51 56 57 64 C63 72 50 83 65 83 L83 80','Keep the top dash separate and finish the lower zigzag with a rightward tail.'],
+['o','お','M21 32 Q43 32 61 25|M43 15 L42 68 C42 84 25 84 23 74 C19 59 47 44 66 46 C90 47 89 77 68 82|M73 27 Q82 32 88 42','Include the small right-hand dash beside the large loop.'],
+['ka','か','M19 36 Q35 32 51 31 C65 31 58 61 52 73 Q48 79 40 72|M41 15 Q36 48 20 78|M71 30 Q83 42 88 58','Keep the detached right stroke beside the hooked left part.'],
+['ki','き','M21 30 Q47 29 74 23|M18 46 Q48 44 79 37|M45 14 Q51 42 67 58|M28 65 C18 82 47 87 68 84','Use two crossbars, a descending stroke, and a separate lower curve.'],
+['ku','く','M66 16 L35 44 Q28 50 36 57 L67 84','Make one angled curve, opening toward the right.'],
+['ke','け','M22 21 Q13 51 24 75 L30 62|M44 38 Q65 37 84 31|M65 15 C69 43 72 70 50 87','Keep the left stroke apart from the cross and long right-hand curve.'],
+['ko','こ','M23 33 Q48 26 73 31 L67 36|M23 61 C15 77 48 82 77 76','Keep the two horizontal curves separate, with a wide lower sweep.'],
+['sa','さ','M21 32 Q49 31 77 24|M43 14 Q50 40 66 53|M28 60 C17 77 44 84 66 82','Use one crossbar, one descending stroke, and a separate lower curve.'],
+['shi','し','M38 15 C37 39 28 67 42 77 Q59 93 82 65','Make a single long downward curve that turns up toward the right.'],
+['su','す','M15 33 Q49 33 87 28|M54 12 L55 52 C54 67 37 65 36 53 C35 40 56 38 61 53 Q68 71 47 88','Let the descending stroke make a small loop before sweeping down left.'],
+['se','せ','M14 42 Q52 36 87 34|M66 14 L64 58 Q61 66 51 57|M33 23 L34 68 Q34 82 75 77','Keep both vertical strokes crossing the long horizontal line.'],
+['so','そ','M30 20 Q46 22 67 17 L39 43 Q63 38 81 39 C48 49 43 66 60 78 Q66 82 78 84','Keep the angled top and the lower open curve in the same overall shape.',['M28 18 L36 28|M66 17 L39 43 Q63 38 81 39 C48 49 43 66 60 78 Q66 82 78 84']],
+['ta','た','M16 32 Q39 33 57 26|M39 14 Q32 51 18 80|M54 45 Q70 41 83 44|M55 65 C46 80 69 83 85 79','Keep the two short right-side strokes separate from the left cross.'],
+['chi','ち','M20 34 Q47 34 77 26|M47 13 Q43 37 33 53 C61 34 87 54 73 71 Q62 83 42 85','Start with a crossbar and finish with a broad open curve on the right.'],
+['tsu','つ','M17 40 C44 27 77 25 81 47 Q87 68 49 79','Use one broad arch that sweeps down and back left.'],
+['te','て','M16 32 L81 23 C59 37 44 50 45 65 Q46 78 71 84','Make a long top line and an open curve that ends on the right.'],
+['to','と','M33 17 Q37 35 46 47|M74 32 C52 42 20 56 25 70 Q30 86 78 80','Place the short descending stroke above the open lower bowl.'],
+['na','な','M16 32 Q37 33 54 26|M40 15 Q33 43 19 61|M65 25 Q79 30 85 39|M65 45 C63 57 70 75 55 80 C42 87 33 77 40 68 Q52 57 82 75','Keep the detached upper-right dash and the little loop at the bottom.'],
+['ni','に','M23 19 Q14 49 24 77 L30 64|M47 34 Q64 29 81 32|M46 60 Q38 78 82 76','Keep the left vertical apart from the two right-hand strokes.'],
+['nu','ぬ','M24 26 Q29 52 50 72|M63 14 C61 39 52 63 32 76 C11 85 11 55 32 40 C55 24 83 37 84 59 C85 74 73 85 65 76 C56 66 71 62 86 81','Finish with the small closed loop at the lower right, unlike め.'],
+['ne','ね','M31 15 L28 86|M16 37 Q37 31 45 25 L19 63 C37 43 69 16 78 44 C84 63 70 86 58 76 C47 65 65 61 86 81','Make the left cross and a small loop at the lower right, unlike れ or わ.'],
+['no','の','M51 31 C48 56 36 79 24 68 C10 53 27 30 49 25 C77 18 90 43 79 63 Q74 77 61 83','Make one continuous inward-to-outward oval with an open lower-right finish.'],
+['ha','は','M22 18 Q13 49 24 76 L30 63|M44 37 Q65 36 83 30|M65 14 L66 65 C68 84 43 86 43 73 C43 62 59 60 83 77','Use one crossbar on the right and finish its vertical with a loop.'],
+['hi','ひ','M17 31 Q31 30 44 22 C25 40 19 65 34 77 C49 90 66 73 66 51 L62 24 Q73 43 85 51','Make one broad U-shaped stroke with its two ends at the top.'],
+['fu','ふ','M40 16 Q53 20 61 26|M49 36 C63 47 70 62 58 73 Q51 79 42 72|M27 50 Q22 64 13 71|M74 49 Q84 58 89 70','Include the top dash, central hook and two separate side strokes.'],
+['he','へ','M15 57 L42 30 Q47 25 53 31 L86 62','Make one shallow mountain shape, with a longer right slope.'],
+['ho','ほ','M21 17 Q13 50 23 76 L29 64|M45 25 Q65 24 82 20|M44 43 Q65 42 84 37|M65 22 L66 65 C69 84 43 86 43 73 C43 62 60 61 83 77','Use two right-hand crossbars, not the single bar of は.'],
+['ma','ま','M20 29 Q48 28 78 23|M21 46 Q48 45 75 39|M51 13 L52 68 C53 82 29 85 26 74 C22 61 47 58 78 80','Keep the two bars crossed by a central stroke that ends in a loop.'],
+['mi','み','M23 24 L49 21 C43 43 36 72 23 76 C9 78 12 59 26 52 C40 45 65 51 84 65|M72 36 Q70 66 55 85','Keep the long first stroke looped on the left, crossed by the descending right stroke.'],
+['mu','む','M16 33 Q36 33 56 26|M41 14 L39 62 C36 75 22 68 23 56 C24 44 42 42 42 55 C42 70 30 77 55 81 Q73 84 79 71|M72 30 Q84 34 88 45','Include the small left loop, long lower sweep, and separate upper-right dash.'],
+['me','め','M24 26 Q28 53 49 72|M63 14 C60 40 52 64 32 76 C12 86 11 54 33 40 C57 25 85 38 83 63 Q80 78 67 84','Leave the lower right open, without the small final loop of ぬ.'],
+['mo','も','M47 13 C43 34 29 61 37 74 C47 91 77 80 77 62|M19 34 Q42 36 63 29|M17 49 Q40 51 61 44','Make two horizontal bars across the long curved stroke.'],
+['ya','や','M17 40 C36 34 61 21 75 28 C91 35 79 55 64 52|M54 14 L60 29|M29 21 Q41 48 53 85','Keep the small top dash separate and the long diagonal descending through the middle.'],
+['yu','ゆ','M19 28 L19 66 C30 49 49 30 68 30 C91 30 92 57 72 66 Q56 72 44 63|M57 14 C60 43 65 70 43 87','Make the rounded main stroke and let the long central stroke cross its lower edge.'],
+['yo','よ','M52 13 L53 66 C52 84 29 86 25 73 C20 61 47 58 78 79|M53 34 Q67 34 78 28','Keep one rightward crossbar and a loop at the bottom of the vertical.'],
+['ra','ら','M41 17 Q52 24 65 26|M34 35 L27 58 C44 45 77 42 79 60 Q80 77 46 85','Keep the top dash separate from the open curved lower stroke.'],
+['ri','り','M30 18 Q24 39 31 55 L39 44|M66 14 C72 43 68 71 45 86','Make a short left stroke and a longer right stroke that curves down left.'],
+['ru','る','M24 25 L69 19 L39 48 C61 36 86 48 81 66 C77 81 48 87 43 75 C38 63 55 60 65 78','Include the small closed loop at the bottom, unlike ろ.'],
+['re','れ','M31 15 L28 86|M16 37 Q36 32 45 25 L18 63 C36 44 65 16 72 40 L67 67 Q64 83 86 77','Finish with an open rightward tail, not the loop of ね.'],
+['ro','ろ','M24 25 L69 19 L39 48 C62 36 86 48 81 67 Q75 81 51 86','Finish with a broad open curve, without the bottom loop of る.'],
+['wa','わ','M31 15 L28 86|M16 37 Q37 31 45 25 L19 63 C38 43 66 25 79 45 C91 64 75 77 57 81','Make the left cross and a broad open right-hand bowl, unlike ね.'],
+['wo','を','M19 27 Q43 28 74 21|M47 13 Q40 38 25 48 C47 35 63 39 61 64|M82 39 C61 49 29 61 35 76 Q41 88 77 81','Use three strokes: the top bar, the small central bend, and the sweeping lower bowl.'],
+['n','ん','M51 15 L23 75 C39 49 55 50 54 68 C52 91 76 85 85 59','Make one continuous stroke with a long descent and a rising right-hand finish.']
+];
+// Extend the original stroke models with dakuten, handakuten and small ya/yu/yo.
+// All coordinates remain in the same 100×100 drawing area.
+const GROUPS=[
+ {id:'basic',label:'Basic',title:'Basic hiragana (46)',description:'The 46 unmodified kana, in a–i–u–e–o order.'},
+ {id:'dakuon',label:'Dakuon',title:'Dakuon · 濁音 (20)',description:'Voiced sounds marked with dakuten (゛). Di and du distinguish ぢ and づ from じ (ji) and ず (zu).'},
+ {id:'handakuon',label:'Handakuon',title:'Handakuon · 半濁音 (5)',description:'P sounds marked with handakuten (゜).'},
+ {id:'yoon',label:'Yōon',title:'Yōon · 拗音 (33)',description:'An i-row kana followed by small ゃ, ゅ or ょ.'}
+];
+const groupOf=DATA.map(()=> 'basic');
+const byKana=ch=>DATA.find(d=>d[1]===ch);
+const variants=d=>[d[2],...(d[4]||[])];
+// The base SVG path data uses absolute M/L/Q/C coordinates only.
+function transformPath(path,k,dx,dy){
+ let i=0;
+ return path.replace(/-?\d+(?:\.\d+)?/g,n=>String(Math.round((Number(n)*k+(i++%2?dy:dx))*100)/100));
+}
+function addKana(group,reading,ch,paths,tip){
+ DATA.push([reading,ch,paths[0],tip,paths.slice(1)]);
+ groupOf.push(group);
+}
+const dakuten='M78 12 L84 21|M87 9 L93 18';
+const handakuten='M89 10 C96 10 96 22 89 22 C82 22 82 10 89 10';
+function marked(group,bases,chars,readings,mark){
+ [...bases].forEach((base,i)=>{
+  const d=byKana(base);
+  addKana(group,readings[i],chars[i],variants(d).map(v=>transformPath(v,.86,0,8)+'|'+mark),
+   group==='dakuon'?'Write '+base+' with two short dakuten strokes at the upper right.':'Write '+base+' with a small handakuten circle at the upper right.');
+ });
+}
+marked('dakuon','かきくけこ','がぎぐげご',['ga','gi','gu','ge','go'],dakuten);
+marked('dakuon','さしすせそ','ざじずぜぞ',['za','ji','zu','ze','zo'],dakuten);
+marked('dakuon','たちつてと','だぢづでど',['da','di','du','de','do'],dakuten);
+marked('dakuon','はひふへほ','ばびぶべぼ',['ba','bi','bu','be','bo'],dakuten);
+marked('handakuon','はひふへほ','ぱぴぷぺぽ',['pa','pi','pu','pe','po'],handakuten);
+const smallKana=[['や','ゃ','a'],['ゆ','ゅ','u'],['よ','ょ','o']];
+for(const [base,prefix] of [['き','ky'],['ぎ','gy'],['し','sh'],['じ','j'],['ち','ch'],['に','ny'],['ひ','hy'],['び','by'],['ぴ','py'],['み','my'],['り','ry']]){
+ for(const [full,small,vowel] of smallKana){
+  const paths=variants(byKana(base)).flatMap(a=>variants(byKana(full)).map(b=>transformPath(a,.58,0,18)+'|'+transformPath(b,.35,59,43)));
+  addKana('yoon',prefix+vowel,base+small,paths,'Write '+base+' at normal size, with a smaller '+small+' beside its lower right.');
+ }
+}
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const STORE='kana-brush-v1';let saved={}, storageOK=true;
+try{saved=JSON.parse(localStorage.getItem(STORE)||'{}')||{};if(typeof saved!=='object')saved={};}catch(e){storageOK=false;saved={};}
+let selected=new Set(Array.isArray(saved.sets)?saved.sets.filter(id=>GROUPS.some(g=>g.id===id)):['basic']), hard={}, tallies={};if(!selected.size)selected.add('basic');
+for(const [r] of DATA){let v=Number(saved.hard?.[r]);if(Number.isFinite(v)&&v>0)hard[r]=Math.min(8,v);}
+for(const [r] of DATA){const t=saved.tallies?.[r];if(t&&Number.isSafeInteger(t.attempts)&&t.attempts>=0&&Number.isSafeInteger(t.correct)&&t.correct>=0&&t.correct<=t.attempts)tallies[r]={correct:t.correct,attempts:t.attempts};}
+// Snapshot the persisted progress at the beginning of this visit.
+function copyProgress(){return JSON.parse(JSON.stringify({hard,tallies}));}
+let sessionStart=copyProgress();
+function save(){try{localStorage.setItem(STORE,JSON.stringify({sets:[...selected],hard,tallies}));storageOK=true;}catch(e){storageOK=false;} $('storageNote').textContent=storageOK?'Shape only · no stroke order':'Progress stays in this visit';}
+const setInputs=[...document.querySelectorAll('#setMenu input')];
+function updateSetMenu(){
+ for(const input of setInputs){input.checked=selected.has(input.value);input.disabled=input.checked&&selected.size===1;}
+ const count=groupOf.filter(g=>selected.has(g)).length;
+ $('setSummary').textContent=selected.size===1?GROUPS.find(g=>selected.has(g.id)).label+' ('+count+')':selected.size+' sets ('+count+')';
+}
+updateSetMenu();if(!storageOK)$('storageNote').textContent='Progress stays in this visit';
+const mastered=new Set();let verdict=null;
+let current=-1, strokes=[], active=null, locked=false, correct=0, graded=0, resetTimer=0, armedUntil=0;
+const canvas=$('ink'),ctx=canvas.getContext('2d'), ref=$('reference');
+function choose(){let choices=DATA.map((d,i)=>({i,w:1+(hard[d[0]]||0)})).filter(x=>selected.has(groupOf[x.i])&&!mastered.has(x.i));if(!choices.length)return -1;if(choices.length>1)choices=choices.filter(x=>x.i!==current);let r=Math.random()*choices.reduce((s,x)=>s+x.w,0);for(const x of choices){r-=x.w;if(r<0)return x.i;}return choices[choices.length-1].i;}
+function next(){current=choose();strokes=[];active=null;locked=false;verdict=null;$('complete').hidden=current!==-1;$('exercise').hidden=current===-1;if(current===-1)return;requestAnimationFrame(resize);$('romaji').textContent=DATA[current][0];$('promptHint').textContent=DATA[current][0]==='di'?'Voiced chi (distinct from ji).':DATA[current][0]==='du'?'Voiced tsu (distinct from zu).': 'Draw from memory.';$('drawing').classList.remove('locked');ref.hidden=true;ref.setAttribute('hidden','');ref.replaceChildren();$('result').hidden=true;$('drawActions').hidden=false;$('canvasHint').textContent='Draw with your finger or mouse';redraw();updateButtons();}
+function updateButtons(){const n=strokes.length;$('strokeCount').textContent=n+' stroke'+(n===1?'':'s');$('undo').disabled=locked||n===0;$('clear').disabled=locked||n===0;}
+function redraw(){if(!ctx)return;const w=canvas.width,h=canvas.height;if(!w||!h)return;ctx.clearRect(0,0,w,h);ctx.save();ctx.scale(w/100,h/100);ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim();ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=2.9;ctx.lineCap='round';ctx.lineJoin='round';for(const s of strokes){if(!s.length)continue;ctx.beginPath();if(s.length===1){ctx.arc(s[0][0],s[0][1],1.45,0,Math.PI*2);ctx.fill();continue;}ctx.moveTo(...s[0]);for(let i=1;i<s.length;i++)ctx.lineTo(...s[i]);ctx.stroke();}ctx.restore();}
+function resize(){const rect=canvas.getBoundingClientRect();if(!rect.width)return;const dpr=Math.min(window.devicePixelRatio||1,3);canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);redraw();}
+if('ResizeObserver'in window)new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize);const dark=matchMedia('(prefers-color-scheme:dark)');dark.addEventListener?.('change',redraw);
+function point(e){let b=canvas.getBoundingClientRect();return [Math.max(0,Math.min(100,(e.clientX-b.left)*100/b.width)),Math.max(0,Math.min(100,(e.clientY-b.top)*100/b.height))];}
+function addPoint(e){if(!active)return;const p=point(e),s=active.stroke;if(Math.hypot(p[0]-s[s.length-1][0],p[1]-s[s.length-1][1])>.13)s.push(p);}
+canvas.addEventListener('pointerdown',e=>{if(locked||active||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();const s=[point(e)];strokes.push(s);active={id:e.pointerId,stroke:s};try{canvas.setPointerCapture(e.pointerId);}catch{}redraw();updateButtons();});
+canvas.addEventListener('pointermove',e=>{if(locked||!active||e.pointerId!==active.id)return;e.preventDefault();const samples=e.getCoalescedEvents?.()||[];for(const p of samples.length?samples:[e])addPoint(p);redraw();});
+function end(e,include){if(!active||e.pointerId!==active.id)return;if(include)addPoint(e);active=null;redraw();updateButtons();}
+canvas.addEventListener('pointerup',e=>end(e,true));canvas.addEventListener('pointercancel',e=>end(e,false));canvas.addEventListener('lostpointercapture',e=>end(e,false));
+$('undo').onclick=()=>{if(!locked&&!active){strokes.pop();redraw();updateButtons();}};$('clear').onclick=()=>{if(!locked&&!active){strokes=[];redraw();updateButtons();}};
+// Shape comparison: resample, translate and uniformly scale the drawing, compare
+// each unordered stroke against reference strokes, and check competing kana.
+// Symmetric point distances and endpoint geometry ignore drawing direction.
+function bounds(ss){let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;for(const s of ss)for(const [x,y] of s){minX=Math.min(x,minX);minY=Math.min(y,minY);maxX=Math.max(x,maxX);maxY=Math.max(y,maxY);}return {cx:(minX+maxX)/2,cy:(minY+maxY)/2,size:Math.max(maxX-minX,maxY-minY),w:maxX-minX,h:maxY-minY};}
+function length(s){let d=0;for(let i=1;i<s.length;i++)d+=dist(s[i-1],s[i]);return d;}
+function dist(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1]);}
+function resample(s,n=32){if(s.length===1)return Array.from({length:n},()=>s[0]);const cum=[0];for(let i=1;i<s.length;i++)cum.push(cum[i-1]+dist(s[i-1],s[i]));let total=cum.at(-1);if(total<.0001)return Array.from({length:n},()=>s[0]);let j=1;return Array.from({length:n},(_,i)=>{let t=i*total/(n-1);while(j<cum.length-1&&cum[j]<t)j++;let f=(t-cum[j-1])/Math.max(.00001,cum[j]-cum[j-1]);return [s[j-1][0]+f*(s[j][0]-s[j-1][0]),s[j-1][1]+f*(s[j][1]-s[j-1][1])];});}
+function norm(ss){const b=bounds(ss);if(!Number.isFinite(b.size)||b.size<.01)throw Error('Not enough shape');return ss.map(s=>resample(s).map(([x,y])=>[(x-b.cx)/b.size,(y-b.cy)/b.size]));}
+let models=null;
+function getModels(){if(models)return models;const svg=document.createElementNS(NS,'svg');svg.setAttribute('width','1');svg.setAttribute('height','1');svg.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none';document.body.append(svg);try{models=DATA.map(d=>[d[2],...(d[4]||[])].map(str=>{const paths=str.split('|');const raw=paths.map(p=>{const el=document.createElementNS(NS,'path');el.setAttribute('d',p);svg.append(el);const len=el.getTotalLength();const samples=Array.from({length:64},(_,i)=>{const p=el.getPointAtLength(len*i/63);return [p.x,p.y];});el.remove();return samples;});return {paths,raw,normal:norm(raw)};}));return models;}finally{svg.remove();}}
+function directed(a,b){let sum=0;for(const p of a){let m=Infinity;for(const q of b)m=Math.min(m,dist(p,q));sum+=m;}return sum/a.length;}
+function strokeCost(a,b){let chamfer=(directed(a,b)+directed(b,a))/2;let same=(dist(a[0],b[0])+dist(a.at(-1),b.at(-1)))/2,rev=(dist(a[0],b.at(-1))+dist(a.at(-1),b[0]))/2;let end=Math.min(same,rev);let l=Math.abs(length(a)-length(b));return .70*chamfer+.22*end+.08*Math.min(l,.7);}
+function compare(a,b){if(a.length!==b.length)return Infinity;let mat=a.map(s=>b.map(t=>strokeCost(s,t))),best=Infinity;const ordered=mat.map(row=>row.map((_,j)=>j).sort((x,y)=>row[x]-row[y]));function visit(i,mask,sum,worst){if(.76*sum/a.length+.24*worst>=best)return;if(i===a.length){best=Math.min(best,.76*sum/a.length+.24*worst);return;}for(const j of ordered[i])if(!(mask&(1<<j)))visit(i+1,mask|(1<<j),sum+mat[i][j],Math.max(worst,mat[i][j]));}visit(0,0,0,0);return best;}
+function judge(){const d=DATA[current];if(!strokes.length)return {kind:'none',title:'Compare for yourself',tip:'No drawing was recorded, so mark whether you remembered the shape.'};if(!ctx)return {kind:'none',title:'Compare for yourself',tip:'The drawing canvas is unavailable, but you can still grade your answer.'};try{const all=getModels(),variants=all[current],counts=[...new Set(variants.map(v=>v.normal.length))];if(!counts.includes(strokes.length))return {kind:'no',title:'Check the stroke count',tip:`${d[1]} usually has ${counts.join(' or ')} stroke${counts.length===1&&counts[0]===1?'':'s'}; you drew ${strokes.length}.`};if(bounds(strokes).size<8)return {kind:'none',title:'Compare for yourself',tip:'The drawing is too small for a reliable shape check.'};// Check the relative size of the small kana separately: whole-shape matching
+// alone can be too forgiving when the second character is written full size.
+if(groupOf[current]==='yoon'){
+ const small=DATA[current][1][1],full=({'ゃ':'や','ゅ':'ゆ','ょ':'よ'})[small];
+ const n=byKana(full)[2].split('|').length;
+ function heightRatio(ss){const ordered=ss.slice().sort((a,b)=>bounds([a]).cx-bounds([b]).cx);return bounds(ordered.slice(-n)).h/Math.max(1e-6,bounds(ordered.slice(0,-n)).h);}
+ const ratio=heightRatio(strokes),limit=Math.max(...variants.map(v=>heightRatio(v.raw)))*1.38;
+ if(ratio>limit)return {kind:'no',title:'Make the second kana smaller',tip:d[3]};
+}
+const user=norm(strokes);const costs=all.map(vs=>Math.min(...vs.map(v=>compare(user,v.normal))));let score=costs[current],nearest=-1;for(let i=0;i<costs.length;i++)if(i!==current&&(nearest<0||costs[i]<costs[nearest]))nearest=i;let rival=costs[nearest];if(rival<.145&&rival+.017<score)return {kind:'no',title:'Looks closer to '+DATA[nearest][1],tip:d[3]};if(score<=.105||(score<=.13&&score+.008<rival))return {kind:'yes',title:'Looks right!',tip:d[3]};if(score<=.16&&Math.abs(rival-score)<.018)return {kind:'no',title:'Close — check the distinguishing shape',tip:d[3]};return {kind:'no',title:'Shape needs another try',tip:d[3]};}catch(e){return {kind:'none',title:'Compare for yourself',tip:'The shape checker is unavailable, but you can still grade your answer.'};}}
+function overlay(){const d=DATA[current];let paths=d[2].split('|'),raw=null;try{const variants=getModels()[current];let v=variants[0];if(strokes.length){let a=norm(strokes);for(const alt of variants)if(compare(a,alt.normal)<compare(a,v.normal))v=alt;}paths=v.paths;raw=v.raw;}catch{}const g=document.createElementNS(NS,'g');if(raw&&strokes.length){const a=bounds(strokes),b=bounds(raw);if(a.size>=24){let scale=Math.min(1.18,Math.max(.55,a.size/b.size));let cx=Math.max(b.w*scale/2+3,Math.min(97-b.w*scale/2,a.cx)),cy=Math.max(b.h*scale/2+3,Math.min(97-b.h*scale/2,a.cy));g.setAttribute('transform',`translate(${cx} ${cy}) scale(${scale}) translate(${-b.cx} ${-b.cy})`);}}for(const d of paths){const p=document.createElementNS(NS,'path');p.setAttribute('d',d);g.append(p);}ref.replaceChildren(g);ref.removeAttribute('hidden');}
+$('check').onclick=()=>{if(locked)return;active=null;locked=true;$('drawing').classList.add('locked');updateButtons();const j=judge();verdict=j.kind;overlay();$('answerKana').textContent=DATA[current][1];$('resultTitle').textContent=j.title;$('resultTip').textContent=j.tip;$('got').className=j.kind==='yes'?'suggest-yes':'';$('missed').className=j.kind==='no'?'suggest-no':'';$('gradeNote').textContent=j.kind==='none'?'No automatic suggestion · your judgement is final.':'Highlighted answer is a suggestion · your judgement is final.';$('drawActions').hidden=true;$('canvasHint').textContent='Red = reference shape';$('result').hidden=false;};
+function grade(ok){if(!locked)return;const r=DATA[current][0];graded++;const t=tallies[r]||(tallies[r]={correct:0,attempts:0});t.attempts++;if(ok)t.correct++;refreshTallies();if(ok){if(verdict==='yes')mastered.add(current);correct++;hard[r]=Math.max(0,(hard[r]||0)-1);if(!hard[r])delete hard[r];}else hard[r]=Math.min(8,(hard[r]||0)+2);$('score').textContent=correct+' / '+graded;save();next();}
+$('got').onclick=()=>grade(true);$('missed').onclick=()=>grade(false);
+for(const input of setInputs)input.addEventListener('change',()=>{if(input.checked)selected.add(input.value);else if(selected.size>1)selected.delete(input.value);updateSetMenu();save();if(current<0||!selected.has(groupOf[current]))next();});
+$('setsDone').onclick=()=>{$('setMenu').open=false;$('setSummary').focus();};
+document.addEventListener('click',e=>{if(!$('setMenu').contains(e.target))$('setMenu').open=false;});
+$('setMenu').addEventListener('keydown',e=>{if(e.key==='Escape'){$('setMenu').open=false;$('setSummary').focus();}});
+let armedAction=null;
+function disarm(){
+ armedUntil=0;armedAction=null;clearTimeout(resetTimer);
+ for(const [id,label] of [['reset','Reset progress'],['restart','Restart session']]){$(id).textContent=label;$(id).classList.remove('armed');}
+}
+function newSession(clearAll){
+ if(clearAll){hard={};tallies={};}
+ else {const previous=JSON.parse(JSON.stringify(sessionStart));hard=previous.hard;tallies=previous.tallies;}
+ sessionStart=copyProgress();
+ mastered.clear();correct=graded=0;refreshTallies();$('score').textContent='0 / 0';
+ disarm();save();next();
+ $('announcement').textContent=clearAll?'Progress reset.':'Session restarted. This session’s results have been undone.';
+}
+function confirmAction(id){
+ if(armedAction===id&&Date.now()<armedUntil){newSession(id==='reset');return;}
+ disarm();armedAction=id;armedUntil=Date.now()+3000;
+ $(id).textContent=id==='reset'?'Tap again to reset':'Tap again to restart';$(id).classList.add('armed');
+ resetTimer=setTimeout(disarm,3000);
+}
+$('reset').onclick=()=>confirmAction('reset');
+$('restart').onclick=()=>confirmAction('restart');
+function tab(isSheet){disarm();$('practice').hidden=isSheet;$('sheet').hidden=!isSheet;for(const [id,selected] of [['practiceTab',!isSheet],['sheetTab',isSheet]]){$(id).setAttribute('aria-selected',String(selected));$(id).tabIndex=selected?0:-1;}window.scrollTo(0,0);if(!isSheet)requestAnimationFrame(resize);}
+$('practiceTab').onclick=()=>tab(false);$('sheetTab').onclick=()=>tab(true);for(const id of ['practiceTab','sheetTab'])$(id).addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();let to=e.key==='Home'?false:e.key==='End'?true:id==='practiceTab';tab(to);$(to?'sheetTab':'practiceTab').focus();}});
+const grid=$('sheetGrid');function sheetGroup(group,rows,headers){const section=document.createElement('section');section.className='sheet-group';const heading=document.createElement('h2');heading.textContent=group.title;const desc=document.createElement('p');desc.textContent=group.description;const cells=document.createElement('div');cells.className='sheet-grid'+(group.id==='yoon'?' yoon':'');section.append(heading,desc,cells);grid.append(section);for(const v of headers){const h=document.createElement('div');h.className='col-head';h.textContent=v;cells.append(h);}for(const row of rows)for(const d of row){const cell=document.createElement('div');if(d){cell.className='kana-cell';const c=document.createElement('span');c.className='char';c.lang='ja';c.textContent=d[1];const r=document.createElement('span');r.className='reading';r.textContent=d[0];const tally=document.createElement('span');tally.className='tally';tally.dataset.romaji=d[0];cell.append(c,r,tally);}else{cell.setAttribute('aria-hidden','true');}cells.append(cell);}}
+const basicRows=[...Array.from({length:7},(_,i)=>DATA.slice(i*5,i*5+5)),[DATA[35],null,DATA[36],null,DATA[37]],DATA.slice(38,43),[DATA[43],null,null,null,DATA[44]],[DATA[45],null,null,null,null]];
+for(const group of GROUPS){
+ const items=DATA.filter((d,i)=>groupOf[i]===group.id),cols=group.id==='yoon'?3:5;
+ const rows=group.id==='basic'?basicRows:Array.from({length:Math.ceil(items.length/cols)},(_,i)=>items.slice(i*cols,i*cols+cols));
+ sheetGroup(group,rows,cols===3?['ya','yu','yo']:['a','i','u','e','o']);
+}
+function refreshTallies(){for(const el of grid.querySelectorAll('.tally')){const t=tallies[el.dataset.romaji]||{correct:0,attempts:0};el.textContent=t.correct+' / '+t.attempts;el.setAttribute('aria-label',t.correct+' correct out of '+t.attempts+' attempts');}}
+refreshTallies();next();resize();
+</script>
+</body>
+</html>
