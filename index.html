@@ -36,19 +36,47 @@
 .tab-bar{background:var(--bg);border-bottom:1px solid var(--line)}
 .tab-bar .tabs{max-width:500px;margin:auto;padding:0 18px}
 @media(max-width:360px){.tab-bar .tabs{padding:0 12px}}
+.score strong{display:block;line-height:1.1}
+.score .restart{display:block;margin:0 0 0 auto;padding:5px 0;min-height:30px;line-height:1.2;text-decoration:underline;text-underline-offset:2px}
+.foot{justify-content:center}
+@media(max-width:600px){
+ .shell{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+ .top-inner{padding-top:6px}
+ .brand{margin-bottom:6px}
+ .brand-name{font-size:19px}
+ .brand-icon{width:27px;height:27px}
+ .tabs button{padding:7px 4px 8px}
+ .toolbar{margin-top:6px;gap:7px}
+ .prompt{padding:6px 0}
+ .romaji{font-size:clamp(43px,12vw,60px);line-height:1;margin:1px 0}
+ .prompt p{font-size:11px;line-height:1.2}
+ .drawing{width:min(100%,var(--canvas-size,360px));border-radius:14px}
+ .canvas-caption{margin-top:3px;font-size:10px}
+ .actions{margin-top:6px;gap:6px}
+ .actions button,.grade button{padding:6px 7px;min-height:44px}
+ .result{margin-top:6px;padding:8px;border-radius:12px}
+ .result-top{gap:7px}
+ .result-title{font-size:14px;line-height:1.25}
+ .result-tip{font-size:12px;line-height:1.25}
+ .answer-kana{font-size:32px;min-width:40px}
+ .grade{margin-top:6px;gap:6px}
+ .grade-note{margin-top:3px;font-size:10px;line-height:1.25}
+ .foot{margin-top:5px}
+ .foot small{font-size:10px}
+}
 </style>
 </head>
 <body>
-<header class="top"><div class="top-inner"><div class="brand"><div class="brand-name"><svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor" opacity=".13"/><path d="M8 23c5-1 7-6 9-11l3-6 5 3-4 6c-4 5-7 8-13 8Z" fill="currentColor"/><path d="M6 26c7 1 14 0 20-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Kana Brush</div><div class="brand-sub">ひらがな · 104</div></div></div></header><div class="tab-bar"><nav class="tabs" role="tablist" aria-label="Kana Brush"><button id="practiceTab" role="tab" aria-selected="true" aria-controls="practice">Practise</button><button id="sheetTab" role="tab" aria-selected="false" aria-controls="sheet" tabindex="-1">Cheat sheet</button></nav></div>
+<header class="top"><div class="top-inner"><div class="brand"><div class="brand-name"><svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor" opacity=".13"/><path d="M8 23c5-1 7-6 9-11l3-6 5 3-4 6c-4 5-7 8-13 8Z" fill="currentColor"/><path d="M6 26c7 1 14 0 20-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Kana Brush</div><div class="brand-sub">ひらがな · 104</div></div></div></header><div class="tab-bar"><nav class="tabs" role="tablist" aria-label="Kana Brush"><button id="practiceTab" role="tab" aria-selected="true" aria-controls="practice">Practise</button><button id="sheetTab" role="tab" aria-selected="false" aria-controls="sheet" tabindex="-1">Reference</button></nav></div>
 <main class="shell">
 <section id="practice" role="tabpanel" aria-labelledby="practiceTab">
-<div class="toolbar"><div class="set-picker"><span class="set-label">Sets</span><details class="set-menu" id="setMenu"><summary id="setSummary" aria-label="Choose practice sets">Basic (46)</summary><div class="set-options" role="group" aria-label="Practice sets"><label><input type="checkbox" value="basic" checked><span>Basic hiragana <small>46</small></span></label><label><input type="checkbox" value="dakuon"><span>Dakuon (濁音) <small>20</small></span></label><label><input type="checkbox" value="handakuon"><span>Handakuon (半濁音) <small>5</small></span></label><label><input type="checkbox" value="yoon"><span>Yōon (拗音) <small>33</small></span></label><button id="setsDone" type="button" class="secondary">Done</button></div></details></div><div class="score" aria-live="polite"><strong id="score">0 / 0</strong><small>correct this visit</small></div></div>
+<div class="toolbar"><div class="set-picker"><span class="set-label">Sets</span><details class="set-menu" id="setMenu"><summary id="setSummary" aria-label="Choose practice sets">Basic (46)</summary><div class="set-options" role="group" aria-label="Practice sets"><label><input type="checkbox" value="basic" checked><span>Basic hiragana <small>46</small></span></label><label><input type="checkbox" value="dakuon"><span>Dakuon (濁音) <small>20</small></span></label><label><input type="checkbox" value="handakuon"><span>Handakuon (半濁音) <small>5</small></span></label><label><input type="checkbox" value="yoon"><span>Yōon (拗音) <small>33</small></span></label><button id="setsDone" type="button" class="secondary">Done</button></div></details></div><div class="score"><strong id="score" aria-live="polite" aria-label="Correct answers / total attempts this visit">0 / 0</strong><button class="reset restart" id="restart">Click to restart</button></div></div>
 <div id="complete" class="result" hidden><div class="result-title" role="status">Practice set complete!</div><p class="result-tip">Every character in the selected sets has passed both checks. Choose more sets, reload to keep this session’s results, or restart to undo them.</p></div><div id="exercise"><div class="prompt"><div class="eyebrow">Write in hiragana</div><div id="romaji" class="romaji" aria-live="polite">a</div><p id="promptHint">Draw the character from memory.</p></div>
 <div class="drawing" id="drawing"><svg class="guides" viewBox="0 0 100 100" aria-hidden="true"><line x1="50" y1="0" x2="50" y2="100"/><line x1="0" y1="50" x2="100" y2="50"/></svg><canvas id="ink" class="ink" aria-label="Drawing canvas. Use a finger, stylus or mouse to write the hiragana."></canvas><svg id="reference" class="reference" viewBox="0 0 100 100" aria-hidden="true" hidden></svg></div>
 <div class="canvas-caption"><span id="strokeCount">0 strokes</span><span id="canvasHint">Draw with your finger or mouse</span></div>
 <div class="actions" id="drawActions"><button id="undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5-5 5 5 5M4 10h10a5 5 0 0 1 0 10h-3"/></svg>Undo</button><button id="clear" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 15 9-10a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3l-8 8H8l-4-4Z M9 10l8 8 M12 20h8"/></svg>Clear</button><button id="check" class="primary">Check <span aria-hidden="true">✓</span></button></div>
 <div id="result" class="result" hidden><div class="result-top"><div class="answer-kana" id="answerKana" lang="ja"></div><div><div id="resultTitle" class="result-title" role="status"></div><p class="result-tip" id="resultTip"></p></div></div><div class="grade"><button id="got">Got it</button><button id="missed">Missed it</button></div><p class="grade-note" id="gradeNote">Your judgement is final.</p></div>
-</div><div class="foot"><small id="storageNote">Shape only · no stroke order</small><button class="reset" id="restart">Restart session</button></div>
+</div><div class="foot"><small id="storageNote">Shape only · no stroke order</small></div>
 </section>
 <section id="sheet" role="tabpanel" aria-labelledby="sheetTab" hidden><div class="sheet-intro"><div class="sheet-top"><div class="eyebrow">Reference</div><button class="reset" id="reset">Reset progress</button></div><h1>Hiragana reference</h1><p>104 sounds and combinations. Tallies show correct / attempts across visits.</p></div><div id="sheetGrid"></div><p class="sheet-note">Printed and handwritten forms can differ slightly, especially き and さ.</p></section>
 <div id="announcement" class="sr-only" aria-live="polite"></div></main>
@@ -166,9 +194,29 @@ const mastered=new Set();let verdict=null;
 let current=-1, strokes=[], active=null, locked=false, correct=0, graded=0, resetTimer=0, armedUntil=0;
 const canvas=$('ink'),ctx=canvas.getContext('2d'), ref=$('reference');
 function choose(){let choices=DATA.map((d,i)=>({i,w:1+(hard[d[0]]||0)})).filter(x=>selected.has(groupOf[x.i])&&!mastered.has(x.i));if(!choices.length)return -1;if(choices.length>1)choices=choices.filter(x=>x.i!==current);let r=Math.random()*choices.reduce((s,x)=>s+x.w,0);for(const x of choices){r-=x.w;if(r<0)return x.i;}return choices[choices.length-1].i;}
-function next(){current=choose();strokes=[];active=null;locked=false;verdict=null;$('complete').hidden=current!==-1;$('exercise').hidden=current===-1;if(current===-1)return;requestAnimationFrame(resize);$('romaji').textContent=DATA[current][0];$('promptHint').textContent=DATA[current][0]==='di'?'Voiced chi (distinct from ji).':DATA[current][0]==='du'?'Voiced tsu (distinct from zu).': 'Draw from memory.';$('drawing').classList.remove('locked');ref.hidden=true;ref.setAttribute('hidden','');ref.replaceChildren();$('result').hidden=true;$('drawActions').hidden=false;$('canvasHint').textContent='Draw with your finger or mouse';redraw();updateButtons();}
+function next(){current=choose();strokes=[];active=null;locked=false;verdict=null;$('complete').hidden=current!==-1;$('exercise').hidden=current===-1;if(current===-1)return;requestAnimationFrame(fitPractice);$('romaji').textContent=DATA[current][0];$('promptHint').textContent=DATA[current][0]==='di'?'Voiced chi (distinct from ji).':DATA[current][0]==='du'?'Voiced tsu (distinct from zu).': '';$('promptHint').hidden=!$('promptHint').textContent;$('drawing').classList.remove('locked');ref.hidden=true;ref.setAttribute('hidden','');ref.replaceChildren();$('result').hidden=true;$('drawActions').hidden=false;$('canvasHint').textContent='Draw with your finger or mouse';redraw();updateButtons();}
 function updateButtons(){const n=strokes.length;$('strokeCount').textContent=n+' stroke'+(n===1?'':'s');$('undo').disabled=locked||n===0;$('clear').disabled=locked||n===0;}
 function redraw(){if(!ctx)return;const w=canvas.width,h=canvas.height;if(!w||!h)return;ctx.clearRect(0,0,w,h);ctx.save();ctx.scale(w/100,h/100);ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim();ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=2.9;ctx.lineCap='round';ctx.lineJoin='round';for(const s of strokes){if(!s.length)continue;ctx.beginPath();if(s.length===1){ctx.arc(s[0][0],s[0][1],1.45,0,Math.PI*2);ctx.fill();continue;}ctx.moveTo(...s[0]);for(let i=1;i<s.length;i++)ctx.lineTo(...s[i]);ctx.stroke();}ctx.restore();}
+// Keep the canvas square and reserve enough space for the verdict card before
+// checking. Re-measure after checking for unusually long feedback.
+function fitPractice(){
+ const drawing=$('drawing'),practice=$('practice');
+ if(practice.hidden||$('exercise').hidden)return;
+ if(window.innerWidth>600){drawing.style.removeProperty('--canvas-size');resize();return;}
+ if(window.visualViewport&&window.visualViewport.scale>1.01)return;
+ const height=Math.min(window.innerHeight,window.visualViewport?.height||window.innerHeight);
+ const currentHeight=drawing.getBoundingClientRect().height;
+ const pageBottom=document.querySelector('main.shell').getBoundingClientRect().bottom+window.scrollY;
+ const chromeHeight=pageBottom-currentHeight;
+ const reserve=locked?0:108;
+ const available=Math.max(150,Math.floor(height-chromeHeight-reserve-2));
+ const size=Math.min(360,available,locked?currentHeight:360);
+ drawing.style.setProperty('--canvas-size',size+'px');
+ resize();
+}
+window.addEventListener('resize',fitPractice);
+window.visualViewport?.addEventListener('resize',fitPractice);
+document.fonts?.ready.then(fitPractice);
 function resize(){const rect=canvas.getBoundingClientRect();if(!rect.width)return;const dpr=Math.min(window.devicePixelRatio||1,3);canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);redraw();}
 if('ResizeObserver'in window)new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize);const dark=matchMedia('(prefers-color-scheme:dark)');dark.addEventListener?.('change',redraw);
 function point(e){let b=canvas.getBoundingClientRect();return [Math.max(0,Math.min(100,(e.clientX-b.left)*100/b.width)),Math.max(0,Math.min(100,(e.clientY-b.top)*100/b.height))];}
@@ -202,7 +250,7 @@ if(groupOf[current]==='yoon'){
 }
 const user=norm(strokes);const costs=all.map(vs=>Math.min(...vs.map(v=>compare(user,v.normal))));let score=costs[current],nearest=-1;for(let i=0;i<costs.length;i++)if(i!==current&&(nearest<0||costs[i]<costs[nearest]))nearest=i;let rival=costs[nearest];if(rival<.145&&rival+.017<score)return {kind:'no',title:'Looks closer to '+DATA[nearest][1],tip:d[3]};if(score<=.105||(score<=.13&&score+.008<rival))return {kind:'yes',title:'Looks right!',tip:d[3]};if(score<=.16&&Math.abs(rival-score)<.018)return {kind:'no',title:'Close — check the distinguishing shape',tip:d[3]};return {kind:'no',title:'Shape needs another try',tip:d[3]};}catch(e){return {kind:'none',title:'Compare for yourself',tip:'The shape checker is unavailable, but you can still grade your answer.'};}}
 function overlay(){const d=DATA[current];let paths=d[2].split('|'),raw=null;try{const variants=getModels()[current];let v=variants[0];if(strokes.length){let a=norm(strokes);for(const alt of variants)if(compare(a,alt.normal)<compare(a,v.normal))v=alt;}paths=v.paths;raw=v.raw;}catch{}const g=document.createElementNS(NS,'g');if(raw&&strokes.length){const a=bounds(strokes),b=bounds(raw);if(a.size>=24){let scale=Math.min(1.18,Math.max(.55,a.size/b.size));let cx=Math.max(b.w*scale/2+3,Math.min(97-b.w*scale/2,a.cx)),cy=Math.max(b.h*scale/2+3,Math.min(97-b.h*scale/2,a.cy));g.setAttribute('transform',`translate(${cx} ${cy}) scale(${scale}) translate(${-b.cx} ${-b.cy})`);}}for(const d of paths){const p=document.createElementNS(NS,'path');p.setAttribute('d',d);g.append(p);}ref.replaceChildren(g);ref.removeAttribute('hidden');}
-$('check').onclick=()=>{if(locked)return;active=null;locked=true;$('drawing').classList.add('locked');updateButtons();const j=judge();verdict=j.kind;overlay();$('answerKana').textContent=DATA[current][1];$('resultTitle').textContent=j.title;$('resultTip').textContent=j.tip;$('got').className=j.kind==='yes'?'suggest-yes':'';$('missed').className=j.kind==='no'?'suggest-no':'';$('gradeNote').textContent=j.kind==='none'?'No automatic suggestion · your judgement is final.':'Highlighted answer is a suggestion · your judgement is final.';$('drawActions').hidden=true;$('canvasHint').textContent='Red = reference shape';$('result').hidden=false;};
+$('check').onclick=()=>{if(locked)return;active=null;locked=true;$('drawing').classList.add('locked');updateButtons();const j=judge();verdict=j.kind;overlay();$('answerKana').textContent=DATA[current][1];$('resultTitle').textContent=j.title;$('resultTip').textContent=j.tip;$('got').className=j.kind==='yes'?'suggest-yes':'';$('missed').className=j.kind==='no'?'suggest-no':'';$('gradeNote').textContent=j.kind==='none'?'No automatic suggestion · your judgement is final.':'Highlighted answer is a suggestion · your judgement is final.';$('drawActions').hidden=true;$('canvasHint').textContent='Red = reference shape';$('result').hidden=false;requestAnimationFrame(fitPractice);};
 function grade(ok){if(!locked)return;const r=DATA[current][0];graded++;const t=tallies[r]||(tallies[r]={correct:0,attempts:0});t.attempts++;if(ok)t.correct++;refreshTallies();if(ok){if(verdict==='yes')mastered.add(current);correct++;hard[r]=Math.max(0,(hard[r]||0)-1);if(!hard[r])delete hard[r];}else hard[r]=Math.min(8,(hard[r]||0)+2);$('score').textContent=correct+' / '+graded;save();next();}
 $('got').onclick=()=>grade(true);$('missed').onclick=()=>grade(false);
 for(const input of setInputs)input.addEventListener('change',()=>{if(input.checked)selected.add(input.value);else if(selected.size>1)selected.delete(input.value);updateSetMenu();save();if(current<0||!selected.has(groupOf[current]))next();});
@@ -212,7 +260,7 @@ $('setMenu').addEventListener('keydown',e=>{if(e.key==='Escape'){$('setMenu').op
 let armedAction=null;
 function disarm(){
  armedUntil=0;armedAction=null;clearTimeout(resetTimer);
- for(const [id,label] of [['reset','Reset progress'],['restart','Restart session']]){$(id).textContent=label;$(id).classList.remove('armed');}
+ for(const [id,label] of [['reset','Reset progress'],['restart','Click to restart']]){$(id).textContent=label;$(id).classList.remove('armed');}
 }
 function newSession(clearAll){
  if(clearAll){hard={};tallies={};}
@@ -225,12 +273,12 @@ function newSession(clearAll){
 function confirmAction(id){
  if(armedAction===id&&Date.now()<armedUntil){newSession(id==='reset');return;}
  disarm();armedAction=id;armedUntil=Date.now()+3000;
- $(id).textContent=id==='reset'?'Tap again to reset':'Tap again to restart';$(id).classList.add('armed');
+ $(id).textContent=id==='reset'?'Tap again to reset':'Click again to restart';$(id).classList.add('armed');
  resetTimer=setTimeout(disarm,3000);
 }
 $('reset').onclick=()=>confirmAction('reset');
 $('restart').onclick=()=>confirmAction('restart');
-function tab(isSheet){disarm();$('practice').hidden=isSheet;$('sheet').hidden=!isSheet;for(const [id,selected] of [['practiceTab',!isSheet],['sheetTab',isSheet]]){$(id).setAttribute('aria-selected',String(selected));$(id).tabIndex=selected?0:-1;}window.scrollTo(0,0);if(!isSheet)requestAnimationFrame(resize);}
+function tab(isSheet){disarm();$('practice').hidden=isSheet;$('sheet').hidden=!isSheet;for(const [id,selected] of [['practiceTab',!isSheet],['sheetTab',isSheet]]){$(id).setAttribute('aria-selected',String(selected));$(id).tabIndex=selected?0:-1;}window.scrollTo(0,0);if(!isSheet)requestAnimationFrame(fitPractice);}
 $('practiceTab').onclick=()=>tab(false);$('sheetTab').onclick=()=>tab(true);for(const id of ['practiceTab','sheetTab'])$(id).addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();let to=e.key==='Home'?false:e.key==='End'?true:id==='practiceTab';tab(to);$(to?'sheetTab':'practiceTab').focus();}});
 const grid=$('sheetGrid');function sheetGroup(group,rows,headers){const section=document.createElement('section');section.className='sheet-group';const heading=document.createElement('h2');heading.textContent=group.title;const desc=document.createElement('p');desc.textContent=group.description;const cells=document.createElement('div');cells.className='sheet-grid'+(group.id==='yoon'?' yoon':'');section.append(heading,desc,cells);grid.append(section);for(const v of headers){const h=document.createElement('div');h.className='col-head';h.textContent=v;cells.append(h);}for(const row of rows)for(const d of row){const cell=document.createElement('div');if(d){cell.className='kana-cell';const c=document.createElement('span');c.className='char';c.lang='ja';c.textContent=d[1];const r=document.createElement('span');r.className='reading';r.textContent=d[0];const tally=document.createElement('span');tally.className='tally';tally.dataset.romaji=d[0];cell.append(c,r,tally);}else{cell.setAttribute('aria-hidden','true');}cells.append(cell);}}
 const basicRows=[...Array.from({length:7},(_,i)=>DATA.slice(i*5,i*5+5)),[DATA[35],null,DATA[36],null,DATA[37]],DATA.slice(38,43),[DATA[43],null,null,null,DATA[44]],[DATA[45],null,null,null,null]];
