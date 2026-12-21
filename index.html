@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f8f6f0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#181d1b" media="(prefers-color-scheme: dark)">
-<title>Kana Brush — Hiragana writing practice</title>
+<title>Kana Brush — Hiragana and Katakana writing practice</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&display=swap');
 :root{color-scheme:light dark;--bg:#f8f6f0;--paper:#fffdf8;--ink:#252f2b;--muted:#67716a;--line:#dcded3;--accent:#285c4b;--on-accent:#fff;--soft:#e8efe7;--red:#b14c4e;--red-soft:#fae9e5;--guide:#c9cec3;--shadow:0 8px 24px #273b2910;--kana:'Noto Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic',Meiryo,sans-serif}
@@ -67,7 +67,7 @@
 .brand-tools{display:flex;align-items:center;gap:9px;min-width:0}
 .share-trigger{min-height:34px;padding:5px 8px;font-size:12px;display:flex;align-items:center;gap:5px;background:transparent;border:1px solid var(--line);border-radius:9px;color:var(--accent);white-space:nowrap}
 .share-trigger svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:390px){.brand-tools .brand-sub{display:none}}
+@media(max-width:430px){.brand-tools .brand-sub{display:none}}
 #shareDialog{border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink);padding:18px;width:min(360px,calc(100% - 28px));max-height:calc(100dvh - 30px);overflow:auto;box-shadow:var(--shadow);margin:auto}
 #shareDialog::backdrop{background:#17221dc0}
 .share-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -81,21 +81,125 @@
 .share-actions button{flex:1;font-size:13px}
 .share-status{font-size:12px;color:var(--muted);margin:8px 0 0;overflow-wrap:anywhere}
 .share-status:empty{display:none}
+/* Script controls use native radios and checkboxes for touch and keyboard users. */
+.sheet-intro{padding:12px 0 16px}
+.sheet-top{margin:0 0 8px}
+.sheet-intro h1{font-size:24px;margin:0}
+.sheet-intro p{font-size:13px;margin-top:10px}
+.sheet-options,.set-options fieldset{border:0;min-width:0;padding:0;margin:0}
+.sheet-options,.script-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.sheet-options label,.script-options label{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:12px;min-height:46px;padding:7px 8px;font-size:14px;font-weight:650;cursor:pointer}
+.sheet-options label:has(:checked),.script-options label:has(:checked){color:var(--accent);border-color:var(--accent);background:var(--soft);opacity:1}
+.sheet-options input,.set-options input{accent-color:var(--accent);width:17px;height:17px;margin:0;cursor:pointer;flex-shrink:0}
+.sheet-options input:focus-visible,.set-options input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.sheet-options label span{font:500 20px/1 var(--kana);margin-left:3px}
+.sheet-grid .kana-cell.pair .char{font-size:clamp(22px,6.5vw,29px);white-space:nowrap}
+.vowel-note{grid-column:span 3;align-self:center;color:var(--muted);font-size:12px;line-height:1.45;padding-right:6px}
+.kana-cell.single{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:12px;padding:8px 16px;min-height:58px}
+.kana-cell.single .char{min-width:36px;text-align:center}
+.kana-cell.single .reading{margin:0;font-size:14px}
+.kana-cell.single .tally{margin:0 0 0 auto;font-size:12px}
+.set-options{width:min(310px,calc(100vw - 80px));max-height:max(140px,calc(100dvh - 188px));overflow-y:auto;overscroll-behavior:contain;padding:11px 11px 0;box-shadow:0 12px 36px #152e2433;scroll-padding-bottom:62px}
+.set-options legend{padding:0 4px;color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.11em;margin-bottom:4px}
+.set-options fieldset+fieldset{margin-top:12px}
+.set-options label{font-size:14px}
+.set-options .script-options label{padding:6px 4px;gap:6px;min-height:42px;font-size:13px;border-radius:9px}
+.set-options .script-options label:has(:disabled){cursor:default;opacity:1}
+.set-options label small{font-variant-numeric:tabular-nums;font-size:12px}
+.set-options input:disabled{cursor:default}
+.set-footer{background:var(--paper);padding:7px 0 10px;position:sticky;bottom:0;border-top:1px solid var(--line);margin-top:4px}
+.set-footer button{font-size:14px;margin:0}
+#promptScript{display:inline-block;line-height:1.5;color:var(--accent);font-weight:750;letter-spacing:.12em;padding:2px 9px;border-radius:6px}
+#promptScript[data-script="katakana"]{background:var(--soft)}
+.romaji.word{font-size:clamp(32px,9vw,51px);letter-spacing:-.045em;margin-bottom:.26em}
+.word-focus{color:var(--accent);text-decoration:underline;text-decoration-thickness:.065em;text-underline-offset:.09em}
+.word-focus.descenders{text-underline-offset:.27em;text-decoration-skip-ink:none}
+.drawing.word-pad{width:min(100%,2 * var(--canvas-size,360px));max-width:none;aspect-ratio:2}
+.word-pad+.canvas-caption{max-width:none;width:min(100%,464px)}
+.word-pad .guides line{stroke-width:.8;stroke-dasharray:3 3}
+.word-pad .guides line.divider{stroke-dasharray:none;stroke-width:1.2}
+.answer-kana.word{font-size:clamp(21px,6vw,27px)}
+.answer-kana{white-space:nowrap;flex:none}
+@media(max-width:360px){
+ .set-options{width:calc(100vw - 24px)}
+ .sheet-options label{font-size:13px;gap:6px}
+ .sheet-options label span{font-size:17px;margin:0}
+ .sheet-intro p{font-size:12px}
+}
+.result-top>div:last-child{min-width:0}
+@media(max-height:625px) and (max-width:600px){
+ .prompt{padding:5px 0 7px}
+ .romaji:not(.word){font-size:40px}
+ .canvas-caption{margin-top:5px}
+ .result{padding:10px;margin-top:8px}
+ .grade{margin-top:8px}
+ .grade-note{margin-top:5px;line-height:1.22}
+ .answer-kana{font-size:28px}
+ .shell{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+ .result-top{gap:8px}
+}
+@media(max-height:708px){
+ .set-options{padding-top:8px}
+ .set-options label{min-height:41px}
+ .set-options fieldset+fieldset{margin-top:6px}
+ .set-footer{padding:5px 0 7px}
+}
+@media(max-height:600px) and (max-width:600px){
+ .set-options{max-height:max(140px,calc(100dvh - 162px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));padding-top:6px}
+ .set-options label{min-height:40px}
+ .set-footer{margin-top:0}
+}
 </style>
 </head>
 <body>
-<header class="top"><div class="top-inner"><div class="brand"><div class="brand-name"><svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor" opacity=".13"/><path d="M8 23c5-1 7-6 9-11l3-6 5 3-4 6c-4 5-7 8-13 8Z" fill="currentColor"/><path d="M6 26c7 1 14 0 20-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Kana Brush</div><div class="brand-tools"><div class="brand-sub">ひらがな · 104</div><button id="shareOpen" class="share-trigger" type="button" aria-haspopup="dialog" aria-label="Share Kana Brush"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button></div></div></div></header><div class="tab-bar"><nav class="tabs" role="tablist" aria-label="Kana Brush"><button id="sheetTab" role="tab" aria-selected="true" aria-controls="sheet">Reference</button><button id="practiceTab" role="tab" aria-selected="false" aria-controls="practice" tabindex="-1">Practise</button></nav></div>
+<header class="top"><div class="top-inner"><div class="brand"><div class="brand-name"><svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor" opacity=".13"/><path d="M8 23c5-1 7-6 9-11l3-6 5 3-4 6c-4 5-7 8-13 8Z" fill="currentColor"/><path d="M6 26c7 1 14 0 20-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Kana Brush</div><div class="brand-tools"><div class="brand-sub" lang="ja">ひらがな · カタカナ</div><button id="shareOpen" class="share-trigger" type="button" aria-haspopup="dialog" aria-label="Share Kana Brush"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button></div></div></div></header><div class="tab-bar"><nav class="tabs" role="tablist" aria-label="Kana Brush"><button id="sheetTab" role="tab" aria-selected="true" aria-controls="sheet">Reference</button><button id="practiceTab" role="tab" aria-selected="false" aria-controls="practice" tabindex="-1">Practise</button></nav></div>
 <main class="shell">
 <section id="practice" role="tabpanel" aria-labelledby="practiceTab" hidden>
-<div class="toolbar"><div class="set-picker"><span class="set-label">Sets</span><details class="set-menu" id="setMenu"><summary id="setSummary" aria-label="Choose practice sets">Basic (46)</summary><div class="set-options" role="group" aria-label="Practice sets"><label><input type="checkbox" value="basic" checked><span>Basic hiragana <small>46</small></span></label><label><input type="checkbox" value="dakuon"><span>Dakuon (濁音) <small>20</small></span></label><label><input type="checkbox" value="handakuon"><span>Handakuon (半濁音) <small>5</small></span></label><label><input type="checkbox" value="yoon"><span>Yōon (拗音) <small>33</small></span></label><button id="setsDone" type="button" class="secondary">Done</button></div></details></div><div class="score"><strong id="score" aria-live="polite" aria-label="Correct answers / total attempts this visit">0 / 0</strong><button class="reset restart" id="restart">Restart session</button></div></div>
-<div id="complete" class="result" hidden><div class="result-title" role="status">Practice set complete!</div><p class="result-tip">Every character in the selected sets has passed both checks. Choose more sets, reload to keep this session’s results, or restart to undo them.</p></div><div id="exercise"><div class="prompt"><div class="eyebrow">Write in hiragana</div><div id="romaji" class="romaji" aria-live="polite">a</div><p id="promptHint">Draw the character from memory.</p></div>
-<div class="drawing" id="drawing"><svg class="guides" viewBox="0 0 100 100" aria-hidden="true"><line x1="50" y1="0" x2="50" y2="100"/><line x1="0" y1="50" x2="100" y2="50"/></svg><canvas id="ink" class="ink" aria-label="Drawing canvas. Use a finger, stylus or mouse to write the hiragana."></canvas><svg id="reference" class="reference" viewBox="0 0 100 100" aria-hidden="true" hidden></svg></div>
+<div class="toolbar">
+ <div class="set-picker"><span class="set-label">Sets</span>
+  <details class="set-menu" id="setMenu">
+   <summary id="setSummary">Hiragana (46)</summary>
+   <div class="set-options">
+    <fieldset><legend>Scripts</legend>
+     <div class="script-options">
+      <label><input type="checkbox" name="script" value="hiragana" checked>Hiragana</label>
+      <label><input type="checkbox" name="script" value="katakana">Katakana</label>
+     </div>
+    </fieldset>
+    <fieldset><legend>Practice sets</legend>
+     <label><input type="checkbox" name="set" value="basic" checked><span>Basic <small>46</small></span></label>
+     <label><input type="checkbox" name="set" value="dakuon"><span>Dakuon (濁音) <small>20</small></span></label>
+     <label><input type="checkbox" name="set" value="handakuon"><span>Handakuon (半濁音) <small>5</small></span></label>
+     <label><input type="checkbox" name="set" value="yoon"><span>Yōon (拗音) <small>33</small></span></label>
+     <label><input type="checkbox" name="set" value="sokuon"><span><span id="sokuonLabel">Small tsu (っ)</span><small>3 words</small></span></label>
+     <label><input type="checkbox" name="set" value="long"><span><span id="longLabel">Long vowels (長音)</span><small>7</small></span></label>
+    </fieldset>
+    <div class="set-footer"><button id="setsDone" type="button" class="secondary">Done</button></div>
+   </div>
+  </details>
+ </div>
+ <div class="score"><strong id="score" aria-live="polite" aria-label="Correct answers / total attempts this visit">0 / 0</strong><button class="reset restart" id="restart">Restart session</button></div>
+</div>
+<div id="complete" class="result" hidden><div class="result-title" role="status">Practice set complete!</div><p class="result-tip">You’ve passed both checks for every prompt in these sets. Choose more sets, reload to keep this session’s results, or restart to undo them.</p></div><div id="exercise"><div class="prompt" aria-live="polite" aria-atomic="true"><div class="eyebrow" id="promptScript">Write in hiragana</div><div id="romaji" class="romaji">a</div><p id="promptHint">Draw the character from memory.</p></div>
+<div class="drawing" id="drawing"><svg class="guides" viewBox="0 0 100 100" aria-hidden="true"><line x1="50" y1="0" x2="50" y2="100"/><line x1="0" y1="50" x2="100" y2="50"/></svg><canvas id="ink" class="ink" aria-label="Drawing canvas. Use a finger, stylus or mouse to write the kana."></canvas><svg id="reference" class="reference" viewBox="0 0 100 100" aria-hidden="true" hidden></svg></div>
 <div class="canvas-caption"><span id="strokeCount">0 strokes</span><span id="canvasHint">Draw with your finger or mouse</span></div>
 <div class="actions" id="drawActions"><button id="undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5-5 5 5 5M4 10h10a5 5 0 0 1 0 10h-3"/></svg>Undo</button><button id="clear" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 15 9-10a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3l-8 8H8l-4-4Z M9 10l8 8 M12 20h8"/></svg>Clear</button><button id="check" class="primary">Check <span aria-hidden="true">✓</span></button></div>
 <div id="result" class="result" hidden><div class="result-top"><div class="answer-kana" id="answerKana" lang="ja"></div><div><div id="resultTitle" class="result-title" role="status"></div><p class="result-tip" id="resultTip"></p></div></div><div class="grade"><button id="got">Got it</button><button id="missed">Missed it</button></div><p class="grade-note" id="gradeNote">Your judgement is final.</p></div>
 </div><div class="foot" id="practiceFoot"><small id="storageNote">Shape only · no stroke order</small></div>
 </section>
-<section id="sheet" role="tabpanel" aria-labelledby="sheetTab"><div class="sheet-intro"><div class="sheet-top"><div class="eyebrow">Reference</div><button class="reset" id="reset">Reset progress</button></div><h1>Hiragana reference</h1><p>104 sounds and combinations. Tallies show correct / attempts across visits.</p></div><div id="sheetGrid"></div><p class="sheet-note">Printed and handwritten forms can differ slightly, especially き and さ.</p></section>
+<section id="sheet" role="tabpanel" aria-labelledby="sheetTab">
+ <div class="sheet-intro">
+  <div class="sheet-top"><h1>Reference</h1><button class="reset" id="reset" title="Reset progress for both scripts">Reset progress</button></div>
+  <fieldset class="sheet-options">
+   <legend class="sr-only">Reference script</legend>
+   <label><input type="radio" name="referenceScript" value="hiragana" checked>Hiragana <span lang="ja" aria-hidden="true">あ</span></label>
+   <label><input type="radio" name="referenceScript" value="katakana">Katakana <span lang="ja" aria-hidden="true">ア</span></label>
+  </fieldset>
+  <p id="sheetStats" aria-live="polite"></p>
+ </div>
+ <div id="sheetGrid"></div>
+ <p id="sheetNote" class="sheet-note"></p>
+</section>
 <div id="announcement" class="sr-only" aria-live="polite"></div></main>
 <dialog id="shareDialog" aria-labelledby="shareHeading">
  <div class="share-header"><h2 id="shareHeading">Share Kana Brush</h2><button id="shareClose" class="share-close" type="button" aria-label="Close share dialog" autofocus>×</button></div>
@@ -110,7 +214,7 @@
 'use strict';
 // Original, simplified centre-line models of ordinary handwritten hiragana.
 // Coordinates are in a 100 x 100 writing square. Each path is a single pen stroke.
-const DATA=[
+const HIRAGANA=[
 ['a','あ','M24 30 Q48 29 73 24|M48 13 Q35 48 44 76|M66 40 C65 55 49 76 30 80 C12 82 15 60 34 49 C61 32 87 49 84 67 Q81 82 64 88','Keep the top cross and the loop around the middle stroke.'],
 ['i','い','M24 27 C19 43 21 67 31 75 Q36 77 43 61|M68 29 Q82 43 83 63','Keep the two strokes separate, with the longer curve on the left.'],
 ['u','う','M40 18 Q53 23 64 23|M25 44 C57 29 78 38 70 61 Q64 78 42 88','Keep the small top stroke above the broad lower curve.'],
@@ -158,72 +262,331 @@ const DATA=[
 ['wo','を','M19 27 Q43 28 74 21|M47 13 Q40 38 25 48 C47 35 63 39 61 64|M82 39 C61 49 29 61 35 76 Q41 88 77 81','Use three strokes: the top bar, the small central bend, and the sweeping lower bowl.'],
 ['n','ん','M51 15 L23 75 C39 49 55 50 54 68 C52 91 76 85 85 59','Make one continuous stroke with a long descent and a rising right-hand finish.']
 ];
-// Extend the original stroke models with dakuten, handakuten and small ya/yu/yo.
-// All coordinates remain in the same 100×100 drawing area.
-const GROUPS=[
- {id:'basic',label:'Basic',title:'Basic hiragana (46)',description:'The 46 unmodified kana, in a–i–u–e–o order.'},
- {id:'dakuon',label:'Dakuon',title:'Dakuon · 濁音 (20)',description:'Voiced sounds marked with dakuten (゛). Di and du distinguish ぢ and づ from じ (ji) and ず (zu).'},
- {id:'handakuon',label:'Handakuon',title:'Handakuon · 半濁音 (5)',description:'P sounds marked with handakuten (゜).'},
- {id:'yoon',label:'Yōon',title:'Yōon · 拗音 (33)',description:'An i-row kana followed by small ゃ, ゅ or ょ.'}
+// The same reading can have very different strokes in the two scripts.
+const KATAKANA=[
+ ['a','ア','M17 24 L84 21 Q77 35 61 45|M49 36 Q49 69 27 84','Keep the top corner sharp and curve the middle stroke down to the left.'],
+ ['i','イ','M73 15 Q54 40 16 55|M53 35 L53 86','Start the upright stroke where the diagonal passes through the middle.'],
+ ['u','ウ','M50 13 L50 30|M19 30 L21 50|M20 32 L81 29 Q77 72 39 86','Put a short upright above the roof and leave the lower left open.'],
+ ['e','エ','M25 27 L75 25|M50 27 L50 74|M15 75 L85 73','Join the two bars with a central upright and make the bottom bar wider.'],
+ ['o','オ','M15 33 L85 30|M62 13 L63 79 Q63 85 51 80|M58 33 Q44 57 16 71','Place the upright right of centre and sweep the diagonal down to the left.'],
+ ['ka','カ','M18 34 L78 31 Q76 61 69 79 Q67 85 53 78|M48 14 Q46 63 17 84','Make a hooked outer corner and sweep the crossing stroke down to the left.'],
+ ['ki','キ','M23 32 L76 24|M16 57 L85 46|M43 13 L58 87','Slant the crossbars slightly upwards and lean the long centre stroke to the right.'],
+ ['ku','ク','M44 13 Q36 34 16 49|M38 27 L81 24 Q72 65 30 85','Start the top bar partway down the short diagonal and curve back to the lower left.'],
+ ['ke','ケ','M38 14 Q32 35 15 51|M32 32 L86 30|M62 32 Q60 68 32 86','Let the top bar extend past the long downward sweep.'],
+ ['ko','コ','M22 27 L79 25 L75 74|M21 76 L80 74','Leave the left side open and meet the lower bar with the right edge.'],
+ ['sa','サ','M13 37 L87 34|M33 19 L34 57|M67 14 Q72 69 42 85','Cross the bar twice and let only the right stroke curve down to the left.'],
+ ['shi','シ','M25 21 Q35 25 42 31|M16 42 Q26 45 34 51|M24 81 Q62 70 85 31','Stack the two short strokes down the left and sweep up from the lower left.'],
+ ['su','ス','M24 24 L73 22 Q56 60 15 80|M53 52 Q70 64 85 82','Make a broad sweep to the left and add the lower right leg at the bend.'],
+ ['se','セ','M15 42 L85 31 Q77 46 67 54|M37 15 L37 67 Q37 83 79 76','Run the tall left stroke through the slanted bar and turn it right at the bottom.'],
+ ['so','ソ','M22 23 Q31 34 35 47|M78 18 Q72 65 30 85','Keep the short stroke steep and start the long curve high on the right.'],
+ ['ta','タ','M45 13 Q36 34 16 50|M38 27 L82 24 Q72 65 27 86|M34 44 Q47 51 60 61','Add the short diagonal inside the open shape of ク.'],
+ ['chi','チ','M71 14 Q52 23 25 25|M14 46 L86 43|M55 22 Q59 70 29 86','Cross the middle bar with a stroke that begins at the sloping top line.'],
+ ['tsu','ツ','M17 27 Q24 37 29 51|M42 19 Q48 29 51 43|M83 22 Q77 68 32 85','Place two short strokes side by side across the top and sweep down from the right.'],
+ ['te','テ','M26 21 L75 19|M14 44 L86 41|M54 43 Q52 73 28 86','Leave a gap below the short top bar and start the curve on the longer bar.'],
+ ['to','ト','M40 14 L40 86|M41 39 Q61 46 78 58','Use a long upright with one short branch slanting down to the right.'],
+ ['na','ナ','M15 37 L85 34|M55 14 Q60 66 27 85','Start above the bar and bend the long stroke to the lower left.'],
+ ['ni','ニ','M26 29 L75 27|M15 73 L85 71','Leave a generous gap between the two bars and make the lower one longer.'],
+ ['nu','ヌ','M25 23 L77 21 Q63 63 17 83|M30 41 Q57 55 81 79','Cross the long sweep with a diagonal that starts well inside the top bar.'],
+ ['ne','ネ','M41 13 L57 21|M22 33 L75 30 Q50 55 13 68|M50 50 L50 88|M61 52 L86 68','Leave the top dash separate and drop an upright from the middle of the sweep.'],
+ ['no','ノ','M72 16 Q63 63 22 84','Write one long curve from high on the right to low on the left.'],
+ ['ha','ハ','M37 30 Q29 58 12 76|M62 27 Q80 49 89 75','Leave the two outward strokes separate at the top.'],
+ ['hi','ヒ','M78 27 Q53 39 26 42|M25 16 L25 65 Q25 84 81 76','Touch the upper diagonal to the left upright and turn smoothly along the bottom.'],
+ ['fu','フ','M18 26 L82 23 Q74 66 31 84','Make one sharp top corner followed by a long curve towards the lower left.'],
+ ['he','ヘ','M13 54 L39 28 Q43 24 49 30 Q68 49 88 64','Join the two slopes at a high bend slightly left of centre.'],
+ ['ho','ホ','M17 33 L83 30|M51 13 L51 80 Q51 86 39 80|M31 48 Q25 61 14 72|M69 47 Q80 57 87 71','Keep the two shorter side strokes separate from the central cross.'],
+ ['ma','マ','M13 28 L87 25 Q73 46 50 60|M32 45 Q52 61 67 82','Let the sweep from the top right meet the middle of the lower diagonal.'],
+ ['mi','ミ','M30 17 Q55 21 74 28|M31 43 Q51 46 69 54|M23 68 Q52 73 79 85','Use three downward-sloping strokes and make the bottom one the widest.'],
+ ['mu','ム','M46 16 Q34 53 15 77 L78 68|M62 44 Q77 62 86 81','Turn sharply at the bottom left and let the right diagonal cross the base.'],
+ ['me','メ','M74 14 Q58 61 16 85|M28 32 Q55 47 79 71','Cross two diagonals and let the longer one sweep down to the left.'],
+ ['mo','モ','M26 23 L75 21|M15 48 L85 45|M43 23 L43 70 Q43 83 78 78','Begin the upright at the top bar and curve it right below the wider bar.'],
+ ['ya','ヤ','M14 40 L86 27 Q79 42 67 53|M35 15 L52 86','Cross the rising bar with a long stroke that leans to the right.'],
+ ['yu','ユ','M26 30 L70 28 L64 71|M14 73 L86 71','Lean the right side inwards and extend the base beyond both ends of the top bar.'],
+ ['yo','ヨ','M22 24 L78 22 L76 81|M26 50 L76 48|M21 78 L76 76','Link all three bars on the right and leave the left side open.'],
+ ['ra','ラ','M27 20 L74 18|M17 41 L82 39 Q73 73 35 85','Keep the short upper bar apart from the lower bar and its curved return.'],
+ ['ri','リ','M30 19 L30 55|M70 14 L70 44 Q70 72 42 87','Keep the left stroke short and bend the longer right stroke towards the bottom left.'],
+ ['ru','ル','M35 25 Q37 65 13 82|M57 15 L57 80 Q78 69 89 48','Keep the strokes separate and turn the tall right stroke upwards at the bottom.'],
+ ['re','レ','M29 17 L29 82 Q66 68 85 39','Make one continuous stroke with a sharp turn from the upright to the rising curve.'],
+ ['ro','ロ','M20 24 L24 81|M21 25 L80 23 L76 80|M24 76 L76 75','Close the square with a bottom bar between the two sides.'],
+ ['wa','ワ','M19 24 L21 51|M20 26 L81 23 Q76 69 34 85','Leave the roof clear and curve the right side down to the lower left.'],
+ ['wo','ヲ','M21 24 L80 21|M24 48 L70 46|M80 21 Q72 67 30 85','Add a bar across the middle of the long outer sweep.'],
+ ['n','ン','M21 25 Q31 29 43 39|M21 80 Q62 70 85 30','Use a shallow short stroke and sweep up from the lower left.']
 ];
-const groupOf=DATA.map(()=> 'basic');
-const byKana=ch=>DATA.find(d=>d[1]===ch);
-const variants=d=>[d[2],...(d[4]||[])];
-// The base SVG path data uses absolute M/L/Q/C coordinates only.
+const SCRIPTS=['hiragana','katakana'];
+const GROUPS=[
+ {id:'basic',label:'Basic',title:'Basic kana',description:'The 46 basic kana in a–i–u–e–o order.'},
+ {id:'dakuon',label:'Dakuon',title:'Dakuon · 濁音'},
+ {id:'handakuon',label:'Handakuon',title:'Handakuon · 半濁音',description:'The small circle (゜) changes the h-row sounds to p sounds.'},
+ {id:'yoon',label:'Yōon',title:'Yōon · 拗音'},
+ {id:'sokuon',label:'Small tsu',title:'Small tsu · 促音'},
+ {id:'long',label:'Long vowels',title:'Long vowels · 長音'}
+];
+const DATA=[];
+const byKana=new Map();
+// Base paths use absolute M/L/Q/C coordinates in a 100 × 100 square.
 function transformPath(path,k,dx,dy){
  let i=0;
  return path.replace(/-?\d+(?:\.\d+)?/g,n=>String(Math.round((Number(n)*k+(i++%2?dy:dx))*100)/100));
 }
-function addKana(group,reading,ch,paths,tip){
- DATA.push([reading,ch,paths[0],tip,paths.slice(1)]);
- groupOf.push(group);
+function addKana(script,group,reading,kana,paths,tip,extra={}){
+ // Keep the original romaji keys for all existing hiragana progress.
+ const key=script==='hiragana'?reading:'katakana:'+reading;
+ const item={script,group,reading,kana,paths,tip,key,strokeCounts:paths.map(p=>p.split('|').length),...extra};
+ DATA.push(item);
+ byKana.set(kana,item);
 }
 const dakuten='M78 12 L84 21|M87 9 L93 18';
 const handakuten='M89 10 C96 10 96 22 89 22 C82 22 82 10 89 10';
-function marked(group,bases,chars,readings,mark){
- [...bases].forEach((base,i)=>{
-  const d=byKana(base);
-  addKana(group,readings[i],chars[i],variants(d).map(v=>transformPath(v,.86,0,8)+'|'+mark),
-   group==='dakuon'?'Write '+base+' with two short dakuten strokes at the upper right.':'Write '+base+' with a small handakuten circle at the upper right.');
+for(const [script,rows] of [['hiragana',HIRAGANA],['katakana',KATAKANA]]){
+ // The corresponding basic, voiced and small kana are 0x60 apart in Unicode.
+ const inScript=h=>script==='hiragana'?h:String.fromCodePoint(h.codePointAt(0)+0x60);
+ for(const [reading,kana,path,tip,other=[]] of rows){
+  addKana(script,'basic',reading,kana,[path,...other],tip);
+ }
+ function marked(group,bases,chars,readings,mark){
+  [...bases].forEach((h,i)=>{
+   const base=inScript(h),kana=inScript(chars[i]);
+   const paths=byKana.get(base).paths.map(v=>transformPath(v,.86,0,8)+'|'+mark);
+   const symbol=group==='dakuon'?'two short dakuten strokes':'a small handakuten circle';
+   const hint=readings[i]==='di'?'Voiced chi':readings[i]==='du'?'Voiced tsu':'';
+   addKana(script,group,readings[i],kana,paths,'Write '+base+' with '+symbol+' at the upper right.',{hint});
+  });
+ }
+ marked('dakuon','かきくけこ','がぎぐげご',['ga','gi','gu','ge','go'],dakuten);
+ marked('dakuon','さしすせそ','ざじずぜぞ',['za','ji','zu','ze','zo'],dakuten);
+ marked('dakuon','たちつてと','だぢづでど',['da','di','du','de','do'],dakuten);
+ marked('dakuon','はひふへほ','ばびぶべぼ',['ba','bi','bu','be','bo'],dakuten);
+ marked('handakuon','はひふへほ','ぱぴぷぺぽ',['pa','pi','pu','pe','po'],handakuten);
+ for(const [h,prefix] of [['き','ky'],['ぎ','gy'],['し','sh'],['じ','j'],['ち','ch'],['に','ny'],['ひ','hy'],['び','by'],['ぴ','py'],['み','my'],['り','ry']]){
+  const base=inScript(h);
+  for(const [full,small,vowel] of [['や','ゃ','a'],['ゆ','ゅ','u'],['よ','ょ','o']]){
+   const tail=byKana.get(inScript(full)),suffix=inScript(small);
+   const paths=byKana.get(base).paths.flatMap(a=>tail.paths.map(b=>transformPath(a,.58,0,18)+'|'+transformPath(b,.35,59,43)));
+   addKana(script,'yoon',prefix+vowel,base+suffix,paths,'Write '+base+' first, then place a smaller '+suffix+' at its lower right.',{tailStrokes:tail.paths[0].split('|').length});
+  }
+ }
+ // Small tsu uses the same strokes as tsu, so compare size before normalising.
+ const tsu=byKana.get(inScript('つ'));
+ tsu.hasSmallForm=true;
+ const paths=tsu.paths.map(path=>transformPath(path,.62,19,33));
+ const tip=script==='hiragana'?'Write っ small and low in one curved stroke, sweeping back to the left.':'Keep ッ low and small, with the two short strokes side by side.';
+ addKana(script,'sokuon','small tsu',inScript('っ'),paths,tip,{small:true});
+}
+// Use spelling-based romaji so ei/ee and ou/oo have distinct prompts and tallies.
+const longSounds={a:'ā',i:'ī',u:'ū',e:'ē',o:'ō'};
+for(const [kana,example] of [
+ ['ああ','おかあさん (mother)'],['いい','いい (good)'],['うう','くうき (air)'],
+ ['えい','えいが (film)'],['おう','おうさま (king)'],
+ ['ええ','ええ (yes)'],['おお','おおきい (big)']
+]){
+ const [left,right]=[...kana].map(ch=>byKana.get(ch));
+ const paths=left.paths.flatMap(a=>right.paths.map(b=>
+  transformPath(a,.5,0,25)+'|'+transformPath(b,.5,50,25)));
+ const hint='Long '+left.reading+' ('+longSounds[left.reading]+') · Write two full-size kana.';
+ const tip='Add a full-size '+right.kana+' for the extra beat, as in '+example+'.';
+ addKana('hiragana','long',left.reading+right.reading,kana,paths,tip,{hint,tailStrokes:right.strokeCounts[0]});
+}
+for(const [base,reading] of [['ア','ā'],['イ','ī'],['ウ','ū'],['エ','ē'],['オ','ō']]){
+ const item=byKana.get(base);
+ const paths=item.paths.map(path=>transformPath(path,.51,0,24.5)+'|M56 50 L94 50');
+ addKana('katakana','long',reading,base+'ー',paths,'Write '+base+' on the left and centre the horizontal ー on its right.',{hint:'Long '+item.reading+' · Write the vowel and its mark.'});
+}
+// Draw once per script for the session. Each word has its own place in the
+// practice list, but all words in a script share its small-tsu progress key.
+const tsuWordsPerScript=3;
+const tsuWords={
+ hiragana:[
+  ['きって','kitte','Postage stamp'],['きっぷ','kippu','Ticket'],
+  ['にっき','nikki','Diary'],['ざっし','zasshi','Magazine'],
+  ['はっぱ','happa','Leaf'],['もっと','motto','More'],
+  ['がっこう','gakkou','School'],['あさって','asatte','Day after tomorrow'],
+  ['せっけん','sekken','Soap'],['なっとう','nattou','Fermented soybeans'],
+  ['ねっこ','nekko','Root'],['しっぽ','shippo','Tail'],
+  ['おっと','otto','Husband'],['さっか','sakka','Writer'],
+  ['じっか','jikka','Family home'],['ひっこし','hikkoshi','Moving house'],
+  ['けっこん','kekkon','Marriage'],['けっか','kekka','Result'],
+  ['じっけん','jikken','Experiment'],['しっぱい','shippai','Failure'],
+  ['にっぽん','nippon','Japan'],['きっかけ','kikkake','Trigger or occasion'],
+  ['みっか','mikka','Three days'],['よっか','yokka','Four days'],
+  ['いっかい','ikkai','Once'],['いっぷん','ippun','One minute'],
+  ['いっぽ','ippo','One step'],['いっぱい','ippai','A lot'],
+  ['まっか','makka','Bright red'],['まっしろ','masshiro','Pure white'],
+  ['まっくろ','makkuro','Pitch black'],['まっすぐ','massugu','Straight ahead'],
+  ['さっき','sakki','A moment ago'],['さっそく','sassoku','Right away'],
+  ['ずっと','zutto','All along'],['やっと','yatto','At last'],
+  ['きっと','kitto','Surely'],['そっと','sotto','Gently'],
+  ['ゆっくり','yukkuri','Slowly'],['はっきり','hakkiri','Clearly'],
+  ['しっかり','shikkari','Firmly'],['ぴったり','pittari','A perfect fit'],
+  ['たっぷり','tappuri','Plenty'],['すっかり','sukkari','Completely'],
+  ['びっくり','bikkuri','Surprise'],['がっかり','gakkari','Disappointment'],
+  ['にっこり','nikkori','With a smile'],['うっかり','ukkari','By mistake'],
+  ['こっそり','kossori','Secretly'],['やっぱり','yappari','As expected']
+ ],
+ katakana:[
+  ['バッグ','baggu','Bag'],['カップ','kappu','Cup'],
+  ['ベッド','beddo','Bed'],['ペット','petto','Pet'],
+  ['ネット','netto','Internet'],['コップ','koppu','Drinking glass'],
+  ['チケット','chiketto','Ticket'],['トラック','torakku','Truck'],
+  ['ポケット','poketto','Pocket'],['スリッパ','surippa','Slippers'],
+  ['ソックス','sokkusu','Socks'],['ニット','nitto','Knitwear'],
+  ['マット','matto','Mat'],['モップ','moppu','Mop'],
+  ['ボックス','bokkusu','Box'],['クリップ','kurippu','Paper clip'],
+  ['ラップ','rappu','Plastic wrap'],['パック','pakku','Pack'],
+  ['コロッケ','korokke','Croquette'],['ナッツ','nattsu','Nuts'],
+  ['スナック','sunakku','Snack'],['ミックス','mikkusu','Mix'],
+  ['ロボット','robotto','Robot'],['ロケット','roketto','Rocket'],
+  ['ヨット','yotto','Yacht'],['マップ','mappu','Map'],
+  ['ラケット','raketto','Racket'],['バット','batto','Baseball bat'],
+  ['キック','kikku','Kick'],['ヒット','hitto','Hit'],
+  ['レッスン','ressun','Lesson'],['ステップ','suteppu','Step'],
+  ['スタッフ','sutaffu','Staff'],['チップ','chippu','Tip'],
+  ['セット','setto','Set'],['キット','kitto','Kit'],
+  ['ブロック','burokku','Block'],['コミック','komikku','Comic book'],
+  ['バッジ','bajji','Badge'],['グッズ','guzzu','Merchandise'],
+  ['クリック','kurikku','Click'],['リセット','risetto','Reset'],
+  ['ロック','rokku','Rock music'],['ノック','nokku','Knock'],
+  ['ストップ','sutoppu','Stop'],['カット','katto','Cut'],
+  ['トップ','toppu','Top'],['ワックス','wakkusu','Wax'],
+  ['ブラック','burakku','Black'],['レッド','reddo','Red']
+ ]
+};
+function wordExercise(d,[kana,reading,meaning]){
+ return {
+  script:d.script,group:d.group,key:d.key,kana,reading,
+  letters:[...kana].map(ch=>byKana.get(ch)),tsuIndex:kana.indexOf(d.kana),
+  double:reading.match(/([a-z])\1/)[0],hint:meaning+' · Write the whole word.'
+ };
+}
+function sessionExercises(){
+ return DATA.flatMap(d=>{
+  if(d.group!=='sokuon')return [d];
+  const pool=tsuWords[d.script].slice();
+  return Array.from({length:tsuWordsPerScript},()=>{
+   const [word]=pool.splice(Math.floor(Math.random()*pool.length),1);
+   return wordExercise(d,word);
+  });
  });
 }
-marked('dakuon','かきくけこ','がぎぐげご',['ga','gi','gu','ge','go'],dakuten);
-marked('dakuon','さしすせそ','ざじずぜぞ',['za','ji','zu','ze','zo'],dakuten);
-marked('dakuon','たちつてと','だぢづでど',['da','di','du','de','do'],dakuten);
-marked('dakuon','はひふへほ','ばびぶべぼ',['ba','bi','bu','be','bo'],dakuten);
-marked('handakuon','はひふへほ','ぱぴぷぺぽ',['pa','pi','pu','pe','po'],handakuten);
-const smallKana=[['や','ゃ','a'],['ゆ','ゅ','u'],['よ','ょ','o']];
-for(const [base,prefix] of [['き','ky'],['ぎ','gy'],['し','sh'],['じ','j'],['ち','ch'],['に','ny'],['ひ','hy'],['び','by'],['ぴ','py'],['み','my'],['り','ry']]){
- for(const [full,small,vowel] of smallKana){
-  const paths=variants(byKana(base)).flatMap(a=>variants(byKana(full)).map(b=>transformPath(a,.58,0,18)+'|'+transformPath(b,.35,59,43)));
-  addKana('yoon',prefix+vowel,base+small,paths,'Write '+base+' at normal size, with a smaller '+small+' beside its lower right.');
- }
-}
+let exercises=sessionExercises();
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
-const STORE='kana-brush-v1';let saved={}, storageOK=true;
-try{saved=JSON.parse(localStorage.getItem(STORE)||'{}')||{};if(typeof saved!=='object')saved={};}catch(e){storageOK=false;saved={};}
-let selected=new Set(Array.isArray(saved.sets)?saved.sets.filter(id=>GROUPS.some(g=>g.id===id)):['basic']), hard={}, tallies={};if(!selected.size)selected.add('basic');
-for(const [r] of DATA){let v=Number(saved.hard?.[r]);if(Number.isFinite(v)&&v>0)hard[r]=Math.min(8,v);}
-for(const [r] of DATA){const t=saved.tallies?.[r];if(t&&Number.isSafeInteger(t.attempts)&&t.attempts>=0&&Number.isSafeInteger(t.correct)&&t.correct>=0&&t.correct<=t.attempts)tallies[r]={correct:t.correct,attempts:t.attempts};}
-// Snapshot the persisted progress at the beginning of this visit.
+const STORE='kana-brush-v1';
+let saved={},storageOK=true;
+try{
+ saved=JSON.parse(localStorage.getItem(STORE)||'{}')||{};
+ if(typeof saved!=='object')saved={};
+}catch(e){storageOK=false;saved={};}
+const scripts=new Set(SCRIPTS.filter(id=>Array.isArray(saved.scripts)&&saved.scripts.includes(id)));
+if(!scripts.size)scripts.add('hiragana');
+const selected=new Set(GROUPS.map(g=>g.id).filter(id=>Array.isArray(saved.sets)&&saved.sets.includes(id)));
+let sheetScript=saved.sheetScript==='katakana'?'katakana':'hiragana';
+let hard={},tallies={};
+for(const {key} of DATA){
+ const v=Number(saved.hard?.[key]);
+ if(Number.isFinite(v)&&v>0)hard[key]=Math.min(8,v);
+ const t=saved.tallies?.[key];
+ if(t&&Number.isSafeInteger(t.attempts)&&t.attempts>=0&&Number.isSafeInteger(t.correct)&&t.correct>=0&&t.correct<=t.attempts)
+  tallies[key]={correct:t.correct,attempts:t.attempts};
+}
 function copyProgress(){return JSON.parse(JSON.stringify({hard,tallies}));}
 let sessionStart=copyProgress();
-function save(){try{localStorage.setItem(STORE,JSON.stringify({sets:[...selected],hard,tallies}));storageOK=true;}catch(e){storageOK=false;} $('storageNote').textContent=storageOK?'Shape only · no stroke order':'Progress stays in this visit';}
-const setInputs=[...document.querySelectorAll('#setMenu input')];
-function updateSetMenu(){
- for(const input of setInputs){input.checked=selected.has(input.value);input.disabled=input.checked&&selected.size===1;}
- const count=groupOf.filter(g=>selected.has(g)).length;
- $('setSummary').textContent=selected.size===1?GROUPS.find(g=>selected.has(g.id)).label+' ('+count+')':selected.size+' sets ('+count+')';
+function save(){
+ try{localStorage.setItem(STORE,JSON.stringify({sets:[...selected],scripts:[...scripts],sheetScript,hard,tallies}));storageOK=true;}
+ catch(e){storageOK=false;}
+ $('storageNote').textContent=storageOK?'Shape only · no stroke order':'Progress stays in this visit';
 }
-updateSetMenu();if(!storageOK)$('storageNote').textContent='Progress stays in this visit';
+const scriptInputs=[...document.querySelectorAll('#setMenu input[name="script"]')];
+const setInputs=[...document.querySelectorAll('#setMenu input[name="set"]')];
+function included(d){return scripts.has(d.script)&&selected.has(d.group);}
+function updateSetMenu(){
+ for(const input of scriptInputs){
+  input.checked=scripts.has(input.value);
+  input.disabled=input.checked&&scripts.size===1;
+ }
+ $('longLabel').textContent=scripts.has('hiragana')?'Long vowels (長音)':'Long vowels (ー)';
+ const smallTsu=scripts.size===2?'っ / ッ':scripts.has('hiragana')?'っ':'ッ';
+ $('sokuonLabel').textContent='Small tsu ('+smallTsu+')';
+ const counts=new Map();
+ for(const d of exercises)if(scripts.has(d.script))counts.set(d.group,(counts.get(d.group)||0)+1);
+ for(const id of selected)if(!counts.has(id))selected.delete(id);
+ if(!selected.size)selected.add('basic');
+ for(const input of setInputs){
+  const count=counts.get(input.value)||0;
+  input.checked=selected.has(input.value);
+  input.disabled=!count||(input.checked&&selected.size===1);
+  input.closest('label').querySelector('small').textContent=input.value==='sokuon'?count+(count===1?' word':' words'):count;
+ }
+ const label=scripts.size===2?'Both scripts':scripts.has('katakana')?'Katakana':'Hiragana';
+ const summary=label+' ('+exercises.filter(included).length+')';
+ const details=GROUPS.filter(g=>selected.has(g.id)).map(g=>g.label).join(', ');
+ $('setSummary').textContent=summary;
+ $('setSummary').title=details;
+ $('setSummary').setAttribute('aria-label','Choose practice sets. '+summary+'. '+details);
+}
+updateSetMenu();
+if(!storageOK)$('storageNote').textContent='Progress stays in this visit';
 const mastered=new Set();let verdict=null;
-let current=-1, strokes=[], active=null, locked=false, correct=0, graded=0, resetTimer=0, armedUntil=0;
-const canvas=$('ink'),ctx=canvas.getContext('2d'), ref=$('reference');
-function choose(){let choices=DATA.map((d,i)=>({i,w:1+(hard[d[0]]||0)})).filter(x=>selected.has(groupOf[x.i])&&!mastered.has(x.i));if(!choices.length)return -1;if(choices.length>1)choices=choices.filter(x=>x.i!==current);let r=Math.random()*choices.reduce((s,x)=>s+x.w,0);for(const x of choices){r-=x.w;if(r<0)return x.i;}return choices[choices.length-1].i;}
-function next(){current=choose();strokes=[];active=null;locked=false;verdict=null;$('practiceFoot').hidden=false;$('complete').hidden=current!==-1;$('exercise').hidden=current===-1;if(current===-1)return;requestAnimationFrame(fitPractice);$('romaji').textContent=DATA[current][0];$('promptHint').textContent=DATA[current][0]==='di'?'Voiced chi (distinct from ji).':DATA[current][0]==='du'?'Voiced tsu (distinct from zu).': '';$('promptHint').hidden=!$('promptHint').textContent;$('drawing').classList.remove('locked');ref.hidden=true;ref.setAttribute('hidden','');ref.replaceChildren();$('result').hidden=true;$('drawActions').hidden=false;$('canvasHint').textContent='Draw with your finger or mouse';redraw();updateButtons();}
+let current=-1,strokes=[],active=null,locked=false,correct=0,graded=0,resetTimer=0,armedUntil=0;
+const canvas=$('ink'),ctx=canvas.getContext('2d'),ref=$('reference');
+const guides=$('drawing').querySelector('.guides');
+// A single kana occupies 100 × 100 units, even when several share the pad.
+let board={width:100,height:100,top:0};
+function configureBoard(d){
+ const count=d.letters?.length||1;
+ const width=count*100,height=count===1?100:width/2;
+ board={width,height,top:(height-100)/2};
+ $('drawing').classList.toggle('word-pad',!!d.letters);
+ for(const svg of [guides,ref])svg.setAttribute('viewBox','0 0 '+width+' '+height);
+ guides.replaceChildren();
+ function line(x1,y1,x2,y2,divider=false){
+  const el=document.createElementNS(NS,'line');
+  for(const [name,v] of Object.entries({x1,y1,x2,y2}))el.setAttribute(name,v);
+  if(divider)el.classList.add('divider');
+  guides.append(el);
+ }
+ for(let x=0;x<width;x+=100){
+  if(x)line(x,0,x,height,true);
+  line(x+50,0,x+50,height);
+ }
+ line(0,height/2,width,height/2);
+}
+function showText(el,text,focus){
+ el.classList.toggle('word',!!focus);
+ if(!focus){el.textContent=text;return;}
+ const start=text.indexOf(focus);
+ const span=document.createElement('span');
+ span.className='word-focus';span.textContent=focus;
+ if(/[gp]/.test(focus))span.classList.add('descenders');
+ el.replaceChildren(text.slice(0,start),span,text.slice(start+focus.length));
+}
+function choose(){
+ let choices=exercises.map((d,i)=>({i,w:1+(hard[d.key]||0)})).filter(x=>included(exercises[x.i])&&!mastered.has(x.i));
+ if(!choices.length)return -1;
+ if(choices.length>1)choices=choices.filter(x=>x.i!==current);
+ let r=Math.random()*choices.reduce((s,x)=>s+x.w,0);
+ for(const x of choices){r-=x.w;if(r<0)return x.i;}
+ return choices[choices.length-1].i;
+}
+function next(){
+ current=choose();strokes=[];active=null;locked=false;verdict=null;
+ $('practiceFoot').hidden=false;
+ $('complete').hidden=current!==-1;$('exercise').hidden=current===-1;
+ if(current===-1)return;
+ const d=exercises[current];
+ configureBoard(d);
+ $('promptScript').textContent='Write in '+d.script;
+ $('promptScript').dataset.script=d.script;
+ showText($('romaji'),d.reading,d.double);
+ $('promptHint').textContent=d.hint||'';
+ $('promptHint').hidden=!d.hint;
+ canvas.setAttribute('aria-label','Drawing canvas. Write '+d.reading+' in '+d.script+'.');
+ $('drawing').classList.remove('locked');
+ ref.setAttribute('hidden','');ref.replaceChildren();
+ $('result').hidden=true;$('drawActions').hidden=false;
+ $('canvasHint').textContent=d.letters?'One kana per box':'Draw with your finger or mouse';
+ redraw();updateButtons();requestAnimationFrame(fitPractice);
+}
 function updateButtons(){const n=strokes.length;$('strokeCount').textContent=n+' stroke'+(n===1?'':'s');$('undo').disabled=locked||n===0;$('clear').disabled=locked||n===0;}
-function redraw(){if(!ctx)return;const w=canvas.width,h=canvas.height;if(!w||!h)return;ctx.clearRect(0,0,w,h);ctx.save();ctx.scale(w/100,h/100);ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim();ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=2.9;ctx.lineCap='round';ctx.lineJoin='round';for(const s of strokes){if(!s.length)continue;ctx.beginPath();if(s.length===1){ctx.arc(s[0][0],s[0][1],1.45,0,Math.PI*2);ctx.fill();continue;}ctx.moveTo(...s[0]);for(let i=1;i<s.length;i++)ctx.lineTo(...s[i]);ctx.stroke();}ctx.restore();}
-// Fill the available viewport with the largest square, measuring whichever
+function redraw(){if(!ctx)return;const w=canvas.width,h=canvas.height;if(!w||!h)return;ctx.clearRect(0,0,w,h);ctx.save();ctx.scale(w/board.width,h/board.height);ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim();ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=2.9;ctx.lineCap='round';ctx.lineJoin='round';for(const s of strokes){if(!s.length)continue;ctx.beginPath();if(s.length===1){ctx.arc(s[0][0],s[0][1],1.45,0,Math.PI*2);ctx.fill();continue;}ctx.moveTo(...s[0]);for(let i=1;i<s.length;i++)ctx.lineTo(...s[i]);ctx.stroke();}ctx.restore();}
+// Fit the writing pad to the available viewport, measuring whichever
 // controls are currently visible. Never reserve feedback space in advance.
 function fitPractice(){
  if($('practice').hidden||$('exercise').hidden)return;
@@ -246,7 +609,11 @@ window.visualViewport?.addEventListener('resize',fitPractice);
 document.fonts?.ready.then(fitPractice);
 function resize(){const rect=canvas.getBoundingClientRect();if(!rect.width)return;const dpr=Math.min(window.devicePixelRatio||1,3);canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);redraw();}
 if('ResizeObserver'in window)new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize);const dark=matchMedia('(prefers-color-scheme:dark)');dark.addEventListener?.('change',redraw);
-function point(e){let b=canvas.getBoundingClientRect();return [Math.max(0,Math.min(100,(e.clientX-b.left)*100/b.width)),Math.max(0,Math.min(100,(e.clientY-b.top)*100/b.height))];}
+function point(e){
+ const b=canvas.getBoundingClientRect();
+ const x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
+ return [Math.max(0,Math.min(1,x))*board.width,Math.max(0,Math.min(1,y))*board.height];
+}
 function addPoint(e){if(!active)return;const p=point(e),s=active.stroke;if(Math.hypot(p[0]-s[s.length-1][0],p[1]-s[s.length-1][1])>.13)s.push(p);}
 canvas.addEventListener('pointerdown',e=>{if(locked||active||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();const s=[point(e)];strokes.push(s);active={id:e.pointerId,stroke:s};try{canvas.setPointerCapture(e.pointerId);}catch{}redraw();updateButtons();});
 canvas.addEventListener('pointermove',e=>{if(locked||!active||e.pointerId!==active.id)return;e.preventDefault();const samples=e.getCoalescedEvents?.()||[];for(const p of samples.length?samples:[e])addPoint(p);redraw();});
@@ -261,26 +628,185 @@ function length(s){let d=0;for(let i=1;i<s.length;i++)d+=dist(s[i-1],s[i]);retur
 function dist(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1]);}
 function resample(s,n=32){if(s.length===1)return Array.from({length:n},()=>s[0]);const cum=[0];for(let i=1;i<s.length;i++)cum.push(cum[i-1]+dist(s[i-1],s[i]));let total=cum.at(-1);if(total<.0001)return Array.from({length:n},()=>s[0]);let j=1;return Array.from({length:n},(_,i)=>{let t=i*total/(n-1);while(j<cum.length-1&&cum[j]<t)j++;let f=(t-cum[j-1])/Math.max(.00001,cum[j]-cum[j-1]);return [s[j-1][0]+f*(s[j][0]-s[j-1][0]),s[j-1][1]+f*(s[j][1]-s[j-1][1])];});}
 function norm(ss){const b=bounds(ss);if(!Number.isFinite(b.size)||b.size<.01)throw Error('Not enough shape');return ss.map(s=>resample(s).map(([x,y])=>[(x-b.cx)/b.size,(y-b.cy)/b.size]));}
-let models=null;
-function getModels(){if(models)return models;const svg=document.createElementNS(NS,'svg');svg.setAttribute('width','1');svg.setAttribute('height','1');svg.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none';document.body.append(svg);try{models=DATA.map(d=>[d[2],...(d[4]||[])].map(str=>{const paths=str.split('|');const raw=paths.map(p=>{const el=document.createElementNS(NS,'path');el.setAttribute('d',p);svg.append(el);const len=el.getTotalLength();const samples=Array.from({length:64},(_,i)=>{const p=el.getPointAtLength(len*i/63);return [p.x,p.y];});el.remove();return samples;});return {paths,raw,normal:norm(raw)};}));return models;}finally{svg.remove();}}
+// Sample each model once. Keep the measuring path in the document for mobile browsers.
+const models=new Map();
+const measureSVG=document.createElementNS(NS,'svg');
+measureSVG.setAttribute('aria-hidden','true');
+measureSVG.style.cssText='position:absolute;top:0;left:-9999px;width:1px;height:1px;visibility:hidden;pointer-events:none';
+const measurePath=document.createElementNS(NS,'path');
+measureSVG.append(measurePath);
+document.body.append(measureSVG);
+function modelsFor(d){
+ if(!models.has(d)){
+  const variants=d.paths.map(str=>{
+   const paths=str.split('|');
+   const raw=paths.map(path=>{
+    measurePath.setAttribute('d',path);
+    const len=measurePath.getTotalLength();
+    return Array.from({length:64},(_,i)=>{
+     const p=measurePath.getPointAtLength(len*i/63);
+     return [p.x,p.y];
+    });
+   });
+   return {paths,raw,normal:norm(raw)};
+  });
+  models.set(d,variants);
+ }
+ return models.get(d);
+}
 function directed(a,b){let sum=0;for(const p of a){let m=Infinity;for(const q of b)m=Math.min(m,dist(p,q));sum+=m;}return sum/a.length;}
 function strokeCost(a,b){let chamfer=(directed(a,b)+directed(b,a))/2;let same=(dist(a[0],b[0])+dist(a.at(-1),b.at(-1)))/2,rev=(dist(a[0],b.at(-1))+dist(a.at(-1),b[0]))/2;let end=Math.min(same,rev);let l=Math.abs(length(a)-length(b));return .70*chamfer+.22*end+.08*Math.min(l,.7);}
 function compare(a,b){if(a.length!==b.length)return Infinity;let mat=a.map(s=>b.map(t=>strokeCost(s,t))),best=Infinity;const ordered=mat.map(row=>row.map((_,j)=>j).sort((x,y)=>row[x]-row[y]));function visit(i,mask,sum,worst){if(.76*sum/a.length+.24*worst>=best)return;if(i===a.length){best=Math.min(best,.76*sum/a.length+.24*worst);return;}for(const j of ordered[i])if(!(mask&(1<<j)))visit(i+1,mask|(1<<j),sum+mat[i][j],Math.max(worst,mat[i][j]));}visit(0,0,0,0);return best;}
-function judge(){const d=DATA[current];if(!strokes.length)return {kind:'none',title:'Compare for yourself',tip:'No drawing was recorded, so mark whether you remembered the shape.'};if(!ctx)return {kind:'none',title:'Compare for yourself',tip:'The drawing canvas is unavailable, but you can still grade your answer.'};try{const all=getModels(),variants=all[current],counts=[...new Set(variants.map(v=>v.normal.length))];if(!counts.includes(strokes.length))return {kind:'no',title:'Check the stroke count',tip:`${d[1]} usually has ${counts.join(' or ')} stroke${counts.length===1&&counts[0]===1?'':'s'}; you drew ${strokes.length}.`};if(bounds(strokes).size<8)return {kind:'none',title:'Compare for yourself',tip:'The drawing is too small for a reliable shape check.'};// Check the relative size of the small kana separately: whole-shape matching
-// alone can be too forgiving when the second character is written full size.
-if(groupOf[current]==='yoon'){
- const small=DATA[current][1][1],full=({'ゃ':'や','ゅ':'ゆ','ょ':'よ'})[small];
- const n=byKana(full)[2].split('|').length;
- function heightRatio(ss){const ordered=ss.slice().sort((a,b)=>bounds([a]).cx-bounds([b]).cx);return bounds(ordered.slice(-n)).h/Math.max(1e-6,bounds(ordered.slice(0,-n)).h);}
- const ratio=heightRatio(strokes),limit=Math.max(...variants.map(v=>heightRatio(v.raw)))*1.38;
- if(ratio>limit)return {kind:'no',title:'Make the second kana smaller',tip:d[3]};
+// Assign each complete stroke to a box by its centre. This also works when
+// the user returns to an earlier kana to add a voicing mark.
+function wordBoxes(d,ink){
+ const boxes=d.letters.map(()=>[]);
+ for(const stroke of ink){
+  const col=Math.max(0,Math.min(boxes.length-1,Math.floor(bounds([stroke]).cx/100)));
+  boxes[col].push(stroke.map(([x,y])=>[x-100*col,y-board.top]));
+ }
+ return boxes;
 }
-const user=norm(strokes);const costs=all.map(vs=>Math.min(...vs.map(v=>compare(user,v.normal))));let score=costs[current],nearest=-1;for(let i=0;i<costs.length;i++)if(i!==current&&(nearest<0||costs[i]<costs[nearest]))nearest=i;let rival=costs[nearest];if(rival<.145&&rival+.017<score)return {kind:'no',title:'Looks closer to '+DATA[nearest][1],tip:d[3]};if(score<=.105||(score<=.13&&score+.008<rival))return {kind:'yes',title:'Looks right!',tip:d[3]};if(score<=.16&&Math.abs(rival-score)<.018)return {kind:'no',title:'Close — check the distinguishing shape',tip:d[3]};return {kind:'no',title:'Shape needs another try',tip:d[3]};}catch(e){return {kind:'none',title:'Compare for yourself',tip:'The shape checker is unavailable, but you can still grade your answer.'};}}
-function overlay(){const d=DATA[current];let paths=d[2].split('|'),raw=null;try{const variants=getModels()[current];let v=variants[0];if(strokes.length){let a=norm(strokes);for(const alt of variants)if(compare(a,alt.normal)<compare(a,v.normal))v=alt;}paths=v.paths;raw=v.raw;}catch{}const g=document.createElementNS(NS,'g');if(raw&&strokes.length){const a=bounds(strokes),b=bounds(raw);if(a.size>=24){let scale=Math.min(1.18,Math.max(.55,a.size/b.size));let cx=Math.max(b.w*scale/2+3,Math.min(97-b.w*scale/2,a.cx)),cy=Math.max(b.h*scale/2+3,Math.min(97-b.h*scale/2,a.cy));g.setAttribute('transform',`translate(${cx} ${cy}) scale(${scale}) translate(${-b.cx} ${-b.cy})`);}}for(const d of paths){const p=document.createElementNS(NS,'path');p.setAttribute('d',d);g.append(p);}ref.replaceChildren(g);ref.removeAttribute('hidden');}
-$('check').onclick=()=>{if(locked)return;active=null;locked=true;$('drawing').classList.add('locked');updateButtons();const j=judge();verdict=j.kind;overlay();$('answerKana').textContent=DATA[current][1];$('resultTitle').textContent=j.title;$('resultTip').textContent=j.tip;$('got').className=j.kind==='yes'?'suggest-yes':'';$('missed').className=j.kind==='no'?'suggest-no':'';$('gradeNote').textContent=j.kind==='none'?'No automatic suggestion · your judgement is final.':'Highlighted answer is a suggestion · your judgement is final.';$('drawActions').hidden=true;$('canvasHint').textContent='Red = reference shape';$('result').hidden=false;$('practiceFoot').hidden=true;requestAnimationFrame(fitPractice);};
-function grade(ok){if(!locked)return;const r=DATA[current][0];graded++;const t=tallies[r]||(tallies[r]={correct:0,attempts:0});t.attempts++;if(ok)t.correct++;refreshTallies();if(ok){if(verdict==='yes')mastered.add(current);correct++;hard[r]=Math.max(0,(hard[r]||0)-1);if(!hard[r])delete hard[r];}else hard[r]=Math.min(8,(hard[r]||0)+2);$('score').textContent=correct+' / '+graded;save();next();}
+function judge(){
+ const d=exercises[current];
+ if(!strokes.length)return {kind:'none',title:'Compare for yourself',tip:d.letters?'Check the whole word against the red example, then grade your answer.':'No drawing was recorded, so mark whether you remembered the shape.'};
+ if(!ctx)return {kind:'none',title:'Compare for yourself',tip:'The drawing canvas is unavailable, but you can still grade your answer.'};
+ try{
+  return d.letters?judgeWord(d,wordBoxes(d,strokes)):judgeKana(d,strokes);
+ }catch(e){return {kind:'none',title:'Compare for yourself',tip:'The shape checker is unavailable, but you can still grade your answer.'};}
+}
+function judgeWord(d,boxes){
+ const i=d.tsuIndex,tsu=d.letters[i].kana;
+ if(boxes.some(box=>!box.length))
+  return {kind:'no',title:'Write the whole word',tip:'Use one box per kana, with a small '+tsu+' in box '+(i+1)+'.'};
+ const small=bounds(boxes[i]),before=bounds(boxes[i-1]),after=bounds(boxes[i+1]);
+ if(small.size>.85*(before.size+after.size)/2||small.cy<(before.cy+after.cy)/2-5)
+  return {kind:'no',title:'Keep '+tsu+' small and low',tip:'Write '+tsu+' a little lower and smaller than '+d.kana[i-1]+' and '+d.kana[i+1]+'.'};
+ // Compare one kana at a time, prioritising feedback on small tsu.
+ const order=[i,...[...boxes.keys()].filter(n=>n!==i)];
+ for(const n of order){
+  const result=judgeKana(d.letters[n],boxes[n]);
+  if(result.kind!=='yes')return {...result,title:'Box '+(n+1)+' · '+result.title};
+ }
+ return {kind:'yes',title:'Looks right!',tip:'The small '+tsu+' marks the doubled '+d.double[0]+' in '+d.reading+'.'};
+}
+function judgeKana(d,strokes){
+ const counts=[...new Set(d.strokeCounts)];
+ if(!counts.includes(strokes.length)){
+  const unit=counts.length===1&&counts[0]===1?'stroke':'strokes';
+  return {kind:'no',title:'Check the stroke count',tip:d.kana+' usually has '+counts.join(' or ')+' '+unit+'. You drew '+strokes.length+'.'};
+ }
+ const {size,cy}=bounds(strokes);
+ if(size<8)return {kind:'none',title:'Compare for yourself',tip:'The drawing is too small for a reliable shape check.'};
+ if(d.small&&size>55)return {kind:'no',title:'Make the kana smaller',tip:d.tip};
+ if(d.hasSmallForm&&size<48&&cy>55)return {kind:'no',title:'Write the full-size kana',tip:'Use more of the square for '+d.kana+' and centre it between the guides.'};
+ const variants=modelsFor(d);
+ // Compare the two parts by position, regardless of stroke order.
+ if(d.group==='yoon'){
+  function heightRatio(ss){
+   const ordered=ss.slice().sort((a,b)=>bounds([a]).cx-bounds([b]).cx);
+   return bounds(ordered.slice(-d.tailStrokes)).h/Math.max(1e-6,bounds(ordered.slice(0,-d.tailStrokes)).h);
+  }
+  const limit=Math.max(...variants.map(v=>heightRatio(v.raw)))*1.38;
+  if(heightRatio(strokes)>limit)return {kind:'no',title:'Make the second kana smaller',tip:d.tip};
+ }
+ if(d.group==='long'&&d.script==='hiragana'){
+  const parts=strokes.slice().sort((a,b)=>bounds([a]).cx-bounds([b]).cx);
+  const left=bounds(parts.slice(0,-d.tailStrokes)),right=bounds(parts.slice(-d.tailStrokes));
+  if(Math.min(left.size,right.size)<.62*Math.max(left.size,right.size))
+   return {kind:'no',title:'Make both kana full size',tip:d.tip};
+ }
+ if(d.group==='long'&&d.script==='katakana'){
+  const parts=strokes.slice().sort((a,b)=>bounds([a]).cx-bounds([b]).cx);
+  const mark=bounds([parts.pop()]);
+  if(mark.h>mark.w*.24||mark.w<size*.24)return {kind:'no',title:'Keep the long mark level',tip:d.tip};
+  const left=bounds(parts);
+  if(Math.abs(mark.cy-left.cy)>size*.16||mark.cx-mark.w/2<left.cx+left.w/2-size*.04)
+   return {kind:'no',title:'Check the mark’s position',tip:d.tip};
+ }
+ const user=norm(strokes);
+ const cost=item=>Math.min(...modelsFor(item).map(v=>compare(user,v.normal)));
+ const score=cost(d);
+ let nearest=null,rival=Infinity;
+ for(const other of DATA){
+  if(other===d||other.script!==d.script||other.small!==d.small||!other.strokeCounts.includes(strokes.length))continue;
+  const value=cost(other);
+  if(value<rival){rival=value;nearest=other;}
+ }
+ if(rival<.145&&rival+.017<score)return {kind:'no',title:'Looks closer to '+nearest.kana,tip:d.tip};
+ if(score<=.105||(score<=.13&&score+.008<rival))return {kind:'yes',title:'Looks right!',tip:d.tip};
+ if(score<=.16&&Math.abs(rival-score)<.018)return {kind:'no',title:'Close — check the distinguishing shape',tip:d.tip};
+ return {kind:'no',title:'Shape needs another try',tip:d.tip};
+}
+function overlay(){
+ const d=exercises[current];
+ if(d.letters){
+  const boxes=wordBoxes(d,strokes);
+  const groups=d.letters.map((letter,i)=>{
+   const g=document.createElementNS(NS,'g');
+   g.setAttribute('transform','translate('+100*i+' '+board.top+')');
+   g.append(kanaOverlay(letter,boxes[i],false));
+   return g;
+  });
+  ref.replaceChildren(...groups);
+ }else ref.replaceChildren(kanaOverlay(d,strokes,true));
+ ref.removeAttribute('hidden');
+}
+function kanaOverlay(d,strokes,align){
+ let paths=d.paths[0].split('|'),raw=null;
+ try{
+  const variants=modelsFor(d);
+  let v=variants[0];
+  if(strokes.length&&variants.length>1){
+   const a=norm(strokes);
+   for(const alt of variants)if(compare(a,alt.normal)<compare(a,v.normal))v=alt;
+  }
+  paths=v.paths;raw=v.raw;
+ }catch{}
+ const g=document.createElementNS(NS,'g');
+ if(align&&raw&&strokes.length&&!d.small){
+  const a=bounds(strokes),b=bounds(raw);
+  if(a.size>=24){
+   const scale=Math.min(1.18,Math.max(.55,a.size/b.size));
+   const cx=Math.max(b.w*scale/2+3,Math.min(97-b.w*scale/2,a.cx));
+   const cy=Math.max(b.h*scale/2+3,Math.min(97-b.h*scale/2,a.cy));
+   g.setAttribute('transform','translate('+cx+' '+cy+') scale('+scale+') translate('+(-b.cx)+' '+(-b.cy)+')');
+  }
+ }
+ for(const path of paths){
+  const p=document.createElementNS(NS,'path');p.setAttribute('d',path);g.append(p);
+ }
+ return g;
+}
+$('check').onclick=()=>{
+ if(locked)return;
+ active=null;locked=true;$('drawing').classList.add('locked');updateButtons();
+ const d=exercises[current],j=judge();
+ verdict=j.kind;overlay();
+ showText($('answerKana'),d.kana,d.letters&&d.kana[d.tsuIndex]);
+ $('resultTitle').textContent=j.title;
+ $('resultTip').textContent=j.tip;
+ $('got').className=j.kind==='yes'?'suggest-yes':'';
+ $('missed').className=j.kind==='no'?'suggest-no':'';
+ $('gradeNote').textContent=j.kind==='none'?'No automatic suggestion · your judgement is final.':'Highlighted answer is a suggestion · your judgement is final.';
+ $('drawActions').hidden=true;
+ $('canvasHint').textContent=d.letters?'Red = reference word':'Red = reference shape';
+ $('result').hidden=false;$('practiceFoot').hidden=true;
+ requestAnimationFrame(fitPractice);
+};
+function grade(ok){if(!locked)return;const r=exercises[current].key;graded++;const t=tallies[r]||(tallies[r]={correct:0,attempts:0});t.attempts++;if(ok)t.correct++;refreshTallies();if(ok){if(verdict==='yes')mastered.add(current);correct++;hard[r]=Math.max(0,(hard[r]||0)-1);if(!hard[r])delete hard[r];}else hard[r]=Math.min(8,(hard[r]||0)+2);$('score').textContent=correct+' / '+graded;save();next();}
 $('got').onclick=()=>grade(true);$('missed').onclick=()=>grade(false);
-for(const input of setInputs)input.addEventListener('change',()=>{if(input.checked)selected.add(input.value);else if(selected.size>1)selected.delete(input.value);updateSetMenu();save();if(current<0||!selected.has(groupOf[current]))next();});
+for(const input of [...scriptInputs,...setInputs])input.addEventListener('change',()=>{
+ const selection=input.name==='script'?scripts:selected;
+ if(input.checked)selection.add(input.value);
+ else if(selection.size>1)selection.delete(input.value);
+ updateSetMenu();
+ save();
+ if(current<0||!included(exercises[current]))next();
+});
+$('setMenu').addEventListener('toggle',()=>{
+ if($('setMenu').open)$('setMenu').querySelector('.set-options').scrollTop=0;
+});
 $('setsDone').onclick=()=>{$('setMenu').open=false;$('setSummary').focus();};
 document.addEventListener('click',e=>{if(!$('setMenu').contains(e.target))$('setMenu').open=false;});
 $('setMenu').addEventListener('keydown',e=>{if(e.key==='Escape'){$('setMenu').open=false;$('setSummary').focus();}});
@@ -293,6 +819,7 @@ function newSession(clearAll){
  if(clearAll){hard={};tallies={};}
  else {const previous=JSON.parse(JSON.stringify(sessionStart));hard=previous.hard;tallies=previous.tallies;}
  sessionStart=copyProgress();
+ exercises=sessionExercises();
  mastered.clear();correct=graded=0;refreshTallies();$('score').textContent='0 / 0';
  disarm();save();next();
  $('announcement').textContent=clearAll?'Progress reset.':'Session restarted. This session’s results have been undone.';
@@ -300,21 +827,87 @@ function newSession(clearAll){
 function confirmAction(id){
  if(armedAction===id&&Date.now()<armedUntil){newSession(id==='reset');return;}
  disarm();armedAction=id;armedUntil=Date.now()+3000;
- $(id).textContent=id==='reset'?'Tap again to reset':'Click again to restart';$(id).classList.add('armed');
+ $(id).textContent=id==='reset'?'Reset both scripts?':'Click again to restart';$(id).classList.add('armed');
  resetTimer=setTimeout(disarm,3000);
 }
 $('reset').onclick=()=>confirmAction('reset');
 $('restart').onclick=()=>confirmAction('restart');
 function tab(isSheet){disarm();$('practice').hidden=isSheet;$('sheet').hidden=!isSheet;for(const [id,selected] of [['practiceTab',!isSheet],['sheetTab',isSheet]]){$(id).setAttribute('aria-selected',String(selected));$(id).tabIndex=selected?0:-1;}window.scrollTo(0,0);if(!isSheet)requestAnimationFrame(fitPractice);}
 $('practiceTab').onclick=()=>tab(false);$('sheetTab').onclick=()=>tab(true);for(const id of ['practiceTab','sheetTab'])$(id).addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();let to=e.key==='Home'?true:e.key==='End'?false:id==='practiceTab';tab(to);$(to?'sheetTab':'practiceTab').focus();}});
-const grid=$('sheetGrid');function sheetGroup(group,rows,headers){const section=document.createElement('section');section.className='sheet-group';const heading=document.createElement('h2');heading.textContent=group.title;const desc=document.createElement('p');desc.textContent=group.description;const cells=document.createElement('div');cells.className='sheet-grid'+(group.id==='yoon'?' yoon':'');section.append(heading,desc,cells);grid.append(section);for(const v of headers){const h=document.createElement('div');h.className='col-head';h.textContent=v;cells.append(h);}for(const row of rows)for(const d of row){const cell=document.createElement('div');if(d){cell.className='kana-cell';const c=document.createElement('span');c.className='char';c.lang='ja';c.textContent=d[1];const r=document.createElement('span');r.className='reading';r.textContent=d[0];const tally=document.createElement('span');tally.className='tally';tally.dataset.romaji=d[0];cell.append(c,r,tally);}else{cell.setAttribute('aria-hidden','true');}cells.append(cell);}}
-const basicRows=[...Array.from({length:7},(_,i)=>DATA.slice(i*5,i*5+5)),[DATA[35],null,DATA[36],null,DATA[37]],DATA.slice(38,43),[DATA[43],null,null,null,DATA[44]],[DATA[45],null,null,null,null]];
-for(const group of GROUPS){
- const items=DATA.filter((d,i)=>groupOf[i]===group.id),cols=group.id==='yoon'?3:5;
- const rows=group.id==='basic'?basicRows:Array.from({length:Math.ceil(items.length/cols)},(_,i)=>items.slice(i*cols,i*cols+cols));
- sheetGroup(group,rows,cols===3?['ya','yu','yo']:['a','i','u','e','o']);
+const grid=$('sheetGrid');
+const sheetRadios=[...document.querySelectorAll('input[name="referenceScript"]')];
+function renderSheet(){
+ const kata=sheetScript==='katakana';
+ for(const input of sheetRadios)input.checked=input.value===sheetScript;
+ const items=DATA.filter(d=>d.script===sheetScript);
+ $('sheetStats').textContent=items.length+' items · Correct / attempts across visits';
+ $('sheetNote').textContent=kata?'For シ and ン, sweep up from the lower left. For ツ and ソ, sweep down from the upper right.':'Printed and handwritten forms can differ slightly, especially き and さ.';
+ grid.replaceChildren();
+ for(const group of GROUPS){
+  const cards=items.filter(d=>d.group===group.id);
+  if(!cards.length)continue;
+  const section=document.createElement('section');
+  section.className='sheet-group';
+  const heading=document.createElement('h2');
+  const title=group.id==='basic'?'Basic '+sheetScript:group.title;
+  heading.textContent=title+(cards.length>1?' ('+cards.length+')':'');
+  const desc=document.createElement('p');
+  if(group.id==='dakuon'){
+   desc.textContent=kata?'Two short marks (゛) indicate voicing. Use di and du for ヂ and ヅ, and ji and zu for ジ and ズ.':'Two short marks (゛) indicate voicing. Use di and du for ぢ and づ, and ji and zu for じ and ず.';
+  }else if(group.id==='yoon'){
+   desc.textContent='An i-row kana followed by small '+(kata?'ャ, ュ or ョ.':'ゃ, ゅ or ょ.');
+  }else if(group.id==='sokuon'){
+   const example=kata?'In カップ (kappu, cup), ッ marks the doubled p.':'In がっこう (gakkou, school), っ marks the doubled k.';
+   desc.textContent=example+' Each session picks '+tsuWordsPerScript+' of '+tsuWords[sheetScript].length+' words. All attempts count towards this score.';
+  }else if(group.id==='long'){
+   desc.textContent=kata?'The mark ー adds one beat to the vowel before it, as in コーヒー (kōhī, coffee).':'A second full-size kana adds one beat to the vowel, as in おかあさん (mother).';
+  }else desc.textContent=group.description;
+  const cells=document.createElement('div');
+  cells.className='sheet-grid'+(group.id==='yoon'?' yoon':'');
+  section.append(heading,desc,cells);grid.append(section);
+  const hiraganaLong=group.id==='long'&&!kata;
+  const headers=hiraganaLong?Object.values(longSounds):group.id==='yoon'?['ya','yu','yo']:cards.length>=5&&group.id!=='long'?['a','i','u','e','o']:[];
+  for(const v of headers){
+   const h=document.createElement('div');h.className='col-head';h.textContent=v;cells.append(h);
+  }
+  // Leave the missing y- and w-row positions blank in both syllabaries.
+  const entries=group.id==='basic'?
+   [...cards.slice(0,36),null,cards[36],null,...cards.slice(37,44),null,null,null,cards[44],cards[45]]:cards;
+  for(const d of entries){
+   if(hiraganaLong&&d.reading==='ee'){
+    const note=document.createElement('div');
+    note.className='vowel-note';
+    note.textContent='Long e and o each have two spellings. The word determines which to use.';
+    cells.append(note);
+   }
+   const cell=document.createElement('div');
+   if(d){
+    cell.className='kana-cell';
+    if(cards.length===1)cell.classList.add('single');
+    if(d.group==='long')cell.classList.add('pair');
+    const c=document.createElement('span');
+    c.className='char';c.lang='ja';c.textContent=d.kana;
+    const r=document.createElement('span');r.className='reading';r.textContent=d.reading;
+    const tally=document.createElement('span');tally.className='tally';tally.dataset.key=d.key;
+    cell.append(c,r,tally);
+   }else cell.setAttribute('aria-hidden','true');
+   cells.append(cell);
+  }
+ }
+ refreshTallies();
 }
-function refreshTallies(){for(const el of grid.querySelectorAll('.tally')){const t=tallies[el.dataset.romaji]||{correct:0,attempts:0};el.textContent=t.correct+' / '+t.attempts;el.setAttribute('aria-label',t.correct+' correct out of '+t.attempts+' attempts');}}
+function refreshTallies(){
+ for(const el of grid.querySelectorAll('.tally')){
+  const t=tallies[el.dataset.key]||{correct:0,attempts:0};
+  el.textContent=t.correct+' / '+t.attempts;
+  el.setAttribute('aria-label',t.correct+' correct out of '+t.attempts+' attempts');
+ }
+}
+for(const input of sheetRadios)input.addEventListener('change',()=>{
+ if(input.checked){
+  disarm();sheetScript=input.value;renderSheet();save();
+ }
+});
 /* QR encoder embedded from qrcode-terminal/vendor/QRCode.
 Upstream attribution and license:
 
@@ -1879,7 +2472,7 @@ $('nativeShare').onclick=async()=>{
  catch(error){if(error.name!=='AbortError')$('shareStatus').textContent='Sharing is unavailable. Use Copy link instead.';}
 };
 
-refreshTallies();next();tab(true);
+renderSheet();next();tab(true);
 </script>
 </body>
 </html>
