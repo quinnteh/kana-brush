@@ -10,7 +10,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&display=swap');
 :root{color-scheme:light dark;--bg:#f8f6f0;--paper:#fffdf8;--ink:#252f2b;--muted:#67716a;--line:#dcded3;--accent:#285c4b;--on-accent:#fff;--soft:#e8efe7;--red:#b14c4e;--red-soft:#fae9e5;--guide:#c9cec3;--shadow:0 8px 24px #273b2910;--kana:'Noto Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic',Meiryo,sans-serif}
 @media(prefers-color-scheme:dark){:root{--bg:#181d1b;--paper:#202824;--ink:#edf1e9;--muted:#a6b3a9;--line:#3b4941;--accent:#a8d7bb;--on-accent:#172d22;--soft:#2a3c32;--red:#f29191;--red-soft:#422b2b;--guide:#48594e;--shadow:none}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-tap-highlight-color:transparent}button,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:disabled{opacity:.4;cursor:default}button,select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--paper)}button{padding:10px 14px;font-weight:650}button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}button.secondary{background:var(--soft);border-color:transparent;color:var(--accent)}[hidden]{display:none!important}.shell{max-width:500px;margin:auto;padding:0 18px max(26px,env(safe-area-inset-bottom))}.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}.top-inner{max-width:500px;margin:auto;padding:12px 18px 0}.brand{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.brand-name{font-weight:760;font-size:20px;letter-spacing:-.7px;display:flex;align-items:center;gap:9px}.brand-icon{width:29px;height:29px;color:var(--accent)}.brand-sub{font-family:var(--kana);font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tabs button{background:transparent;border:0;border-radius:0;border-bottom:3px solid transparent;color:var(--muted);padding:10px 4px 11px;min-height:44px}.tabs button[aria-selected=true]{border-color:var(--accent);color:var(--accent)}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}.set-picker{display:flex;align-items:center;gap:7px;min-width:0}.set-picker label{color:var(--muted);font-size:12px;font-weight:650}.set-picker select{font-size:13px;font-weight:650;padding:8px 9px;min-height:40px;max-width:170px}.score{text-align:right;white-space:nowrap}.score strong{font-size:19px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}.score small{display:block;color:var(--muted);font-size:11px;line-height:1.1}.prompt{text-align:center;padding:13px 0 12px}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:650}.romaji{font-size:clamp(54px,15vw,78px);font-weight:700;letter-spacing:-.065em;line-height:1.02;margin:3px 0 4px}.prompt p{font-size:13px;color:var(--muted);margin:0}.drawing{position:relative;width:min(100%,var(--canvas-size,360px));max-width:360px;aspect-ratio:1;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;isolation:isolate}.guides,.ink,.reference{position:absolute;inset:0;width:100%;height:100%}.guides{pointer-events:none}.guides line{stroke:var(--guide);stroke-width:.45;stroke-dasharray:2 2}.ink{touch-action:none;cursor:crosshair;z-index:1}.reference{pointer-events:none;z-index:2;color:var(--red);opacity:.52}.reference path{fill:none;stroke:currentColor;stroke-width:3.7;stroke-linecap:round;stroke-linejoin:round}.drawing.locked .ink{cursor:default;opacity:.67}.canvas-caption{display:flex;justify-content:space-between;max-width:360px;margin:7px auto 0;color:var(--muted);font-size:11px}.actions{max-width:360px;margin:12px auto 0;display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:8px}.actions button{display:flex;justify-content:center;align-items:center;gap:6px;font-size:14px;padding:10px 7px}.actions svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.result{max-width:360px;margin:12px auto 0;padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--paper)}.result-top{display:flex;align-items:center;gap:11px}.answer-kana{font-family:var(--kana);font-size:39px;line-height:1.3;min-width:49px;text-align:center;color:var(--red)}.result-title{font-size:15px;font-weight:750}.result-tip{font-size:13px;color:var(--muted);margin:2px 0 0}.grade{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.grade button{font-size:14px}.grade button.suggest-yes{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}.grade button.suggest-no{background:var(--red-soft);color:var(--red);border:1px solid var(--red)}.grade-note{font-size:11px;color:var(--muted);text-align:center;margin:8px 0 0}.foot{max-width:360px;margin:15px auto 0;display:flex;align-items:center;justify-content:space-between;gap:8px}.foot small{font-size:11px;color:var(--muted)}.reset{border:0;background:transparent;min-height:44px;padding:4px 0 4px 8px;font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}.reset.armed{color:var(--red)}.sheet-intro{padding:23px 0 15px}.sheet-intro h1{font-size:26px;letter-spacing:-.7px;margin:0 0 4px}.sheet-intro p{font-size:14px;color:var(--muted);margin:0}.sheet-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.col-head{text-align:center;color:var(--muted);font-size:12px;font-weight:700;padding:0 0 3px}.kana-cell{min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;background:var(--paper);border:1px solid var(--line)}.kana-cell .char{font-family:var(--kana);font-weight:400;font-size:30px;line-height:1.2}.kana-cell .reading{font-size:12px;color:var(--muted);margin-top:4px}.sheet-note{font-size:12px;color:var(--muted);margin:14px 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:360px){.shell,.top-inner{padding-left:12px;padding-right:12px}.sheet-grid{gap:5px}.kana-cell .char{font-size:26px}.brand-sub{font-size:10px}.set-picker label{display:none}}@media(min-width:600px){.prompt{padding:17px 0 16px}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-tap-highlight-color:transparent}button,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:disabled{opacity:.4;cursor:default}button,select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--paper)}button{padding:10px 14px;font-weight:650}button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}button.secondary{background:var(--soft);border-color:transparent;color:var(--accent)}[hidden]{display:none!important}.shell{max-width:500px;margin:auto;padding:0 18px max(26px,env(safe-area-inset-bottom))}.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}.top-inner{max-width:500px;margin:auto;padding:12px 18px 0}.brand{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.brand-name{font-weight:760;font-size:20px;letter-spacing:-.7px;display:flex;align-items:center;gap:9px}.brand-icon{width:29px;height:29px;color:var(--accent)}.brand-sub{font-family:var(--kana);font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tabs button{background:transparent;border:0;border-radius:0;border-bottom:3px solid transparent;color:var(--muted);padding:10px 4px 11px;min-height:44px}.tabs button[aria-selected=true]{border-color:var(--accent);color:var(--accent)}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}.set-picker{display:flex;align-items:center;gap:7px;min-width:0}.set-picker label{color:var(--muted);font-size:12px;font-weight:650}.set-picker select{font-size:13px;font-weight:650;padding:8px 9px;min-height:40px;max-width:170px}.score{text-align:right;white-space:nowrap}.score strong{font-size:19px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}.score small{display:block;color:var(--muted);font-size:11px;line-height:1.1}.prompt{text-align:center;padding:13px 0 12px}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:650}.romaji{font-size:clamp(54px,15vw,78px);font-weight:700;letter-spacing:-.065em;line-height:1.02;margin:3px 0 4px}.prompt p{font-size:13px;color:var(--muted);margin:0}.drawing{position:relative;width:min(100%,var(--canvas-size,360px));max-width:360px;aspect-ratio:1;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;isolation:isolate}.guides,.ink,.reference{position:absolute;inset:0;width:100%;height:100%}.guides{pointer-events:none}.guides line{stroke:var(--guide);stroke-width:.45;stroke-dasharray:2 2}.ink{touch-action:none;cursor:crosshair;z-index:1}.reference{pointer-events:none;z-index:2;color:var(--red);opacity:.52}.reference path{fill:none;stroke:currentColor;stroke-width:3.7;stroke-linecap:round;stroke-linejoin:round}.drawing.locked .ink{cursor:default;opacity:.67}.canvas-caption{display:flex;justify-content:space-between;max-width:360px;margin:7px auto 0;color:var(--muted);font-size:11px}.actions{max-width:360px;margin:12px auto 0;display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:8px}.actions button{display:flex;justify-content:center;align-items:center;gap:6px;font-size:14px;padding:10px 7px}.actions svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.result{max-width:360px;margin:12px auto 0;padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--paper)}.result-top{display:flex;align-items:center;gap:11px}.answer-kana{font-family:var(--kana);font-size:39px;line-height:1.3;min-width:49px;text-align:center;color:var(--red)}.result-title{font-size:15px;font-weight:750}.result-tip{font-size:13px;color:var(--muted);margin:2px 0 0}.grade{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.grade button{font-size:14px}.grade button.suggest-yes{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}.grade button.suggest-no{background:var(--red-soft);color:var(--red);border:1px solid var(--red)}.grade-note{font-size:11px;color:var(--muted);text-align:center;margin:8px 0 0}.foot{max-width:360px;margin:15px auto 0;display:flex;align-items:center;justify-content:space-between;gap:8px}.foot small{font-size:11px;color:var(--muted)}.reset{border:0;background:transparent;min-height:44px;padding:4px 0 4px 8px;font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}.reset.armed{color:var(--red)}.sheet-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.col-head{text-align:center;color:var(--muted);font-size:12px;font-weight:700;padding:0 0 3px}.kana-cell{min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;background:var(--paper);border:1px solid var(--line)}.kana-cell .char{font-family:var(--kana);font-weight:400;font-size:30px;line-height:1.2}.kana-cell .reading{font-size:12px;color:var(--muted);margin-top:4px}.sheet-note{font-size:12px;color:var(--muted);margin:14px 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:360px){.shell,.top-inner{padding-left:12px;padding-right:12px}.sheet-grid{gap:5px}.kana-cell .char{font-size:26px}.brand-sub{font-size:10px}.set-picker label{display:none}}@media(min-width:600px){.prompt{padding:17px 0 16px}}
 .tally{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;text-align:center;line-height:1.3;margin-top:3px}
 .set-label{font-size:12px;font-weight:650;color:var(--muted)}
 .set-menu{position:relative;min-width:0;max-width:225px}
@@ -34,7 +34,7 @@
 .sheet-grid.yoon .kana-cell .char{font-size:29px}
 .kana-cell{min-height:79px}
 @media(max-width:360px){.set-label{display:none}}
-.sheet-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:-8px;margin-bottom:2px}
+.sheet-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px}
 .sheet-top .reset{min-height:44px;text-decoration:underline;text-underline-offset:2px}
 .tab-bar{background:var(--bg);border-bottom:1px solid var(--line)}
 .tab-bar .tabs{max-width:500px;margin:auto;padding:0 18px}
@@ -85,11 +85,10 @@
 .share-status{font-size:12px;color:var(--muted);margin:8px 0 0;overflow-wrap:anywhere}
 .share-status:empty{display:none}
 /* Script controls use native radios and checkboxes for touch and keyboard users. */
-.sheet-intro{padding:12px 0 16px}
-.sheet-top{margin:0 0 8px}
-.sheet-intro h1{font-size:24px;margin:0}
-.sheet-intro p{font-size:13px;margin-top:10px}
+.sheet-top h1{font-size:24px;letter-spacing:-.7px;margin:0}
+#sheetStats{font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted);margin:2px 0 16px}
 .sheet-options,.set-options fieldset{border:0;min-width:0;padding:0;margin:0}
+.sheet-switch{position:sticky;top:var(--header-height);z-index:10;background:var(--bg);padding:8px 0}
 .sheet-options,.script-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .sheet-options label,.script-options label{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:12px;min-height:46px;padding:7px 8px;font-size:14px;font-weight:650;cursor:pointer}
 .sheet-options label:has(:checked),.script-options label:has(:checked){color:var(--accent);border-color:var(--accent);background:var(--soft);opacity:1}
@@ -97,8 +96,16 @@
 .sheet-options input:focus-visible,.set-options input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .sheet-options label span{font:500 20px/1 var(--kana);margin-left:3px}
 .sheet-grid .kana-cell.pair .char{font-size:clamp(22px,6.5vw,29px);white-space:nowrap}
+#extraVowels{padding-top:7px}
+@media(max-width:360px){#extraVowels{padding-top:5px}}
 .vowel-note{grid-column:span 3;align-self:center;color:var(--muted);font-size:12px;line-height:1.45;padding-right:6px}
-.kana-cell.single{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:12px;padding:8px 16px;min-height:58px}
+/* Both versions share a slot so text wrapping and tallies never move the next row. */
+.sheet-pair{display:grid;grid-template-columns:minmax(0,1fr)}
+.sheet-pair>*{grid-area:1/1}
+#sheet[data-script="hiragana"] [data-script="katakana"],
+#sheet[data-script="katakana"] [data-script="hiragana"]{visibility:hidden}
+.sheet-pair.single{grid-column:1/-1}
+.kana-cell.single{flex-direction:row;justify-content:flex-start;gap:12px;padding:8px 16px;min-height:58px}
 .kana-cell.single .char{min-width:36px;text-align:center}
 .kana-cell.single .reading{margin:0;font-size:14px}
 .kana-cell.single .tally{margin:0 0 0 auto;font-size:12px}
@@ -127,7 +134,7 @@
  .set-options{width:calc(100vw - 24px)}
  .sheet-options label{font-size:13px;gap:6px}
  .sheet-options label span{font-size:17px;margin:0}
- .sheet-intro p{font-size:12px}
+ #sheetStats{font-size:12px}
 }
 .result-top>div:last-child{min-width:0}
 @media(max-height:625px) and (max-width:600px){
@@ -152,10 +159,11 @@
  .set-options label{min-height:40px}
  .set-footer{margin-top:0}
 }
+.toast{position:fixed;z-index:40;left:50%;bottom:max(16px,calc(env(safe-area-inset-bottom) + 12px));transform:translateX(-50%);width:max-content;max-width:min(380px,calc(100% - 32px));padding:12px 16px;border-radius:12px;background:var(--accent);color:var(--on-accent);box-shadow:0 4px 18px #0003;font-size:13px;font-weight:600;line-height:1.4;text-align:center;pointer-events:none}
 </style>
 </head>
 <body>
-<header class="top"><div class="top-inner"><div class="brand"><div class="brand-name"><svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor" opacity=".13"/><path d="M8 23c5-1 7-6 9-11l3-6 5 3-4 6c-4 5-7 8-13 8Z" fill="currentColor"/><path d="M6 26c7 1 14 0 20-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Kana Brush</div><div class="brand-tools"><div class="brand-sub" lang="ja">ひらがな · カタカナ</div><button id="shareOpen" class="share-trigger" type="button" aria-haspopup="dialog" aria-label="Share Kana Brush"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button></div></div></div></header><div class="tab-bar"><nav class="tabs" role="tablist" aria-label="Kana Brush"><button id="sheetTab" role="tab" aria-selected="true" aria-controls="sheet">Reference</button><button id="practiceTab" role="tab" aria-selected="false" aria-controls="practice" tabindex="-1">Practise</button></nav></div>
+<header class="top"><div class="top-inner"><div class="brand"><div class="brand-name"><svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor" opacity=".13"/><path d="M8 23c5-1 7-6 9-11l3-6 5 3-4 6c-4 5-7 8-13 8Z" fill="currentColor"/><path d="M6 26c7 1 14 0 20-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Kana Brush</div><div class="brand-tools"><div class="brand-sub" lang="ja">ひらがな · カタカナ</div><button id="shareOpen" class="share-trigger" type="button" aria-haspopup="dialog" aria-label="Share Kana Brush"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button></div></div></div></header><div class="tab-bar"><nav class="tabs" role="tablist" aria-label="Kana Brush"><button id="sheetTab" role="tab" aria-selected="true" aria-controls="sheet">Reference</button><button id="practiceTab" role="tab" aria-selected="false" aria-controls="practice" tabindex="-1">Practice</button></nav></div>
 <main class="shell">
 <section id="practice" role="tabpanel" aria-labelledby="practiceTab" hidden>
 <div class="toolbar">
@@ -192,19 +200,28 @@
 </div><div class="foot" id="practiceFoot"><small id="storageNote">Shape only · no stroke order</small></div>
 </section>
 <section id="sheet" role="tabpanel" aria-labelledby="sheetTab">
- <div class="sheet-intro">
-  <div class="sheet-top"><h1>Reference</h1><button class="reset" id="reset" title="Reset saved progress for both scripts and start a fresh session">Reset progress</button></div>
+ <div class="sheet-top"><h1>Reference</h1><button class="reset" id="reset" title="Reset saved progress for both scripts and start a fresh session">Reset progress</button></div>
+ <div class="sheet-switch">
   <fieldset class="sheet-options">
    <legend class="sr-only">Reference script</legend>
    <label><input type="radio" name="referenceScript" value="hiragana" checked>Hiragana <span lang="ja" aria-hidden="true">あ</span></label>
    <label><input type="radio" name="referenceScript" value="katakana">Katakana <span lang="ja" aria-hidden="true">ア</span></label>
   </fieldset>
-  <p id="sheetStats" aria-live="polite"></p>
  </div>
+ <p id="sheetStats" aria-live="polite"></p>
  <div id="sheetGrid"></div>
- <p id="sheetNote" class="sheet-note"></p>
+ <div id="sheetNote" class="sheet-pair">
+  <div data-script="hiragana">
+   <div id="extraVowels" class="sheet-grid">
+    <div class="vowel-note">Long e and o each have two spellings. The word determines which to use.</div>
+   </div>
+   <p class="sheet-note">Printed and handwritten forms can differ slightly, especially き and さ.</p>
+  </div>
+  <p class="sheet-note" data-script="katakana">For シ and ン, sweep up from the lower left. For ツ and ソ, sweep down from the upper right.</p>
+ </div>
 </section>
 <div id="announcement" class="sr-only" aria-live="polite"></div></main>
+<div id="toast" class="toast" aria-hidden="true" hidden></div>
 <dialog id="shareDialog" aria-labelledby="shareHeading">
  <div class="share-header"><h2 id="shareHeading">Share Kana Brush</h2><button id="shareClose" class="share-close" type="button" aria-label="Close share dialog" autofocus>×</button></div>
  <p class="share-intro">Scan to open Kana Brush on another device.</p>
@@ -854,6 +871,15 @@ document.addEventListener('keydown',e=>{
   closeSetMenu();$('setSummary').focus({preventScroll:true});
  }
 },true);
+let toastTimer=0;
+function showToast(message){
+ $('announcement').textContent=message;
+ const toast=$('toast');
+ clearTimeout(toastTimer);
+ toast.textContent=message;
+ toast.hidden=false;
+ toastTimer=setTimeout(()=>{toast.hidden=true;toastTimer=0;},4000);
+}
 let armedAction=null;
 function disarm(){
  armedUntil=0;armedAction=null;clearTimeout(resetTimer);
@@ -870,13 +896,13 @@ function startSession(){
 function resetProgress(){
  hard={};tallies={};
  startSession();
- $('announcement').textContent='Progress reset. New practice session started.';
+ showToast('Progress reset. New practice session started.');
 }
 function restartSession(){
  const previous=JSON.parse(JSON.stringify(sessionStart));
  hard=previous.hard;tallies=previous.tallies;
  startSession();
- $('announcement').textContent='Session restarted. This session’s results have been undone.';
+ showToast('Session restarted. This session’s results have been undone.');
 }
 function confirmAction(id){
  if(armedAction===id&&Date.now()<armedUntil){
@@ -892,70 +918,105 @@ $('reset').onclick=()=>confirmAction('reset');
 $('restart').onclick=()=>confirmAction('restart');
 function tab(isSheet){if(setMenu.open)closeSetMenu();disarm();$('practice').hidden=isSheet;$('sheet').hidden=!isSheet;for(const [id,selected] of [['practiceTab',!isSheet],['sheetTab',isSheet]]){$(id).setAttribute('aria-selected',String(selected));$(id).tabIndex=selected?0:-1;}window.scrollTo(0,0);if(!isSheet)requestAnimationFrame(fitPractice);}
 $('practiceTab').onclick=()=>tab(false);$('sheetTab').onclick=()=>tab(true);for(const id of ['practiceTab','sheetTab'])$(id).addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();let to=e.key==='Home'?true:e.key==='End'?false:id==='practiceTab';tab(to);$(to?'sheetTab':'practiceTab').focus();}});
-const grid=$('sheetGrid');
+const header=document.querySelector('.top'),sheet=$('sheet'),grid=$('sheetGrid');
 const sheetRadios=[...document.querySelectorAll('input[name="referenceScript"]')];
-function renderSheet(){
- const kata=sheetScript==='katakana';
- for(const input of sheetRadios)input.checked=input.value===sheetScript;
- const items=DATA.filter(d=>d.script===sheetScript);
- $('sheetStats').textContent=items.length+' items · Correct / attempts across visits';
- $('sheetNote').textContent=kata?'For シ and ン, sweep up from the lower left. For ツ and ソ, sweep down from the upper right.':'Printed and handwritten forms can differ slightly, especially き and さ.';
- grid.replaceChildren();
+// Include the phone's safe area and any changes to the title bar's height.
+function positionSheetOptions(){
+ sheet.style.setProperty('--header-height',header.getBoundingClientRect().height+'px');
+}
+positionSheetOptions();
+if('ResizeObserver'in window)new ResizeObserver(positionSheetOptions).observe(header,{box:'border-box'});
+else window.addEventListener('resize',positionSheetOptions);
+
+function sheetPair(parent,makeVariant){
+ parent.classList.add('sheet-pair');
+ for(const script of SCRIPTS){
+  const el=makeVariant(script);
+  el.dataset.script=script;
+  parent.append(el);
+ }
+}
+function sheetText(el,hiragana,katakana){
+ if(hiragana===katakana){el.textContent=hiragana;return;}
+ sheetPair(el,script=>{
+  const span=document.createElement('span');
+  span.textContent=script==='katakana'?katakana:hiragana;
+  return span;
+ });
+}
+function groupDescription(group,script){
+ const kata=script==='katakana';
+ if(group.id==='dakuon')
+  return kata?'Two short marks (゛) indicate voicing. Use di and du for ヂ and ヅ, and ji and zu for ジ and ズ.':'Two short marks (゛) indicate voicing. Use di and du for ぢ and づ, and ji and zu for じ and ず.';
+ if(group.id==='yoon')return 'An i-row kana followed by small '+(kata?'ャ, ュ or ョ.':'ゃ, ゅ or ょ.');
+ if(group.id==='sokuon'){
+  const example=kata?'In カップ (kappu, cup), ッ marks the doubled p.':'In がっこう (gakkou, school), っ marks the doubled k.';
+  return example+' Each session picks '+tsuWordsPerScript+' of '+tsuWords[script].length+' words. All attempts count towards this score.';
+ }
+ if(group.id==='long')
+  return kata?'The mark ー adds one beat to the vowel before it, as in コーヒー (kōhī, coffee).':'A second full-size kana adds one beat to the vowel, as in おかあさん (mother).';
+ return group.description;
+}
+function sheetCell(d,single){
+ const cell=document.createElement('div');
+ cell.className='kana-cell';
+ if(single)cell.classList.add('single');
+ if(d.group==='long')cell.classList.add('pair');
+ const c=document.createElement('span');
+ c.className='char';c.lang='ja';c.textContent=d.kana;
+ const r=document.createElement('span');r.className='reading';r.textContent=d.reading;
+ const tally=document.createElement('span');tally.className='tally';tally.dataset.key=d.key;
+ cell.append(c,r,tally);
+ return cell;
+}
+function buildSheet(){
  for(const group of GROUPS){
-  const cards=items.filter(d=>d.group===group.id);
-  if(!cards.length)continue;
+  const cards=DATA.filter(d=>d.group===group.id);
+  const rows=Object.fromEntries(SCRIPTS.map(script=>[script,cards.filter(d=>d.script===script)]));
   const section=document.createElement('section');
   section.className='sheet-group';
   const heading=document.createElement('h2');
-  const title=group.id==='basic'?'Basic '+sheetScript:group.title;
-  heading.textContent=title+(cards.length>1?' ('+cards.length+')':'');
+  function title(script){
+   const count=rows[script].length;
+   return (group.id==='basic'?'Basic '+script:group.title)+(count>1?' ('+count+')':'');
+  }
+  sheetText(heading,title('hiragana'),title('katakana'));
   const desc=document.createElement('p');
-  if(group.id==='dakuon'){
-   desc.textContent=kata?'Two short marks (゛) indicate voicing. Use di and du for ヂ and ヅ, and ji and zu for ジ and ズ.':'Two short marks (゛) indicate voicing. Use di and du for ぢ and づ, and ji and zu for じ and ず.';
-  }else if(group.id==='yoon'){
-   desc.textContent='An i-row kana followed by small '+(kata?'ャ, ュ or ョ.':'ゃ, ゅ or ょ.');
-  }else if(group.id==='sokuon'){
-   const example=kata?'In カップ (kappu, cup), ッ marks the doubled p.':'In がっこう (gakkou, school), っ marks the doubled k.';
-   desc.textContent=example+' Each session picks '+tsuWordsPerScript+' of '+tsuWords[sheetScript].length+' words. All attempts count towards this score.';
-  }else if(group.id==='long'){
-   desc.textContent=kata?'The mark ー adds one beat to the vowel before it, as in コーヒー (kōhī, coffee).':'A second full-size kana adds one beat to the vowel, as in おかあさん (mother).';
-  }else desc.textContent=group.description;
+  sheetText(desc,groupDescription(group,'hiragana'),groupDescription(group,'katakana'));
   const cells=document.createElement('div');
   cells.className='sheet-grid'+(group.id==='yoon'?' yoon':'');
   section.append(heading,desc,cells);grid.append(section);
-  const hiraganaLong=group.id==='long'&&!kata;
-  const headers=hiraganaLong?Object.values(longSounds):group.id==='yoon'?['ya','yu','yo']:cards.length>=5&&group.id!=='long'?['a','i','u','e','o']:[];
+  const single=rows.hiragana.length===1;
+  const headers=group.id==='long'?Object.values(longSounds):group.id==='yoon'?['ya','yu','yo']:single?[]:['a','i','u','e','o'];
   for(const v of headers){
    const h=document.createElement('div');h.className='col-head';h.textContent=v;cells.append(h);
   }
-  // Leave the missing y- and w-row positions blank in both syllabaries.
-  const entries=group.id==='basic'?
-   [...cards.slice(0,36),null,cards[36],null,...cards.slice(37,44),null,null,null,cards[44],cards[45]]:cards;
-  for(const d of entries){
-   if(hiraganaLong&&d.reading==='ee'){
-    const note=document.createElement('div');
-    note.className='vowel-note';
-    note.textContent='Long e and o each have two spellings. The word determines which to use.';
-    cells.append(note);
+  // Both tables follow the same order. Keep the gaps in the y and w rows.
+  rows.hiragana.forEach((d,i)=>{
+   if(group.id==='basic'&&['yu','yo','wo'].includes(d.reading)){
+    const gap=document.createElement('div');
+    if(d.reading==='wo')gap.style.gridColumn='span 3';
+    gap.setAttribute('aria-hidden','true');cells.append(gap);
    }
-   const cell=document.createElement('div');
-   if(d){
-    cell.className='kana-cell';
-    if(cards.length===1)cell.classList.add('single');
-    if(d.group==='long')cell.classList.add('pair');
-    const c=document.createElement('span');
-    c.className='char';c.lang='ja';c.textContent=d.kana;
-    const r=document.createElement('span');r.className='reading';r.textContent=d.reading;
-    const tally=document.createElement('span');tally.className='tally';tally.dataset.key=d.key;
-    cell.append(c,r,tally);
-   }else cell.setAttribute('aria-hidden','true');
-   cells.append(cell);
-  }
+   if(group.id==='long'&&!rows.katakana[i]){
+    $('extraVowels').append(sheetCell(d,false));
+    return;
+   }
+   const slot=document.createElement('div');
+   if(single)slot.className='single';
+   sheetPair(slot,script=>sheetCell(rows[script][i],single));
+   cells.append(slot);
+  });
  }
  refreshTallies();
 }
+function renderSheet(){
+ sheet.dataset.script=sheetScript;
+ for(const input of sheetRadios)input.checked=input.value===sheetScript;
+ $('sheetStats').textContent=DATA.filter(d=>d.script===sheetScript).length+' items · Correct / attempts across visits';
+}
 function refreshTallies(){
- for(const el of grid.querySelectorAll('.tally')){
+ for(const el of sheet.querySelectorAll('.tally')){
   const t=tallies[el.dataset.key]||{correct:0,attempts:0};
   el.textContent=t.correct+' / '+t.attempts;
   el.setAttribute('aria-label',t.correct+' correct out of '+t.attempts+' attempts');
@@ -2530,7 +2591,7 @@ $('nativeShare').onclick=async()=>{
  catch(error){if(error.name!=='AbortError')$('shareStatus').textContent='Sharing is unavailable. Use Copy link instead.';}
 };
 
-renderSheet();next();tab(true);
+buildSheet();renderSheet();next();tab(true);
 </script>
 </body>
 </html>
