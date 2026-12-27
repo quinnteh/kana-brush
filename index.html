@@ -5,21 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f8f6f0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#181d1b" media="(prefers-color-scheme: dark)">
-<title>Kana Brush — Hiragana and Katakana writing practice</title>
+<title>Kana Brush — Hiragana and Katakana reading and writing practice</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&display=swap');
 :root{color-scheme:light dark;--bg:#f8f6f0;--paper:#fffdf8;--ink:#252f2b;--muted:#67716a;--line:#dcded3;--accent:#285c4b;--on-accent:#fff;--soft:#e8efe7;--red:#b14c4e;--red-soft:#fae9e5;--guide:#c9cec3;--shadow:0 8px 24px #273b2910;--kana:'Noto Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic',Meiryo,sans-serif}
 @media(prefers-color-scheme:dark){:root{--bg:#181d1b;--paper:#202824;--ink:#edf1e9;--muted:#a6b3a9;--line:#3b4941;--accent:#a8d7bb;--on-accent:#172d22;--soft:#2a3c32;--red:#f29191;--red-soft:#422b2b;--guide:#48594e;--shadow:none}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-tap-highlight-color:transparent}button,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:disabled{opacity:.4;cursor:default}button,select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--paper)}button{padding:10px 14px;font-weight:650}button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}button.secondary{background:var(--soft);border-color:transparent;color:var(--accent)}[hidden]{display:none!important}.shell{max-width:500px;margin:auto;padding:0 18px max(26px,env(safe-area-inset-bottom))}.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}.top-inner{max-width:500px;margin:auto;padding:12px 18px 0}.brand{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.brand-name{font-weight:760;font-size:20px;letter-spacing:-.7px;display:flex;align-items:center;gap:9px}.brand-icon{width:29px;height:29px;color:var(--accent)}.brand-sub{font-family:var(--kana);font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tabs button{background:transparent;border:0;border-radius:0;border-bottom:3px solid transparent;color:var(--muted);padding:10px 4px 11px;min-height:44px}.tabs button[aria-selected=true]{border-color:var(--accent);color:var(--accent)}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}.set-picker{display:flex;align-items:center;gap:7px;min-width:0}.set-picker label{color:var(--muted);font-size:12px;font-weight:650}.set-picker select{font-size:13px;font-weight:650;padding:8px 9px;min-height:40px;max-width:170px}.score{text-align:right;white-space:nowrap}.score strong{font-size:19px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}.score small{display:block;color:var(--muted);font-size:11px;line-height:1.1}.prompt{text-align:center;padding:13px 0 12px}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:650}.romaji{font-size:clamp(54px,15vw,78px);font-weight:700;letter-spacing:-.065em;line-height:1.02;margin:3px 0 4px}.prompt p{font-size:13px;color:var(--muted);margin:0}.drawing{position:relative;width:min(100%,var(--canvas-size,360px));max-width:360px;aspect-ratio:1;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;isolation:isolate}.guides,.ink,.reference{position:absolute;inset:0;width:100%;height:100%}.guides{pointer-events:none}.guides line{stroke:var(--guide);stroke-width:.45;stroke-dasharray:2 2}.ink{touch-action:none;cursor:crosshair;z-index:1}.reference{pointer-events:none;z-index:2;color:var(--red);opacity:.52}.reference path{fill:none;stroke:currentColor;stroke-width:3.7;stroke-linecap:round;stroke-linejoin:round}.drawing.locked .ink{cursor:default;opacity:.67}.canvas-caption{display:flex;justify-content:space-between;max-width:360px;margin:7px auto 0;color:var(--muted);font-size:11px}.actions{max-width:360px;margin:12px auto 0;display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:8px}.actions button{display:flex;justify-content:center;align-items:center;gap:6px;font-size:14px;padding:10px 7px}.actions svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.result{max-width:360px;margin:12px auto 0;padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--paper)}.result-top{display:flex;align-items:center;gap:11px}.answer-kana{font-family:var(--kana);font-size:39px;line-height:1.3;min-width:49px;text-align:center;color:var(--red)}.result-title{font-size:15px;font-weight:750}.result-tip{font-size:13px;color:var(--muted);margin:2px 0 0}.grade{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.grade button{font-size:14px}.grade button.suggest-yes{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}.grade button.suggest-no{background:var(--red-soft);color:var(--red);border:1px solid var(--red)}.grade-note{font-size:11px;color:var(--muted);text-align:center;margin:8px 0 0}.foot{max-width:360px;margin:15px auto 0;display:flex;align-items:center;justify-content:space-between;gap:8px}.foot small{font-size:11px;color:var(--muted)}.reset{border:0;background:transparent;min-height:44px;padding:4px 0 4px 8px;font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}.reset.armed{color:var(--red)}.sheet-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.col-head{text-align:center;color:var(--muted);font-size:12px;font-weight:700;padding:0 0 3px}.kana-cell{min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;background:var(--paper);border:1px solid var(--line)}.kana-cell .char{font-family:var(--kana);font-weight:400;font-size:30px;line-height:1.2}.kana-cell .reading{font-size:12px;color:var(--muted);margin-top:4px}.sheet-note{font-size:12px;color:var(--muted);margin:14px 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:360px){.shell,.top-inner{padding-left:12px;padding-right:12px}.sheet-grid{gap:5px}.kana-cell .char{font-size:26px}.brand-sub{font-size:10px}.set-picker label{display:none}}@media(min-width:600px){.prompt{padding:17px 0 16px}}
 .tally{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;text-align:center;line-height:1.3;margin-top:3px}
-.set-label{font-size:12px;font-weight:650;color:var(--muted)}
-.set-menu{position:relative;min-width:0;max-width:225px}
+.toolbar{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px}
+.mode-picker{position:relative;display:inline-flex;align-items:center}
+.mode-picker select{appearance:none;-webkit-appearance:none;cursor:pointer;background:var(--soft);color:var(--accent);border-color:transparent;margin:0;padding:8px 29px 8px 12px;font-weight:700;font-size:13px}
+.mode-picker select:focus,.mode-picker select:active{border:1px solid var(--accent);outline:none;outline-offset:0}
+.mode-picker::after,.set-menu summary::after{content:'';display:block;width:6px;height:6px;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:translateY(-2px) rotate(45deg);flex-shrink:0;pointer-events:none}
+.mode-picker::after{position:absolute;right:13px;color:var(--accent)}
+.set-menu{width:100%;min-width:0;max-width:225px}
 .set-menu[open]{z-index:30}
 .set-backdrop{position:fixed;inset:0;z-index:1}
 .set-menu[open] summary{position:relative;z-index:2}
 .set-menu summary{list-style:none;cursor:pointer;display:flex;gap:8px;align-items:center;min-height:44px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-size:13px;font-weight:650;white-space:nowrap}
 .set-menu summary::-webkit-details-marker{display:none}
-.set-menu summary::after{content:'⌄';margin-left:auto;color:var(--muted)}
+.set-menu summary::after{margin-left:auto;color:var(--muted)}
+.set-menu summary{padding-right:13px}
+.set-menu summary span{white-space:normal;line-height:1.12}
 .set-menu summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .set-options{position:absolute;top:calc(100% + 6px);left:0;z-index:12;width:240px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);padding:8px;border-radius:14px}
 .set-options label{display:flex;align-items:center;gap:9px;min-height:44px;padding:6px 8px;border-radius:8px;font-size:13px;cursor:pointer;color:var(--ink);font-weight:600}
@@ -33,7 +40,6 @@
 .sheet-grid.yoon{grid-template-columns:repeat(3,minmax(0,1fr))}
 .sheet-grid.yoon .kana-cell .char{font-size:29px}
 .kana-cell{min-height:79px}
-@media(max-width:360px){.set-label{display:none}}
 .sheet-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px}
 .sheet-top .reset{min-height:44px;text-decoration:underline;text-underline-offset:2px}
 .tab-bar{background:var(--bg);border-bottom:1px solid var(--line)}
@@ -86,7 +92,8 @@
 .share-status:empty{display:none}
 /* Script controls use native radios and checkboxes for touch and keyboard users. */
 .sheet-top h1{font-size:24px;letter-spacing:-.7px;margin:0}
-#sheetStats{font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted);margin:2px 0 16px}
+.sheet-progress{display:flex;gap:10px;align-items:center;margin:2px 0 16px}
+#sheetStats{font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted);margin:0 0 0 auto;text-align:right}
 .sheet-options,.set-options fieldset{border:0;min-width:0;padding:0;margin:0}
 .sheet-switch{position:sticky;top:var(--header-height);z-index:10;background:var(--bg);padding:8px 0}
 .sheet-options,.script-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
@@ -160,6 +167,51 @@
  .set-footer{margin-top:0}
 }
 .toast{position:fixed;z-index:40;left:50%;bottom:max(16px,calc(env(safe-area-inset-bottom) + 12px));transform:translateX(-50%);width:max-content;max-width:min(380px,calc(100% - 32px));padding:12px 16px;border-radius:12px;background:var(--accent);color:var(--on-accent);box-shadow:0 4px 18px #0003;font-size:13px;font-weight:600;line-height:1.4;text-align:center;pointer-events:none}
+/* Keep both pickers, the session score and restart in one row on phones. */
+.set-options{width:min(100%,310px);left:0;right:0;margin-inline:auto}
+.score .restart{max-width:100px;white-space:normal}
+@media(max-width:390px){
+ .toolbar{gap:6px}
+ .mode-picker select{padding-left:9px;padding-right:24px}
+ .mode-picker::after{right:10px}
+ .set-menu summary{padding-inline:9px 11px;gap:5px}
+ .score .restart{font-size:11px;max-width:86px}
+ .sheet-progress{gap:7px}
+}
+@media(max-width:350px){
+ .mode-picker select,.set-menu summary{font-size:12px}
+ .toolbar{gap:5px}
+ .set-menu summary{padding-inline:6px 9px}
+}
+/* The prompt and answer stay together when a phone keyboard is open. */
+#readingForm{max-width:360px;margin:clamp(12px,4vh,36px) auto 0}
+.read-card{text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:clamp(12px,3vh,24px) 16px 16px}
+#readingScript{color:var(--accent);letter-spacing:.12em}
+#readingKana{display:grid;place-items:center;height:clamp(96px,min(34vw,20vh),146px);font:400 clamp(68px,min(24vw,14vh),104px)/1.2 var(--kana);margin:10px 0 22px;white-space:nowrap}
+#readingKana.word{font-size:clamp(38px,14vw,60px)}
+#readingHint{color:var(--muted);font-size:12px;margin:9px 0 0}
+.read-entry{display:flex;align-items:stretch;gap:8px}
+#readingInput{flex:1;min-width:0;width:0;min-height:50px;padding:9px 12px;font:500 19px/1.3 system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--guide);border-radius:12px}
+#readingInput:focus{outline:2px solid var(--accent);outline-offset:1px}
+#readingInput::placeholder{font-size:16px;font-weight:400;color:var(--muted)}
+#readingInput[aria-invalid=true]{color:var(--red);border-color:var(--red)}
+#readingSubmit{min-width:86px;font-size:15px}
+.read-status{display:flex;align-items:center;gap:6px;justify-content:space-between;margin-top:8px;min-height:44px}
+.read-feedback{font-size:14px;color:var(--accent);font-weight:600;overflow-wrap:anywhere}
+#readingFeedback.missed{color:var(--red)}
+.read-diff{color:var(--ink)}
+.read-diff del,.read-diff ins{font-weight:750;text-decoration-thickness:2px;text-decoration-skip-ink:none}
+.read-diff del{color:var(--red);background:var(--red-soft)}
+.read-diff ins{color:var(--accent);background:var(--soft);text-underline-offset:.2em}
+.read-feedback [lang=ja]{font-family:var(--kana)}
+.read-feedback small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
+#lastReading{margin-bottom:8px}
+#readingSkip{margin-left:auto;color:var(--accent);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+#readingForm.compact{margin-top:8px}
+.compact .read-card{padding:10px 12px 12px}
+.compact #readingKana{font-size:60px;height:78px;margin:2px 0 10px}
+.compact #readingKana.word{font-size:min(13vw,48px)}
+.compact .read-status{margin-top:3px}
 </style>
 </head>
 <body>
@@ -167,9 +219,12 @@
 <main class="shell">
 <section id="practice" role="tabpanel" aria-labelledby="practiceTab" hidden>
 <div class="toolbar">
- <div class="set-picker"><span class="set-label">Sets</span>
+ <label class="mode-picker"><span class="sr-only">Practice mode</span>
+  <select id="practiceMode" autocomplete="off"><option value="reading">Reading</option><option value="writing">Writing</option></select>
+ </label>
+ <div class="set-picker">
   <details class="set-menu" id="setMenu">
-   <summary id="setSummary">Hiragana (46)</summary>
+   <summary id="setSummary"><span id="setName">Hiragana (46)</span></summary>
    <div class="set-backdrop" aria-hidden="true"></div>
    <div class="set-options">
     <fieldset><legend>Scripts</legend>
@@ -192,12 +247,35 @@
  </div>
  <div class="score"><strong id="score" aria-live="polite" aria-label="Correct answers / total attempts this visit">0 / 0</strong><button class="reset restart" id="restart">Restart session</button></div>
 </div>
-<div id="complete" class="result" hidden><div class="result-title" role="status">Practice set complete!</div><p class="result-tip">You’ve passed both checks for every prompt in these sets. Change practice sets or reload to start a new session and keep these results. Restart session to undo them.</p></div><div id="exercise"><div class="prompt" aria-live="polite" aria-atomic="true"><div class="eyebrow" id="promptScript">Write in hiragana</div><div id="romaji" class="romaji">a</div><p id="promptHint">Draw the character from memory.</p></div>
+<div id="complete" class="result" hidden>
+ <div id="lastReading" class="read-feedback" hidden></div>
+ <div class="result-title" role="status">Practice set complete!</div>
+ <p class="result-tip"><span id="completeSummary"></span> Change practice sets or reload to start a new session and keep these results. Restart session to undo them.</p>
+</div>
+<div id="exercise">
+<form id="readingForm" hidden autocomplete="off">
+ <div class="read-card">
+  <div aria-live="polite" aria-atomic="true">
+   <div class="eyebrow" id="readingScript"></div>
+   <div id="readingKana" lang="ja"></div>
+  </div>
+  <div class="read-entry">
+   <input type="text" id="readingInput" aria-label="Romaji answer" aria-describedby="readingKana readingHint" placeholder="Type romaji" lang="en" inputmode="text" enterkeyhint="go" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" maxlength="32">
+   <button class="primary" id="readingSubmit" type="button">Check</button>
+  </div>
+  <p id="readingHint" hidden></p>
+ </div>
+ <div class="read-status">
+  <div id="readingFeedback" class="read-feedback" role="status" aria-atomic="true"></div>
+  <button class="reset" id="readingSkip" type="button" title="Show the answer and count this as a miss">I don’t know</button>
+ </div>
+</form>
+<div id="writingExercise"><div class="prompt" aria-live="polite" aria-atomic="true"><div class="eyebrow" id="promptScript">Write in hiragana</div><div id="romaji" class="romaji">a</div><p id="promptHint">Draw the character from memory.</p></div>
 <div class="drawing" id="drawing"><svg class="guides" viewBox="0 0 100 100" aria-hidden="true"><line x1="50" y1="0" x2="50" y2="100"/><line x1="0" y1="50" x2="100" y2="50"/></svg><canvas id="ink" class="ink" aria-label="Drawing canvas. Use a finger, stylus or mouse to write the kana."></canvas><svg id="reference" class="reference" viewBox="0 0 100 100" aria-hidden="true" hidden></svg></div>
 <div class="canvas-caption"><span id="strokeCount">0 strokes</span><span id="canvasHint">Draw with your finger or mouse</span></div>
 <div class="actions" id="drawActions"><button id="undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5-5 5 5 5M4 10h10a5 5 0 0 1 0 10h-3"/></svg>Undo</button><button id="clear" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 15 9-10a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3l-8 8H8l-4-4Z M9 10l8 8 M12 20h8"/></svg>Clear</button><button id="check" class="primary">Check <span aria-hidden="true">✓</span></button></div>
 <div id="result" class="result" hidden><div class="result-top"><div class="answer-kana" id="answerKana" lang="ja"></div><div><div id="resultTitle" class="result-title" role="status"></div><p class="result-tip" id="resultTip"></p></div></div><div class="grade"><button id="got">Got it</button><button id="missed">Missed it</button></div><p class="grade-note" id="gradeNote">Your judgement is final.</p></div>
-</div><div class="foot" id="practiceFoot"><small id="storageNote">Shape only · no stroke order</small></div>
+</div></div><div class="foot" id="practiceFoot"><small id="storageNote">Shape only · no stroke order</small></div>
 </section>
 <section id="sheet" role="tabpanel" aria-labelledby="sheetTab">
  <div class="sheet-top"><h1>Reference</h1><button class="reset" id="reset" title="Reset saved progress for both scripts and start a fresh session">Reset progress</button></div>
@@ -208,7 +286,12 @@
    <label><input type="radio" name="referenceScript" value="katakana">Katakana <span lang="ja" aria-hidden="true">ア</span></label>
   </fieldset>
  </div>
- <p id="sheetStats" aria-live="polite"></p>
+ <div class="sheet-progress">
+  <label class="mode-picker"><span class="sr-only">Practice mode and progress</span>
+   <select id="progressMode" autocomplete="off"><option value="reading">Reading</option><option value="writing">Writing</option></select>
+  </label>
+  <p id="sheetStats" aria-live="polite"></p>
+ </div>
  <div id="sheetGrid"></div>
  <div id="sheetNote" class="sheet-pair">
   <div data-script="hiragana">
@@ -474,7 +557,7 @@ function wordExercise(d,[kana,reading,meaning]){
  return {
   script:d.script,group:d.group,key:d.key,kana,reading,
   letters:[...kana].map(ch=>byKana.get(ch)),tsuIndex:kana.indexOf(d.kana),
-  double:reading.match(/([a-z])\1/)[0],hint:meaning+' · Write the whole word.'
+  double:reading.match(/([a-z])\1/)[0],meaning,hint:meaning+' · Write the whole word.'
  };
 }
 function sessionExercises(){
@@ -487,7 +570,6 @@ function sessionExercises(){
   });
  });
 }
-let exercises=sessionExercises();
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 const STORE='kana-brush-v1';
 let saved={},storageOK=true;
@@ -499,25 +581,47 @@ const scripts=new Set(SCRIPTS.filter(id=>Array.isArray(saved.scripts)&&saved.scr
 if(!scripts.size)scripts.add('hiragana');
 const selected=new Set(GROUPS.map(g=>g.id).filter(id=>Array.isArray(saved.sets)&&saved.sets.includes(id)));
 let sheetScript=saved.sheetScript==='katakana'?'katakana':'hiragana';
-let hard={},tallies={};
-for(const {key} of DATA){
- const v=Number(saved.hard?.[key]);
- if(Number.isFinite(v)&&v>0)hard[key]=Math.min(8,v);
- const t=saved.tallies?.[key];
- if(t&&Number.isSafeInteger(t.attempts)&&t.attempts>=0&&Number.isSafeInteger(t.correct)&&t.correct>=0&&t.correct<=t.attempts)
-  tallies[key]={correct:t.correct,attempts:t.attempts};
+// Keep the original top-level writing keys, even for people upgrading mid-course.
+function readProgress(source){
+ const hard={},tallies={};
+ for(const {key} of DATA){
+  const v=Number(source?.hard?.[key]);
+  if(Number.isFinite(v)&&v>0)hard[key]=Math.min(8,v);
+  const t=source?.tallies?.[key];
+  if(t&&Number.isSafeInteger(t.attempts)&&t.attempts>=0&&Number.isSafeInteger(t.correct)&&t.correct>=0&&t.correct<=t.attempts)
+   tallies[key]={correct:t.correct,attempts:t.attempts};
+ }
+ return {hard,tallies};
 }
-function copyProgress(){return JSON.parse(JSON.stringify({hard,tallies}));}
-let sessionStart=copyProgress();
-function save(){
- try{localStorage.setItem(STORE,JSON.stringify({sets:[...selected],scripts:[...scripts],sheetScript,hard,tallies}));storageOK=true;}
- catch(e){storageOK=false;}
+const progress={writing:readProgress(saved),reading:readProgress(saved.reading)};
+let mode=saved.mode==='writing'?'writing':'reading';
+$('practiceMode').value=$('progressMode').value=mode;
+// Both modes initially draw from the same word sample. Each keeps its own
+// position, mastered prompts and rollback point until the sets change.
+function newSession(name,exercises=sessionExercises()){
+ return {exercises,mastered:new Set(),correct:0,graded:0,current:null,baseline:readProgress(progress[name])};
+}
+function bothSessions(){
+ const exercises=sessionExercises();
+ return {writing:newSession('writing',exercises),reading:newSession('reading',exercises)};
+}
+let sessions=bothSessions();
+let session=sessions[mode];
+function currentExercise(){return session.exercises[session.current];}
+function updatePracticeFoot(){
  $('storageNote').textContent=storageOK?'Shape only · no stroke order':'Progress stays in this visit';
+ $('practiceFoot').hidden=storageOK&&(mode==='reading'||locked||session.current===-1);
+}
+function save(){
+ try{localStorage.setItem(STORE,JSON.stringify({sets:[...selected],scripts:[...scripts],sheetScript,mode,...progress.writing,reading:progress.reading}));storageOK=true;}
+ catch(e){storageOK=false;}
+ updatePracticeFoot();
 }
 const scriptInputs=[...document.querySelectorAll('#setMenu input[name="script"]')];
 const setInputs=[...document.querySelectorAll('#setMenu input[name="set"]')];
 function included(d){return scripts.has(d.script)&&selected.has(d.group);}
 function updateSetMenu(menuScripts=scripts,menuSets=selected){
+ const {exercises}=session;
  for(const input of scriptInputs){
   input.checked=menuScripts.has(input.value);
   input.disabled=input.checked&&menuScripts.size===1;
@@ -535,17 +639,15 @@ function updateSetMenu(menuScripts=scripts,menuSets=selected){
   input.disabled=!count||(input.checked&&menuSets.size===1);
   input.closest('label').querySelector('small').textContent=input.value==='sokuon'?count+(count===1?' word':' words'):count;
  }
- const label=scripts.size===2?'Both scripts':scripts.has('katakana')?'Katakana':'Hiragana';
+ const label=scripts.size===2?'Both':scripts.has('katakana')?'Katakana':'Hiragana';
  const summary=label+' ('+exercises.filter(included).length+')';
  const details=GROUPS.filter(g=>selected.has(g.id)).map(g=>g.label).join(', ');
- $('setSummary').textContent=summary;
+ $('setName').textContent=summary;
  $('setSummary').title=details;
  $('setSummary').setAttribute('aria-label','Choose practice sets. '+summary+'. '+details);
 }
 updateSetMenu();
-if(!storageOK)$('storageNote').textContent='Progress stays in this visit';
-const mastered=new Set();let verdict=null;
-let current=-1,strokes=[],active=null,locked=false,correct=0,graded=0,resetTimer=0,armedUntil=0;
+let verdict=null,strokes=[],active=null,locked=false,resetTimer=0,armedUntil=0;
 const canvas=$('ink'),ctx=canvas.getContext('2d'),ref=$('reference');
 const guides=$('drawing').querySelector('.guides');
 // A single kana occupies 100 × 100 units, even when several share the pad.
@@ -579,6 +681,8 @@ function showText(el,text,focus){
  el.replaceChildren(text.slice(0,start),span,text.slice(start+focus.length));
 }
 function choose(){
+ const {exercises,mastered,current}=session;
+ const {hard}=progress[mode];
  let choices=exercises.map((d,i)=>({i,w:1+(hard[d.key]||0)})).filter(x=>included(exercises[x.i])&&!mastered.has(x.i));
  if(!choices.length)return -1;
  if(choices.length>1)choices=choices.filter(x=>x.i!==current);
@@ -586,12 +690,29 @@ function choose(){
  for(const x of choices){r-=x.w;if(r<0)return x.i;}
  return choices[choices.length-1].i;
 }
+function updateScore(){
+ $('score').textContent=session.correct+' / '+session.graded;
+ $('score').setAttribute('aria-label',mode+' session. '+session.correct+' correct out of '+session.graded+' attempts');
+}
+function showSession(){
+ const reading=mode==='reading',complete=session.current===-1;
+ $('readingForm').hidden=!reading;$('writingExercise').hidden=reading;
+ $('complete').hidden=!complete;$('exercise').hidden=complete;
+ if(complete){
+  $('lastReading').hidden=!reading;
+  $('completeSummary').textContent=reading?'You’ve read every prompt in these sets correctly.':'You’ve passed both checks for every prompt in these sets.';
+ }
+ updateScore();updatePracticeFoot();
+ if(!complete)requestAnimationFrame(fitPractice);
+}
 function next(){
- current=choose();strokes=[];active=null;locked=false;verdict=null;
- $('practiceFoot').hidden=false;
- $('complete').hidden=current!==-1;$('exercise').hidden=current===-1;
- if(current===-1)return;
- const d=exercises[current];
+ session.current=choose();
+ showSession();
+ if(session.current===-1)return;
+ const d=currentExercise();
+ if(mode==='reading'){promptReading(d);return;}
+ strokes=[];active=null;locked=false;verdict=null;
+ updatePracticeFoot();
  configureBoard(d);
  $('promptScript').textContent='Write in '+d.script;
  $('promptScript').dataset.script=d.script;
@@ -603,19 +724,22 @@ function next(){
  ref.setAttribute('hidden','');ref.replaceChildren();
  $('result').hidden=true;$('drawActions').hidden=false;
  $('canvasHint').textContent=d.letters?'One kana per box':'Draw with your finger or mouse';
- redraw();updateButtons();requestAnimationFrame(fitPractice);
+ redraw();updateButtons();
 }
 function updateButtons(){const n=strokes.length;$('strokeCount').textContent=n+' stroke'+(n===1?'':'s');$('undo').disabled=locked||n===0;$('clear').disabled=locked||n===0;}
 function redraw(){if(!ctx)return;const w=canvas.width,h=canvas.height;if(!w||!h)return;ctx.clearRect(0,0,w,h);ctx.save();ctx.scale(w/board.width,h/board.height);ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim();ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=2.9;ctx.lineCap='round';ctx.lineJoin='round';for(const s of strokes){if(!s.length)continue;ctx.beginPath();if(s.length===1){ctx.arc(s[0][0],s[0][1],1.45,0,Math.PI*2);ctx.fill();continue;}ctx.moveTo(...s[0]);for(let i=1;i<s.length;i++)ctx.lineTo(...s[i]);ctx.stroke();}ctx.restore();}
-// Fit the writing pad to the available viewport, measuring whichever
-// controls are currently visible. Never reserve feedback space in advance.
+// Use the visible viewport so a soft keyboard can also trigger compact mode.
 function fitPractice(){
  if($('practice').hidden||$('exercise').hidden)return;
  const viewport=window.visualViewport;
  // Don't interfere with the user's pinch-zoom or accessibility zoom.
  if(viewport&&viewport.scale>1.01)return;
- const drawing=$('drawing'),shell=document.querySelector('main.shell');
  const height=Math.min(window.innerHeight,viewport?.height||window.innerHeight);
+ if(mode==='reading'){
+  $('readingForm').classList.toggle('compact',height<=650);
+  return;
+ }
+ const drawing=$('drawing'),shell=document.querySelector('main.shell');
  const pageBottom=shell.getBoundingClientRect().bottom+window.scrollY;
  const occupied=pageBottom-drawing.getBoundingClientRect().height;
  // Maintain a usable writing area on extremely short/landscape viewports.
@@ -689,7 +813,7 @@ function wordBoxes(d,ink){
  return boxes;
 }
 function judge(){
- const d=exercises[current];
+ const d=currentExercise();
  if(!strokes.length)return {kind:'none',title:'Compare for yourself',tip:d.letters?'Check the whole word against the red example, then grade your answer.':'No drawing was recorded, so mark whether you remembered the shape.'};
  if(!ctx)return {kind:'none',title:'Compare for yourself',tip:'The drawing canvas is unavailable, but you can still grade your answer.'};
  try{
@@ -760,7 +884,7 @@ function judgeKana(d,strokes){
  return {kind:'no',title:'Shape needs another try',tip:d.tip};
 }
 function overlay(){
- const d=exercises[current];
+ const d=currentExercise();
  if(d.letters){
   const boxes=wordBoxes(d,strokes);
   const groups=d.letters.map((letter,i)=>{
@@ -800,9 +924,9 @@ function kanaOverlay(d,strokes,align){
  return g;
 }
 $('check').onclick=()=>{
- if(locked)return;
+ if(mode!=='writing'||locked||session.current===-1)return;
  active=null;locked=true;$('drawing').classList.add('locked');updateButtons();
- const d=exercises[current],j=judge();
+ const d=currentExercise(),j=judge();
  verdict=j.kind;overlay();
  showText($('answerKana'),d.kana,d.letters&&d.kana[d.tsuIndex]);
  $('resultTitle').textContent=j.title;
@@ -815,8 +939,185 @@ $('check').onclick=()=>{
  $('result').hidden=false;$('practiceFoot').hidden=true;
  requestAnimationFrame(fitPractice);
 };
-function grade(ok){if(!locked)return;const r=exercises[current].key;graded++;const t=tallies[r]||(tallies[r]={correct:0,attempts:0});t.attempts++;if(ok)t.correct++;refreshTallies();if(ok){if(verdict==='yes')mastered.add(current);correct++;hard[r]=Math.max(0,(hard[r]||0)-1);if(!hard[r])delete hard[r];}else hard[r]=Math.min(8,(hard[r]||0)+2);$('score').textContent=correct+' / '+graded;save();next();}
+// A prompt is retired by index, while its history uses the Reference key.
+// In particular, each small-tsu word is asked separately and shares one tally.
+function recordResult(ok,passed){
+ const {hard,tallies}=progress[mode],key=currentExercise().key;
+ const t=tallies[key]||(tallies[key]={correct:0,attempts:0});
+ session.graded++;t.attempts++;
+ if(ok){
+  session.correct++;t.correct++;
+  if(passed)session.mastered.add(session.current);
+  if(hard[key]>1)hard[key]--;else delete hard[key];
+ }else hard[key]=Math.min(8,(hard[key]||0)+2);
+ refreshTallies(key);save();
+}
+function grade(ok){
+ if(mode!=='writing'||!locked||session.current===-1)return;
+ recordResult(ok,verdict==='yes');next();
+}
 $('got').onclick=()=>grade(true);$('missed').onclick=()=>grade(false);
+
+// Reading uses the same kana and spelling as the reference chart. Accept
+// common Hepburn readings for the chart's disambiguated keyboard spellings.
+const readingInput=$('readingInput'),readingSubmit=$('readingSubmit'),feedback=$('readingFeedback');
+const readingAlternates={n:'nn',di:'ji',du:'zu',wo:'o'};
+function readingAnswers(d){
+ const answers=[d.reading];
+ if(d.group==='long'&&d.script==='katakana'){
+  answers.push(byKana.get(d.kana[0]).reading.repeat(2));
+ }else if(d.letters&&d.reading.endsWith('ou')){
+  answers.push(d.reading.slice(0,-2)+'ō');
+ }else if(readingAlternates[d.reading]){
+  answers.push(readingAlternates[d.reading]);
+ }
+ return answers;
+}
+function promptReading(d){
+ $('readingScript').textContent=d.letters?'Read the whole word':'Read '+d.script;
+ $('readingKana').textContent=d.kana;
+ $('readingKana').classList.toggle('word',!!d.letters);
+ readingInput.readOnly=false;readingInput.value='';
+ readingInput.removeAttribute('aria-invalid');
+ readingInput.placeholder='Type romaji';
+ readingSubmit.textContent='Check';
+ $('readingSkip').hidden=false;
+ feedback.replaceChildren();feedback.classList.remove('missed');
+ const hint=$('readingHint');
+ hint.hidden=d.group!=='long';
+ hint.textContent=hint.hidden?'':d.script==='katakana'?'Type the vowel twice or use a macron.':'Type both vowels as written.';
+}
+// Align short romaji strings so a missing or extra letter doesn't mark
+// everything that follows. A swap of neighbouring letters is one edit.
+function alignReading(answer,expected){
+ const a=[...answer],b=[...expected],m=a.length,n=b.length;
+ const costs=Array.from({length:m+1},()=>Array(n+1));
+ const swapped=(i,j)=>i+1<m&&j+1<n&&a[i]===b[j+1]&&a[i+1]===b[j];
+ for(let i=m;i>=0;i--){
+  for(let j=n;j>=0;j--){
+   if(i===m)costs[i][j]=n-j;
+   else if(j===n)costs[i][j]=m-i;
+   else if(a[i]===b[j])costs[i][j]=costs[i+1][j+1];
+   else costs[i][j]=1+Math.min(costs[i+1][j],costs[i][j+1],costs[i+1][j+1],
+    swapped(i,j)?costs[i+2][j+2]:Infinity);
+  }
+ }
+ const wrong=new Set(),needed=new Set();
+ let i=0,j=0;
+ while(i<m||j<n){
+  const cost=costs[i][j];
+  if(a[i]===b[j]){i++;j++;}
+  else if(swapped(i,j)&&cost===1+costs[i+2][j+2]){
+   wrong.add(i).add(i+1);needed.add(j).add(j+1);i+=2;j+=2;
+  }else if(i<m&&j<n&&cost===1+costs[i+1][j+1]){
+   wrong.add(i++);needed.add(j++);
+  }else if(i<m&&cost===1+costs[i+1][j])wrong.add(i++);
+  else needed.add(j++);
+ }
+ return {cost:costs[0][0],a,b,wrong,needed};
+}
+function markReading(el,letters,marks,tag){
+ el.className='read-diff';
+ for(let i=0;i<letters.length;){
+  const start=i,marked=marks.has(i++);
+  while(i<letters.length&&marks.has(i)===marked)i++;
+  const text=letters.slice(start,i).join('');
+  if(!marked){el.append(text);continue;}
+  const part=document.createElement(tag);
+  part.textContent=text;
+  el.append(part);
+ }
+}
+function showReadingFeedback(d,ok,skipped,target=feedback,answer=''){
+ const kana=document.createElement('span');
+ kana.lang='ja';kana.textContent=d.kana;
+ const spelling=document.createElement('strong');
+ const answers=readingAnswers(d);
+ target.classList.toggle('missed',!ok);
+ if(d.letters&&!ok&&!skipped){
+  const diff=answers.map(s=>alignReading(answer,s)).sort((x,y)=>x.cost-y.cost)[0];
+  const typed=document.createElement('span');
+  markReading(typed,diff.a,diff.wrong,'del');
+  markReading(spelling,diff.b,diff.needed,'ins');
+  target.replaceChildren('Not quite · ',typed,' → ',spelling);
+ }else{
+  showText(spelling,d.reading,d.double);
+  target.replaceChildren(ok?'✓ Correct · ':skipped?'Answer · ':'Not quite · ',kana,' → ',spelling);
+ }
+ const alternate=answers[1];
+ if(d.meaning){
+  const meaning=document.createElement('small');
+  meaning.textContent=d.meaning;target.append(meaning);
+ }else if(d.reading!=='n'&&alternate){
+  target.append(' or '+alternate);
+ }
+}
+function checkReading(skipped=false){
+ if(mode!=='reading'||session.current===-1||readingInput.readOnly)return;
+ const d=currentExercise(),answer=readingInput.value.trim().toLowerCase().normalize('NFC');
+ if(!skipped&&!answer){
+  feedback.classList.remove('missed');
+  feedback.textContent='Type your answer first.';
+  readingInput.focus({preventScroll:true});
+  return;
+ }
+ const ok=!skipped&&readingAnswers(d).includes(answer);
+ recordResult(ok,ok);
+ if(ok){
+  // Keep the keyboard ready for the next response, with the result in view.
+  next();
+  if(session.current===-1){showReadingFeedback(d,true,false,$('lastReading'));return;}
+  readingInput.focus({preventScroll:true});
+ }else{
+  // Leave the correction visible until Next, without counting a second attempt.
+  updateScore();
+  readingInput.readOnly=true;
+  if(skipped){readingInput.value='';readingInput.placeholder='Skipped';}
+  else readingInput.setAttribute('aria-invalid','true');
+  $('readingSkip').hidden=true;
+  readingSubmit.textContent='Next';
+  readingSubmit.focus({preventScroll:true});
+ }
+ showReadingFeedback(d,ok,skipped,feedback,answer);
+}
+// Handle the action directly rather than relying on native form submission,
+// which may be suppressed in embedded HTML previews.
+function submitReading(){
+ if(mode!=='reading'||session.current===-1||$('practice').hidden)return;
+ if(readingInput.readOnly){
+  next();
+  if(session.current!==-1)readingInput.focus({preventScroll:true});
+ }else checkReading();
+}
+readingSubmit.addEventListener('click',submitReading);
+$('readingForm').addEventListener('keydown',e=>{
+ if(e.key!=='Enter')return;
+ if(e.repeat){e.preventDefault();return;}
+ // Let an IME finish composing text before using Enter to check the answer.
+ if(e.isComposing||e.keyCode===229)return;
+ if(e.target===readingInput){
+  e.preventDefault();
+  submitReading();
+ }
+});
+// Keep the form handler as a fallback for mobile keyboards.
+$('readingForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ submitReading();
+});
+$('readingSkip').onclick=()=>checkReading(true);
+function activateMode(){
+ session=sessions[mode];
+ if(session.current===null)next();else showSession();
+}
+function switchMode(name){
+ mode=name;
+ $('practiceMode').value=$('progressMode').value=mode;
+ disarm();active=null;
+ activateMode();renderSheet();refreshTallies();save();
+ if(!$('practice').hidden&&mode==='reading'&&session.current!==-1&&!readingInput.readOnly)readingInput.focus({preventScroll:true});
+}
+for(const picker of [$('practiceMode'),$('progressMode')])picker.onchange=()=>switchMode(picker.value);
 // Keep menu edits separate from the active session until Done is pressed.
 const setMenu=$('setMenu');
 let draftScripts=null,draftSets=null;
@@ -853,7 +1154,8 @@ $('setsDone').onclick=()=>{
  closeSetMenu();$('setSummary').focus();
  // Only a net selection change commits the previous session and starts a new one.
  if(changed){
-  startSession();
+  sessions=bothSessions();
+  disarm();activateMode();save();
   $('announcement').textContent='New practice session started.';
  }
 };
@@ -881,26 +1183,23 @@ function showToast(message){
  toastTimer=setTimeout(()=>{toast.hidden=true;toastTimer=0;},4000);
 }
 let armedAction=null;
+function resetLabel(){return mode==='writing'?'Reset writing':'Reset reading';}
 function disarm(){
  armedUntil=0;armedAction=null;clearTimeout(resetTimer);
- for(const [id,label] of [['reset','Reset progress'],['restart','Restart session']]){$(id).textContent=label;$(id).classList.remove('armed');}
+ for(const [id,label] of [['reset',resetLabel()],['restart','Restart session']]){$(id).textContent=label;$(id).classList.remove('armed');}
 }
-// Start a fresh session using the saved history as its rollback baseline.
 function startSession(){
- sessionStart=copyProgress();
- exercises=sessionExercises();
- mastered.clear();correct=graded=0;current=-1;
- refreshTallies();$('score').textContent='0 / 0';
- disarm();save();next();
+ sessions[mode]=newSession(mode);
+ activateMode();
+ refreshTallies();disarm();save();
 }
 function resetProgress(){
- hard={};tallies={};
+ progress[mode]=readProgress();
  startSession();
- showToast('Progress reset. New practice session started.');
+ showToast((mode==='reading'?'Reading':'Writing')+' progress reset for both scripts.');
 }
 function restartSession(){
- const previous=JSON.parse(JSON.stringify(sessionStart));
- hard=previous.hard;tallies=previous.tallies;
+ progress[mode]=session.baseline;
  startSession();
  showToast('Session restarted. This session’s results have been undone.');
 }
@@ -916,7 +1215,28 @@ function confirmAction(id){
 }
 $('reset').onclick=()=>confirmAction('reset');
 $('restart').onclick=()=>confirmAction('restart');
-function tab(isSheet){if(setMenu.open)closeSetMenu();disarm();$('practice').hidden=isSheet;$('sheet').hidden=!isSheet;for(const [id,selected] of [['practiceTab',!isSheet],['sheetTab',isSheet]]){$(id).setAttribute('aria-selected',String(selected));$(id).tabIndex=selected?0:-1;}window.scrollTo(0,0);if(!isSheet)requestAnimationFrame(fitPractice);}
+function tab(isSheet){
+ if(setMenu.open)closeSetMenu();
+ disarm();
+ // Sync the reference script when leaving Practice with a single script.
+ // Keep the user's reference selection when both scripts are in practice.
+ if(isSheet&&!$('practice').hidden&&scripts.size===1){
+  const script=[...scripts][0];
+  if(sheetScript!==script){
+   sheetScript=script;
+   renderSheet();
+   save();
+  }
+ }
+ $('practice').hidden=isSheet;
+ $('sheet').hidden=!isSheet;
+ for(const [id,selected] of [['practiceTab',!isSheet],['sheetTab',isSheet]]){
+  $(id).setAttribute('aria-selected',String(selected));
+  $(id).tabIndex=selected?0:-1;
+ }
+ window.scrollTo(0,0);
+ if(!isSheet)requestAnimationFrame(fitPractice);
+}
 $('practiceTab').onclick=()=>tab(false);$('sheetTab').onclick=()=>tab(true);for(const id of ['practiceTab','sheetTab'])$(id).addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();let to=e.key==='Home'?true:e.key==='End'?false:id==='practiceTab';tab(to);$(to?'sheetTab':'practiceTab').focus();}});
 const header=document.querySelector('.top'),sheet=$('sheet'),grid=$('sheetGrid');
 const sheetRadios=[...document.querySelectorAll('input[name="referenceScript"]')];
@@ -957,6 +1277,7 @@ function groupDescription(group,script){
   return kata?'The mark ー adds one beat to the vowel before it, as in コーヒー (kōhī, coffee).':'A second full-size kana adds one beat to the vowel, as in おかあさん (mother).';
  return group.description;
 }
+const tallyCells=new Map();
 function sheetCell(d,single){
  const cell=document.createElement('div');
  cell.className='kana-cell';
@@ -966,6 +1287,7 @@ function sheetCell(d,single){
  c.className='char';c.lang='ja';c.textContent=d.kana;
  const r=document.createElement('span');r.className='reading';r.textContent=d.reading;
  const tally=document.createElement('span');tally.className='tally';tally.dataset.key=d.key;
+ tallyCells.set(d.key,tally);
  cell.append(c,r,tally);
  return cell;
 }
@@ -1013,13 +1335,16 @@ function buildSheet(){
 function renderSheet(){
  sheet.dataset.script=sheetScript;
  for(const input of sheetRadios)input.checked=input.value===sheetScript;
- $('sheetStats').textContent=DATA.filter(d=>d.script===sheetScript).length+' items · Correct / attempts across visits';
+ $('sheetStats').textContent=DATA.filter(d=>d.script===sheetScript).length+' items · Correct / Attempts';
+ $('reset').title='Reset '+mode+' progress for both scripts';
 }
-function refreshTallies(){
- for(const el of sheet.querySelectorAll('.tally')){
-  const t=tallies[el.dataset.key]||{correct:0,attempts:0};
+function refreshTallies(changedKey){
+ const {tallies}=progress[mode];
+ for(const key of changedKey?[changedKey]:tallyCells.keys()){
+  const el=tallyCells.get(key);
+  const t=tallies[key]||{correct:0,attempts:0};
   el.textContent=t.correct+' / '+t.attempts;
-  el.setAttribute('aria-label',t.correct+' correct out of '+t.attempts+' attempts');
+  el.setAttribute('aria-label',mode+': '+t.correct+' correct out of '+t.attempts+' attempts');
  }
 }
 for(const input of sheetRadios)input.addEventListener('change',()=>{
@@ -2591,7 +2916,7 @@ $('nativeShare').onclick=async()=>{
  catch(error){if(error.name!=='AbortError')$('shareStatus').textContent='Sharing is unavailable. Use Copy link instead.';}
 };
 
-buildSheet();renderSheet();next();tab(true);
+buildSheet();renderSheet();activateMode();tab(true);
 </script>
 </body>
 </html>
