@@ -40,9 +40,9 @@
 .sheet-grid.yoon{grid-template-columns:repeat(3,minmax(0,1fr))}
 .sheet-grid.yoon .kana-cell .char{font-size:29px}
 .kana-cell{min-height:79px}
-.sheet-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px}
-.sheet-top .reset{min-height:44px;text-decoration:underline;text-underline-offset:2px}
-.tab-bar{background:var(--bg);border-bottom:1px solid var(--line)}
+.kana-cell[aria-current="true"]{background:var(--soft);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.kana-cell[aria-current="true"] .char{color:var(--accent)}
+.tab-bar{border-top:1px solid var(--line)}
 .tab-bar .tabs{max-width:500px;margin:auto;padding:0 18px}
 @media(max-width:360px){.tab-bar .tabs{padding:0 12px}}
 .score strong{display:block;line-height:1.1}
@@ -91,9 +91,11 @@
 .share-status{font-size:12px;color:var(--muted);margin:8px 0 0;overflow-wrap:anywhere}
 .share-status:empty{display:none}
 /* Script controls use native radios and checkboxes for touch and keyboard users. */
-.sheet-top h1{font-size:24px;letter-spacing:-.7px;margin:0}
-.sheet-progress{display:flex;gap:10px;align-items:center;margin:2px 0 16px}
-#sheetStats{font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted);margin:0 0 0 auto;text-align:right}
+.sheet-progress{display:flex;gap:10px;justify-content:space-between;align-items:stretch;margin:2px 0 16px}
+.sheet-progress select{align-self:stretch}
+.sheet-summary{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:2px;min-width:0;text-align:right}
+#sheetStats{font-size:13px;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--muted);margin:0}
+.sheet-summary .reset{display:flex;align-items:flex-end;min-height:26px;line-height:1.25;padding:0 0 0 8px;text-decoration:underline;text-underline-offset:2px}
 .sheet-options,.set-options fieldset{border:0;min-width:0;padding:0;margin:0}
 .sheet-switch{position:sticky;top:var(--header-height);z-index:10;background:var(--bg);padding:8px 0}
 .sheet-options,.script-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
@@ -215,7 +217,9 @@
 </style>
 </head>
 <body>
-<header class="top"><div class="top-inner"><div class="brand"><div class="brand-name"><svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor" opacity=".13"/><path d="M8 23c5-1 7-6 9-11l3-6 5 3-4 6c-4 5-7 8-13 8Z" fill="currentColor"/><path d="M6 26c7 1 14 0 20-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Kana Brush</div><div class="brand-tools"><div class="brand-sub" lang="ja">ひらがな · カタカナ</div><button id="shareOpen" class="share-trigger" type="button" aria-haspopup="dialog" aria-label="Share Kana Brush"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button></div></div></div></header><div class="tab-bar"><nav class="tabs" role="tablist" aria-label="Kana Brush"><button id="sheetTab" role="tab" aria-selected="true" aria-controls="sheet">Reference</button><button id="practiceTab" role="tab" aria-selected="false" aria-controls="practice" tabindex="-1">Practice</button></nav></div>
+<header class="top"><div class="top-inner"><div class="brand"><div class="brand-name"><svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor" opacity=".13"/><path d="M8 23c5-1 7-6 9-11l3-6 5 3-4 6c-4 5-7 8-13 8Z" fill="currentColor"/><path d="M6 26c7 1 14 0 20-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Kana Brush</div><div class="brand-tools"><div class="brand-sub" lang="ja">ひらがな · カタカナ</div><button id="shareOpen" class="share-trigger" type="button" aria-haspopup="dialog" aria-label="Share Kana Brush"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button></div></div></div>
+ <div class="tab-bar"><nav class="tabs" role="tablist" aria-label="Kana Brush"><button id="sheetTab" role="tab" aria-selected="true" aria-controls="sheet">Reference</button><button id="practiceTab" role="tab" aria-selected="false" aria-controls="practice" tabindex="-1">Practice</button></nav></div>
+</header>
 <main class="shell">
 <section id="practice" role="tabpanel" aria-labelledby="practiceTab" hidden>
 <div class="toolbar">
@@ -278,7 +282,6 @@
 </div></div><div class="foot" id="practiceFoot"><small id="storageNote">Shape only · no stroke order</small></div>
 </section>
 <section id="sheet" role="tabpanel" aria-labelledby="sheetTab">
- <div class="sheet-top"><h1>Reference</h1><button class="reset" id="reset" title="Reset saved progress for both scripts and start a fresh session">Reset progress</button></div>
  <div class="sheet-switch">
   <fieldset class="sheet-options">
    <legend class="sr-only">Reference script</legend>
@@ -290,7 +293,10 @@
   <label class="mode-picker"><span class="sr-only">Practice mode and progress</span>
    <select id="progressMode" autocomplete="off"><option value="reading">Reading</option><option value="writing">Writing</option></select>
   </label>
-  <p id="sheetStats" aria-live="polite"></p>
+  <div class="sheet-summary">
+   <p id="sheetStats" aria-live="polite"></p>
+   <button class="reset" id="reset" title="Reset saved progress for both scripts and start a fresh session">Reset progress</button>
+  </div>
  </div>
  <div id="sheetGrid"></div>
  <div id="sheetNote" class="sheet-pair">
@@ -494,80 +500,159 @@ for(const [base,reading] of [['ア','ā'],['イ','ī'],['ウ','ū'],['エ','ē']
  const paths=item.paths.map(path=>transformPath(path,.51,0,24.5)+'|M56 50 L94 50');
  addKana('katakana','long',reading,base+'ー',paths,'Write '+base+' on the left and centre the horizontal ー on its right.',{hint:'Long '+item.reading+' · Write the vowel and its mark.'});
 }
-// Draw once per script for the session. Each word has its own place in the
-// practice list, but all words in a script share its small-tsu progress key.
+// Vocabulary IDs are permanent. Keep them when editing a spelling or gloss.
+// Entries describe words independently of the exercises that use them.
+const Vocabulary=createVocabulary([
+ {id:'kitte-postage-stamp',kana:'きって',romaji:'kitte',meaning:'Postage stamp',type:'noun'},
+ {id:'kippu-ticket',kana:'きっぷ',romaji:'kippu',meaning:'Ticket',type:'noun'},
+ {id:'nikki-diary',kana:'にっき',romaji:'nikki',meaning:'Diary',type:'noun'},
+ {id:'zasshi-magazine',kana:'ざっし',romaji:'zasshi',meaning:'Magazine',type:'noun'},
+ {id:'happa-leaf',kana:'はっぱ',romaji:'happa',meaning:'Leaf',type:'noun'},
+ {id:'motto-more',kana:'もっと',romaji:'motto',meaning:'More',type:'adverb'},
+ {id:'gakkou-school',kana:'がっこう',romaji:'gakkou',meaning:'School',type:'noun'},
+ {id:'asatte-day-after-tomorrow',kana:'あさって',romaji:'asatte',meaning:'Day after tomorrow',type:'noun'},
+ {id:'sekken-soap',kana:'せっけん',romaji:'sekken',meaning:'Soap',type:'noun'},
+ {id:'nattou-fermented-soybeans',kana:'なっとう',romaji:'nattou',meaning:'Fermented soybeans',type:'noun'},
+ {id:'nekko-root',kana:'ねっこ',romaji:'nekko',meaning:'Root',type:'noun'},
+ {id:'shippo-tail',kana:'しっぽ',romaji:'shippo',meaning:'Tail',type:'noun'},
+ {id:'otto-husband',kana:'おっと',romaji:'otto',meaning:'Husband',type:'noun'},
+ {id:'sakka-writer',kana:'さっか',romaji:'sakka',meaning:'Writer',type:'noun'},
+ {id:'jikka-family-home',kana:'じっか',romaji:'jikka',meaning:'Family home',type:'noun'},
+ {id:'hikkoshi-moving-house',kana:'ひっこし',romaji:'hikkoshi',meaning:'Moving house',type:'noun'},
+ {id:'kekkon-marriage',kana:'けっこん',romaji:'kekkon',meaning:'Marriage',type:'noun'},
+ {id:'kekka-result',kana:'けっか',romaji:'kekka',meaning:'Result',type:'noun'},
+ {id:'jikken-experiment',kana:'じっけん',romaji:'jikken',meaning:'Experiment',type:'noun'},
+ {id:'shippai-failure',kana:'しっぱい',romaji:'shippai',meaning:'Failure',type:'noun'},
+ {id:'nippon-japan',kana:'にっぽん',romaji:'nippon',meaning:'Japan',type:'noun'},
+ {id:'kikkake-trigger-or-occasion',kana:'きっかけ',romaji:'kikkake',meaning:'Trigger or occasion',type:'noun'},
+ {id:'mikka-three-days',kana:'みっか',romaji:'mikka',meaning:'Three days',type:'noun'},
+ {id:'yokka-four-days',kana:'よっか',romaji:'yokka',meaning:'Four days',type:'noun'},
+ {id:'ikkai-once',kana:'いっかい',romaji:'ikkai',meaning:'Once',type:'noun'},
+ {id:'ippun-one-minute',kana:'いっぷん',romaji:'ippun',meaning:'One minute',type:'noun'},
+ {id:'ippo-one-step',kana:'いっぽ',romaji:'ippo',meaning:'One step',type:'noun'},
+ {id:'ippai-a-lot',kana:'いっぱい',romaji:'ippai',meaning:'A lot',type:'adverb'},
+ {id:'makka-bright-red',kana:'まっか',romaji:'makka',meaning:'Bright red',type:'na-adjective'},
+ {id:'masshiro-pure-white',kana:'まっしろ',romaji:'masshiro',meaning:'Pure white',type:'na-adjective'},
+ {id:'makkuro-pitch-black',kana:'まっくろ',romaji:'makkuro',meaning:'Pitch black',type:'na-adjective'},
+ {id:'massugu-straight-ahead',kana:'まっすぐ',romaji:'massugu',meaning:'Straight ahead',type:'adverb'},
+ {id:'sakki-a-moment-ago',kana:'さっき',romaji:'sakki',meaning:'A moment ago',type:'adverb'},
+ {id:'sassoku-right-away',kana:'さっそく',romaji:'sassoku',meaning:'Right away',type:'adverb'},
+ {id:'zutto-all-along',kana:'ずっと',romaji:'zutto',meaning:'All along',type:'adverb'},
+ {id:'yatto-at-last',kana:'やっと',romaji:'yatto',meaning:'At last',type:'adverb'},
+ {id:'kitto-surely',kana:'きっと',romaji:'kitto',meaning:'Surely',type:'adverb'},
+ {id:'sotto-gently',kana:'そっと',romaji:'sotto',meaning:'Gently',type:'adverb'},
+ {id:'yukkuri-slowly',kana:'ゆっくり',romaji:'yukkuri',meaning:'Slowly',type:'adverb'},
+ {id:'hakkiri-clearly',kana:'はっきり',romaji:'hakkiri',meaning:'Clearly',type:'adverb'},
+ {id:'shikkari-firmly',kana:'しっかり',romaji:'shikkari',meaning:'Firmly',type:'adverb'},
+ {id:'pittari-a-perfect-fit',kana:'ぴったり',romaji:'pittari',meaning:'A perfect fit',type:'adverb'},
+ {id:'tappuri-plenty',kana:'たっぷり',romaji:'tappuri',meaning:'Plenty',type:'adverb'},
+ {id:'sukkari-completely',kana:'すっかり',romaji:'sukkari',meaning:'Completely',type:'adverb'},
+ {id:'bikkuri-surprise',kana:'びっくり',romaji:'bikkuri',meaning:'Surprise',type:'adverb'},
+ {id:'gakkari-disappointment',kana:'がっかり',romaji:'gakkari',meaning:'Disappointment',type:'adverb'},
+ {id:'nikkori-with-a-smile',kana:'にっこり',romaji:'nikkori',meaning:'With a smile',type:'adverb'},
+ {id:'ukkari-by-mistake',kana:'うっかり',romaji:'ukkari',meaning:'By mistake',type:'adverb'},
+ {id:'kossori-secretly',kana:'こっそり',romaji:'kossori',meaning:'Secretly',type:'adverb'},
+ {id:'yappari-as-expected',kana:'やっぱり',romaji:'yappari',meaning:'As expected',type:'adverb'},
+ {id:'baggu-bag',kana:'バッグ',romaji:'baggu',meaning:'Bag',type:'noun'},
+ {id:'kappu-cup',kana:'カップ',romaji:'kappu',meaning:'Cup',type:'noun'},
+ {id:'beddo-bed',kana:'ベッド',romaji:'beddo',meaning:'Bed',type:'noun'},
+ {id:'petto-pet',kana:'ペット',romaji:'petto',meaning:'Pet',type:'noun'},
+ {id:'netto-internet',kana:'ネット',romaji:'netto',meaning:'Internet',type:'noun'},
+ {id:'koppu-drinking-glass',kana:'コップ',romaji:'koppu',meaning:'Drinking glass',type:'noun'},
+ {id:'chiketto-ticket',kana:'チケット',romaji:'chiketto',meaning:'Ticket',type:'noun'},
+ {id:'torakku-truck',kana:'トラック',romaji:'torakku',meaning:'Truck',type:'noun'},
+ {id:'poketto-pocket',kana:'ポケット',romaji:'poketto',meaning:'Pocket',type:'noun'},
+ {id:'surippa-slippers',kana:'スリッパ',romaji:'surippa',meaning:'Slippers',type:'noun'},
+ {id:'sokkusu-socks',kana:'ソックス',romaji:'sokkusu',meaning:'Socks',type:'noun'},
+ {id:'nitto-knitwear',kana:'ニット',romaji:'nitto',meaning:'Knitwear',type:'noun'},
+ {id:'matto-mat',kana:'マット',romaji:'matto',meaning:'Mat',type:'noun'},
+ {id:'moppu-mop',kana:'モップ',romaji:'moppu',meaning:'Mop',type:'noun'},
+ {id:'bokkusu-box',kana:'ボックス',romaji:'bokkusu',meaning:'Box',type:'noun'},
+ {id:'kurippu-paper-clip',kana:'クリップ',romaji:'kurippu',meaning:'Paper clip',type:'noun'},
+ {id:'rappu-plastic-wrap',kana:'ラップ',romaji:'rappu',meaning:'Plastic wrap',type:'noun'},
+ {id:'pakku-pack',kana:'パック',romaji:'pakku',meaning:'Pack',type:'noun'},
+ {id:'korokke-croquette',kana:'コロッケ',romaji:'korokke',meaning:'Croquette',type:'noun'},
+ {id:'nattsu-nuts',kana:'ナッツ',romaji:'nattsu',meaning:'Nuts',type:'noun'},
+ {id:'sunakku-snack',kana:'スナック',romaji:'sunakku',meaning:'Snack',type:'noun'},
+ {id:'mikkusu-mix',kana:'ミックス',romaji:'mikkusu',meaning:'Mix',type:'noun'},
+ {id:'robotto-robot',kana:'ロボット',romaji:'robotto',meaning:'Robot',type:'noun'},
+ {id:'roketto-rocket',kana:'ロケット',romaji:'roketto',meaning:'Rocket',type:'noun'},
+ {id:'yotto-yacht',kana:'ヨット',romaji:'yotto',meaning:'Yacht',type:'noun'},
+ {id:'mappu-map',kana:'マップ',romaji:'mappu',meaning:'Map',type:'noun'},
+ {id:'raketto-racket',kana:'ラケット',romaji:'raketto',meaning:'Racket',type:'noun'},
+ {id:'batto-baseball-bat',kana:'バット',romaji:'batto',meaning:'Baseball bat',type:'noun'},
+ {id:'kikku-kick',kana:'キック',romaji:'kikku',meaning:'Kick',type:'noun'},
+ {id:'hitto-hit',kana:'ヒット',romaji:'hitto',meaning:'Hit',type:'noun'},
+ {id:'ressun-lesson',kana:'レッスン',romaji:'ressun',meaning:'Lesson',type:'noun'},
+ {id:'suteppu-step',kana:'ステップ',romaji:'suteppu',meaning:'Step',type:'noun'},
+ {id:'sutaffu-staff',kana:'スタッフ',romaji:'sutaffu',meaning:'Staff',type:'noun'},
+ {id:'chippu-tip',kana:'チップ',romaji:'chippu',meaning:'Tip',type:'noun'},
+ {id:'setto-set',kana:'セット',romaji:'setto',meaning:'Set',type:'noun'},
+ {id:'kitto-kit',kana:'キット',romaji:'kitto',meaning:'Kit',type:'noun'},
+ {id:'burokku-block',kana:'ブロック',romaji:'burokku',meaning:'Block',type:'noun'},
+ {id:'komikku-comic-book',kana:'コミック',romaji:'komikku',meaning:'Comic book',type:'noun'},
+ {id:'bajji-badge',kana:'バッジ',romaji:'bajji',meaning:'Badge',type:'noun'},
+ {id:'guzzu-merchandise',kana:'グッズ',romaji:'guzzu',meaning:'Merchandise',type:'noun'},
+ {id:'kurikku-click',kana:'クリック',romaji:'kurikku',meaning:'Click',type:'noun'},
+ {id:'risetto-reset',kana:'リセット',romaji:'risetto',meaning:'Reset',type:'noun'},
+ {id:'rokku-rock-music',kana:'ロック',romaji:'rokku',meaning:'Rock music',type:'noun'},
+ {id:'nokku-knock',kana:'ノック',romaji:'nokku',meaning:'Knock',type:'noun'},
+ {id:'sutoppu-stop',kana:'ストップ',romaji:'sutoppu',meaning:'Stop',type:'noun'},
+ {id:'katto-cut',kana:'カット',romaji:'katto',meaning:'Cut',type:'noun'},
+ {id:'toppu-top',kana:'トップ',romaji:'toppu',meaning:'Top',type:'noun'},
+ {id:'wakkusu-wax',kana:'ワックス',romaji:'wakkusu',meaning:'Wax',type:'noun'},
+ {id:'burakku-black',kana:'ブラック',romaji:'burakku',meaning:'Black',type:'noun'},
+ {id:'reddo-red',kana:'レッド',romaji:'reddo',meaning:'Red',type:'noun'}
+]);
+
+function createVocabulary(entries){
+ const byId=new Map(entries.map(word=>[word.id,word]));
+ if(byId.size!==entries.length)throw new Error('Duplicate vocabulary ID');
+ const scripts={hiragana:/^[ぁ-ゖー]+$/,katakana:/^[ァ-ヺー]+$/};
+ function query({script,type,where}={}){
+  return entries.filter(word=>
+   (!script||scripts[script].test(word.kana))&&
+   (!type||word.type===type)&&
+   (!where||where(word))
+  );
+ }
+ return {getById:id=>byId.get(id),query};
+}
+
+// Draw without replacement from a copy, preserving the order of the source.
+function sampleWords(words,count){
+ const pool=words.slice();
+ return Array.from({length:Math.min(count,pool.length)},()=>
+  pool.splice(Math.floor(Math.random()*pool.length),1)[0]
+ );
+}
+
+// Both modes need one interior small tsu, a doubled consonant in the
+// reading and a drawable model for each kana on the writing pad.
 const tsuWordsPerScript=3;
-const tsuWords={
- hiragana:[
-  ['きって','kitte','Postage stamp'],['きっぷ','kippu','Ticket'],
-  ['にっき','nikki','Diary'],['ざっし','zasshi','Magazine'],
-  ['はっぱ','happa','Leaf'],['もっと','motto','More'],
-  ['がっこう','gakkou','School'],['あさって','asatte','Day after tomorrow'],
-  ['せっけん','sekken','Soap'],['なっとう','nattou','Fermented soybeans'],
-  ['ねっこ','nekko','Root'],['しっぽ','shippo','Tail'],
-  ['おっと','otto','Husband'],['さっか','sakka','Writer'],
-  ['じっか','jikka','Family home'],['ひっこし','hikkoshi','Moving house'],
-  ['けっこん','kekkon','Marriage'],['けっか','kekka','Result'],
-  ['じっけん','jikken','Experiment'],['しっぱい','shippai','Failure'],
-  ['にっぽん','nippon','Japan'],['きっかけ','kikkake','Trigger or occasion'],
-  ['みっか','mikka','Three days'],['よっか','yokka','Four days'],
-  ['いっかい','ikkai','Once'],['いっぷん','ippun','One minute'],
-  ['いっぽ','ippo','One step'],['いっぱい','ippai','A lot'],
-  ['まっか','makka','Bright red'],['まっしろ','masshiro','Pure white'],
-  ['まっくろ','makkuro','Pitch black'],['まっすぐ','massugu','Straight ahead'],
-  ['さっき','sakki','A moment ago'],['さっそく','sassoku','Right away'],
-  ['ずっと','zutto','All along'],['やっと','yatto','At last'],
-  ['きっと','kitto','Surely'],['そっと','sotto','Gently'],
-  ['ゆっくり','yukkuri','Slowly'],['はっきり','hakkiri','Clearly'],
-  ['しっかり','shikkari','Firmly'],['ぴったり','pittari','A perfect fit'],
-  ['たっぷり','tappuri','Plenty'],['すっかり','sukkari','Completely'],
-  ['びっくり','bikkuri','Surprise'],['がっかり','gakkari','Disappointment'],
-  ['にっこり','nikkori','With a smile'],['うっかり','ukkari','By mistake'],
-  ['こっそり','kossori','Secretly'],['やっぱり','yappari','As expected']
- ],
- katakana:[
-  ['バッグ','baggu','Bag'],['カップ','kappu','Cup'],
-  ['ベッド','beddo','Bed'],['ペット','petto','Pet'],
-  ['ネット','netto','Internet'],['コップ','koppu','Drinking glass'],
-  ['チケット','chiketto','Ticket'],['トラック','torakku','Truck'],
-  ['ポケット','poketto','Pocket'],['スリッパ','surippa','Slippers'],
-  ['ソックス','sokkusu','Socks'],['ニット','nitto','Knitwear'],
-  ['マット','matto','Mat'],['モップ','moppu','Mop'],
-  ['ボックス','bokkusu','Box'],['クリップ','kurippu','Paper clip'],
-  ['ラップ','rappu','Plastic wrap'],['パック','pakku','Pack'],
-  ['コロッケ','korokke','Croquette'],['ナッツ','nattsu','Nuts'],
-  ['スナック','sunakku','Snack'],['ミックス','mikkusu','Mix'],
-  ['ロボット','robotto','Robot'],['ロケット','roketto','Rocket'],
-  ['ヨット','yotto','Yacht'],['マップ','mappu','Map'],
-  ['ラケット','raketto','Racket'],['バット','batto','Baseball bat'],
-  ['キック','kikku','Kick'],['ヒット','hitto','Hit'],
-  ['レッスン','ressun','Lesson'],['ステップ','suteppu','Step'],
-  ['スタッフ','sutaffu','Staff'],['チップ','chippu','Tip'],
-  ['セット','setto','Set'],['キット','kitto','Kit'],
-  ['ブロック','burokku','Block'],['コミック','komikku','Comic book'],
-  ['バッジ','bajji','Badge'],['グッズ','guzzu','Merchandise'],
-  ['クリック','kurikku','Click'],['リセット','risetto','Reset'],
-  ['ロック','rokku','Rock music'],['ノック','nokku','Knock'],
-  ['ストップ','sutoppu','Stop'],['カット','katto','Cut'],
-  ['トップ','toppu','Top'],['ワックス','wakkusu','Wax'],
-  ['ブラック','burakku','Black'],['レッド','reddo','Red']
- ]
-};
-function wordExercise(d,[kana,reading,meaning]){
+const doubledConsonant=/([b-df-hj-np-tv-z])\1/;
+function smallTsuWords(script){
+ return Vocabulary.query({script,where:word=>
+  /^[^っッ]+[っッ][^っッ]+$/.test(word.kana)&&
+  doubledConsonant.test(word.romaji)&&
+  [...word.kana].every(ch=>byKana.has(ch))
+ });
+}
+
+function smallTsuExercise(target,word){
+ const {kana,romaji:reading,meaning}=word;
+ // Each word is a separate prompt. Its score belongs to the script's っ/ッ.
  return {
-  script:d.script,group:d.group,key:d.key,kana,reading,
-  letters:[...kana].map(ch=>byKana.get(ch)),tsuIndex:kana.indexOf(d.kana),
-  double:reading.match(/([a-z])\1/)[0],meaning,hint:meaning+' · Write the whole word.'
+  script:target.script,group:target.group,key:target.key,kana,reading,
+  letters:[...kana].map(ch=>byKana.get(ch)),tsuIndex:kana.indexOf(target.kana),
+  double:reading.match(doubledConsonant)[0],meaning,hint:meaning+' · Write the whole word.'
  };
 }
 function sessionExercises(){
  return DATA.flatMap(d=>{
   if(d.group!=='sokuon')return [d];
-  const pool=tsuWords[d.script].slice();
-  return Array.from({length:tsuWordsPerScript},()=>{
-   const [word]=pool.splice(Math.floor(Math.random()*pool.length),1);
-   return wordExercise(d,word);
-  });
+  return sampleWords(smallTsuWords(d.script),tsuWordsPerScript)
+   .map(word=>smallTsuExercise(d,word));
  });
 }
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
@@ -581,10 +666,11 @@ const scripts=new Set(SCRIPTS.filter(id=>Array.isArray(saved.scripts)&&saved.scr
 if(!scripts.size)scripts.add('hiragana');
 const selected=new Set(GROUPS.map(g=>g.id).filter(id=>Array.isArray(saved.sets)&&saved.sets.includes(id)));
 let sheetScript=saved.sheetScript==='katakana'?'katakana':'hiragana';
-// Keep the original top-level writing keys, even for people upgrading mid-course.
-function readProgress(source){
+// Kana history uses Reference keys. Vocabulary history uses stable word IDs.
+const kanaKeys=DATA.map(d=>d.key);
+function readProgress(source,keys=kanaKeys){
  const hard={},tallies={};
- for(const {key} of DATA){
+ for(const key of keys){
   const v=Number(source?.hard?.[key]);
   if(Number.isFinite(v)&&v>0)hard[key]=Math.min(8,v);
   const t=source?.tallies?.[key];
@@ -593,6 +679,73 @@ function readProgress(source){
  }
  return {hard,tallies};
 }
+function updateHistory({hard,tallies},key,ok){
+ const t=tallies[key]||(tallies[key]={correct:0,attempts:0});
+ t.attempts++;
+ if(ok){
+  t.correct++;
+  if(hard[key]>1)hard[key]--;else delete hard[key];
+ }else hard[key]=Math.min(8,(hard[key]||0)+2);
+}
+// The current and mastered indices refer to positions in the supplied list.
+function weightedIndex(items,hard,keyOf,mastered,current,eligible=()=>true){
+ let choices=items.map((d,i)=>({i,w:1+(hard[keyOf(d)]||0)}))
+  .filter(x=>eligible(items[x.i])&&!mastered.has(x.i));
+ if(!choices.length)return -1;
+ if(choices.length>1)choices=choices.filter(x=>x.i!==current);
+ let r=Math.random()*choices.reduce((s,x)=>s+x.w,0);
+ for(const x of choices){r-=x.w;if(r<0)return x.i;}
+ return choices[choices.length-1].i;
+}
+
+// Only vocabulary exercises opt in, e.g. VocabularyProgress.forSkill('recall').
+// Filtering a list by topic never changes the history of a word in that list.
+const VocabularyProgress=(()=>{
+ const skills=new Set(['reading','writing','recognition','recall','kanji-reading','listening']);
+ const cache=new Map();
+ function forSkill(skill){
+  if(!skills.has(skill))throw new RangeError('Unknown vocabulary skill');
+  if(cache.has(skill))return cache.get(skill);
+  const storageKey='kana-brush-vocabulary-v1:'+skill;
+  let saved;
+  try{saved=JSON.parse(localStorage.getItem(storageKey)||'{}');}
+  catch(e){saved={};}
+  let history=readProgress(saved,Vocabulary.query().map(word=>word.id));
+  function requireWord(id){
+   if(!Vocabulary.getById(id))throw new RangeError('Unknown vocabulary ID');
+  }
+  // If storage is unavailable, retain progress in memory for this visit.
+  function persist(){
+   try{localStorage.setItem(storageKey,JSON.stringify(history));return true;}
+   catch(e){return false;}
+  }
+  const tracker={
+   get(id){
+    requireWord(id);
+    const {correct=0,attempts=0}=history.tallies[id]||{};
+    return {correct,attempts,incorrect:attempts-correct,difficulty:history.hard[id]||0};
+   },
+   record(id,ok){
+    requireWord(id);
+    if(typeof ok!=='boolean')throw new TypeError('Expected a boolean result');
+    updateHistory(history,id,ok);
+    return persist();
+   },
+   choose(words,mastered=new Set(),current=null){
+    return weightedIndex(words,history.hard,word=>word.id,mastered,current);
+   },
+   reset(){
+    history={hard:{},tallies:{}};
+    return persist();
+   }
+  };
+  cache.set(skill,tracker);
+  return tracker;
+ }
+ return {forSkill};
+})();
+
+// Keep the original top-level writing keys, even for people upgrading mid-course.
 const progress={writing:readProgress(saved),reading:readProgress(saved.reading)};
 let mode=saved.mode==='writing'?'writing':'reading';
 $('practiceMode').value=$('progressMode').value=mode;
@@ -682,13 +835,7 @@ function showText(el,text,focus){
 }
 function choose(){
  const {exercises,mastered,current}=session;
- const {hard}=progress[mode];
- let choices=exercises.map((d,i)=>({i,w:1+(hard[d.key]||0)})).filter(x=>included(exercises[x.i])&&!mastered.has(x.i));
- if(!choices.length)return -1;
- if(choices.length>1)choices=choices.filter(x=>x.i!==current);
- let r=Math.random()*choices.reduce((s,x)=>s+x.w,0);
- for(const x of choices){r-=x.w;if(r<0)return x.i;}
- return choices[choices.length-1].i;
+ return weightedIndex(exercises,progress[mode].hard,d=>d.key,mastered,current,included);
 }
 function updateScore(){
  $('score').textContent=session.correct+' / '+session.graded;
@@ -942,14 +1089,13 @@ $('check').onclick=()=>{
 // A prompt is retired by index, while its history uses the Reference key.
 // In particular, each small-tsu word is asked separately and shares one tally.
 function recordResult(ok,passed){
- const {hard,tallies}=progress[mode],key=currentExercise().key;
- const t=tallies[key]||(tallies[key]={correct:0,attempts:0});
- session.graded++;t.attempts++;
+ const key=currentExercise().key;
+ updateHistory(progress[mode],key,ok);
+ session.graded++;
  if(ok){
-  session.correct++;t.correct++;
+  session.correct++;
   if(passed)session.mastered.add(session.current);
-  if(hard[key]>1)hard[key]--;else delete hard[key];
- }else hard[key]=Math.min(8,(hard[key]||0)+2);
+ }
  refreshTallies(key);save();
 }
 function grade(ok){
@@ -1107,15 +1253,20 @@ $('readingForm').addEventListener('submit',e=>{
 });
 $('readingSkip').onclick=()=>checkReading(true);
 function activateMode(){
+ highlightReferenceCell(null);
  session=sessions[mode];
  if(session.current===null)next();else showSession();
+}
+function focusReadingIfReady(){
+ if($('practice').hidden||mode!=='reading'||!currentExercise()||readingInput.readOnly||readingInput.disabled)return;
+ readingInput.focus({preventScroll:true});
 }
 function switchMode(name){
  mode=name;
  $('practiceMode').value=$('progressMode').value=mode;
  disarm();active=null;
  activateMode();renderSheet();refreshTallies();save();
- if(!$('practice').hidden&&mode==='reading'&&session.current!==-1&&!readingInput.readOnly)readingInput.focus({preventScroll:true});
+ focusReadingIfReady();
 }
 for(const picker of [$('practiceMode'),$('progressMode')])picker.onchange=()=>switchMode(picker.value);
 // Keep menu edits separate from the active session until Done is pressed.
@@ -1218,10 +1369,11 @@ $('restart').onclick=()=>confirmAction('restart');
 function tab(isSheet){
  if(setMenu.open)closeSetMenu();
  disarm();
- // Sync the reference script when leaving Practice with a single script.
- // Keep the user's reference selection when both scripts are in practice.
- if(isSheet&&!$('practice').hidden&&scripts.size===1){
-  const script=[...scripts][0];
+ // A prompt is prepared on first load, but only follow it when leaving Practice.
+ const fromPractice=isSheet&&!$('practice').hidden;
+ const item=fromPractice?currentExercise():null;
+ if(fromPractice){
+  const script=item?.script??(scripts.size===1?[...scripts][0]:sheetScript);
   if(sheetScript!==script){
    sheetScript=script;
    renderSheet();
@@ -1234,13 +1386,35 @@ function tab(isSheet){
   $(id).setAttribute('aria-selected',String(selected));
   $(id).tabIndex=selected?0:-1;
  }
- window.scrollTo(0,0);
- if(!isSheet)requestAnimationFrame(fitPractice);
+ // The Reference key also maps whole-word prompts to their っ or ッ cell.
+ const cell=item&&tallyCells.get(item.key)?.closest('.kana-cell');
+ highlightReferenceCell(cell);
+ if(cell){
+  // Centre the row in the space below both sticky controls.
+  const top=header.getBoundingClientRect().height+sheetSwitch.getBoundingClientRect().height;
+  const rect=cell.getBoundingClientRect();
+  window.scrollTo(0,window.scrollY+rect.top+rect.height/2-(window.innerHeight+top)/2);
+ }else window.scrollTo(0,0);
+ if(!isSheet){
+  // Keep focus in the tab activation gesture so mobile keyboards can open.
+  focusReadingIfReady();
+  requestAnimationFrame(fitPractice);
+ }
 }
-$('practiceTab').onclick=()=>tab(false);$('sheetTab').onclick=()=>tab(true);for(const id of ['practiceTab','sheetTab'])$(id).addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();let to=e.key==='Home'?true:e.key==='End'?false:id==='practiceTab';tab(to);$(to?'sheetTab':'practiceTab').focus();}});
+$('practiceTab').onclick=()=>tab(false);
+$('sheetTab').onclick=()=>tab(true);
+for(const id of ['practiceTab','sheetTab'])$(id).addEventListener('keydown',e=>{
+ if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+ e.preventDefault();
+ const toSheet=e.key==='Home'||(e.key!=='End'&&id==='practiceTab');
+ tab(toSheet);
+ if(toSheet||document.activeElement!==readingInput)
+  $(toSheet?'sheetTab':'practiceTab').focus({preventScroll:true});
+});
 const header=document.querySelector('.top'),sheet=$('sheet'),grid=$('sheetGrid');
+const sheetSwitch=sheet.querySelector('.sheet-switch');
 const sheetRadios=[...document.querySelectorAll('input[name="referenceScript"]')];
-// Include the phone's safe area and any changes to the title bar's height.
+// The sticky header includes the safe area, branding and both tabs.
 function positionSheetOptions(){
  sheet.style.setProperty('--header-height',header.getBoundingClientRect().height+'px');
 }
@@ -1271,11 +1445,17 @@ function groupDescription(group,script){
  if(group.id==='yoon')return 'An i-row kana followed by small '+(kata?'ャ, ュ or ョ.':'ゃ, ゅ or ょ.');
  if(group.id==='sokuon'){
   const example=kata?'In カップ (kappu, cup), ッ marks the doubled p.':'In がっこう (gakkou, school), っ marks the doubled k.';
-  return example+' Each session picks '+tsuWordsPerScript+' of '+tsuWords[script].length+' words. All attempts count towards this score.';
+  return example+' Each session picks '+tsuWordsPerScript+' of '+smallTsuWords(script).length+' words. All attempts count towards this score.';
  }
  if(group.id==='long')
   return kata?'The mark ー adds one beat to the vowel before it, as in コーヒー (kōhī, coffee).':'A second full-size kana adds one beat to the vowel, as in おかあさん (mother).';
  return group.description;
+}
+let highlightedCell=null;
+function highlightReferenceCell(cell){
+ highlightedCell?.removeAttribute('aria-current');
+ highlightedCell=cell;
+ highlightedCell?.setAttribute('aria-current','true');
 }
 const tallyCells=new Map();
 function sheetCell(d,single){
