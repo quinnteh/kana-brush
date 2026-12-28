@@ -214,10 +214,40 @@
 .compact #readingKana{font-size:60px;height:78px;margin:2px 0 10px}
 .compact #readingKana.word{font-size:min(13vw,48px)}
 .compact .read-status{margin-top:3px}
+/* One subject list, docked on wide screens or inside a modal drawer. */
+.has-subjects .brand-icon,.has-subjects .brand-sub{display:none}
+/* Keep explicit navigation above the practice set dismissal backdrop. */
+.has-subjects .top,.sidebar-open #subjectMenu{z-index:31}
+#subjectToggle,#subjectClose{width:44px;flex:none;padding:0;display:grid;place-items:center;color:var(--accent);background:transparent}
+#subjectToggle svg{width:21px;height:21px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#subjectLabel{display:block;font-size:13px;line-height:1.2;letter-spacing:0;color:var(--accent);overflow-wrap:anywhere}
+#subjectDrawer{position:fixed;inset:0 auto 0 0;margin:0;padding:0;border:0;max-width:none;max-height:none;background:var(--paper);color:var(--ink)}
+#subjectDrawer::backdrop{background:#17221d99}
+html:has(#subjectDrawer[open]){overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+ #subjectDrawer[open]{animation:slideIn .18s ease-out}
+ @keyframes slideIn{from{transform:translateX(-100%)}}
+}
+#subjectMenu{width:min(280px,85vw);height:100vh;height:100dvh;padding:calc(12px + env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;background:var(--paper);border-right:1px solid var(--line)}
+.sidebar-open{padding-left:240px}
+.sidebar-open #subjectMenu{position:fixed;inset:0 auto 0 0;width:240px}
+.subject-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px 12px}
+#subjectClose{font-size:25px;border:0}
+.subject-choice{display:block;text-align:left;width:100%;margin:6px 0;border-color:transparent}
+.subject-choice small{display:block;font-weight:500;color:var(--muted);margin-top:2px}
+.subject-choice:hover{border-color:var(--line)}
+.subject-choice[aria-current]{color:var(--accent);background:var(--soft)}
 </style>
 </head>
 <body>
-<header class="top"><div class="top-inner"><div class="brand"><div class="brand-name"><svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor" opacity=".13"/><path d="M8 23c5-1 7-6 9-11l3-6 5 3-4 6c-4 5-7 8-13 8Z" fill="currentColor"/><path d="M6 26c7 1 14 0 20-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Kana Brush</div><div class="brand-tools"><div class="brand-sub" lang="ja">ひらがな · カタカナ</div><button id="shareOpen" class="share-trigger" type="button" aria-haspopup="dialog" aria-label="Share Kana Brush"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button></div></div></div>
+<dialog id="subjectDrawer" aria-label="Choose a subject"></dialog>
+<nav id="subjectMenu" aria-label="Learning subjects" hidden>
+ <div class="subject-heading"><strong>Subjects</strong><button type="button" id="subjectClose" aria-label="Close subjects">×</button></div>
+</nav>
+<header class="top"><div class="top-inner"><div class="brand"><div class="brand-name">
+ <button id="subjectToggle" type="button" aria-label="Open subjects" aria-controls="subjectMenu" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+ <svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor" opacity=".13"/><path d="M8 23c5-1 7-6 9-11l3-6 5 3-4 6c-4 5-7 8-13 8Z" fill="currentColor"/><path d="M6 26c7 1 14 0 20-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Kana Brush<span id="subjectLabel" hidden></span></span>
+</div><div class="brand-tools"><div class="brand-sub" lang="ja">ひらがな · カタカナ</div><button id="shareOpen" class="share-trigger" type="button" aria-haspopup="dialog" aria-label="Share Kana Brush"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button></div></div></div>
  <div class="tab-bar"><nav class="tabs" role="tablist" aria-label="Kana Brush"><button id="sheetTab" role="tab" aria-selected="true" aria-controls="sheet">Reference</button><button id="practiceTab" role="tab" aria-selected="false" aria-controls="practice" tabindex="-1">Practice</button></nav></div>
 </header>
 <main class="shell">
@@ -770,8 +800,20 @@ function save(){
  catch(e){storageOK=false;}
  updatePracticeFoot();
 }
-const scriptInputs=[...document.querySelectorAll('#setMenu input[name="script"]')];
-const setInputs=[...document.querySelectorAll('#setMenu input[name="set"]')];
+// Keep the existing Kana panels and their live controls mounted for the visit.
+// Sessions, progress and grading stay with Kana, outside the shared navigation.
+const kanaSubject={
+ id:'kana',label:'Kana',
+ panels:{reference:$('sheet'),practice:$('practice')},
+ modes:Array.from($('practiceMode').options,option=>option.text),
+ filters:{
+  scriptInputs:[...document.querySelectorAll('#setMenu input[name="script"]')],
+  setInputs:[...document.querySelectorAll('#setMenu input[name="set"]')]
+ },
+ controls:{modePickers:[$('practiceMode'),$('progressMode')],setMenu:$('setMenu'),reset:$('reset'),restart:$('restart')},
+ leave:leaveKana,show:showKana
+};
+const {scriptInputs,setInputs}=kanaSubject.filters;
 function included(d){return scripts.has(d.script)&&selected.has(d.group);}
 function updateSetMenu(menuScripts=scripts,menuSets=selected){
  const {exercises}=session;
@@ -1268,9 +1310,9 @@ function switchMode(name){
  activateMode();renderSheet();refreshTallies();save();
  focusReadingIfReady();
 }
-for(const picker of [$('practiceMode'),$('progressMode')])picker.onchange=()=>switchMode(picker.value);
+for(const picker of kanaSubject.controls.modePickers)picker.onchange=()=>switchMode(picker.value);
 // Keep menu edits separate from the active session until Done is pressed.
-const setMenu=$('setMenu');
+const {setMenu}=kanaSubject.controls;
 let draftScripts=null,draftSets=null;
 function openSetMenu(){
  draftScripts=new Set(scripts);draftSets=new Set(selected);
@@ -1314,6 +1356,9 @@ $('setsDone').onclick=()=>{
 // grade, clear or otherwise interact with the exercise behind the menu.
 document.addEventListener('click',e=>{
  if(setMenu.open&&(!setMenu.contains(e.target)||e.target.closest('.set-backdrop'))){
+  // An explicit navigation action (including keyboard activation) should
+  // continue after discarding the draft. A backdrop tap only dismisses.
+  if(e.target.closest('#subjectMenu,#subjectToggle,[role="tab"]')){closeSetMenu();return;}
   e.preventDefault();e.stopPropagation();
   closeSetMenu();$('setSummary').focus({preventScroll:true});
  }
@@ -1364,27 +1409,32 @@ function confirmAction(id){
  $(id).textContent=id==='reset'?'Tap again to reset':'Tap again to restart';$(id).classList.add('armed');
  resetTimer=setTimeout(disarm,3000);
 }
-$('reset').onclick=()=>confirmAction('reset');
-$('restart').onclick=()=>confirmAction('restart');
-function tab(isSheet){
+kanaSubject.controls.reset.onclick=()=>confirmAction('reset');
+kanaSubject.controls.restart.onclick=()=>confirmAction('restart');
+function leaveKana(){
  if(setMenu.open)closeSetMenu();
  disarm();
- // A prompt is prepared on first load, but only follow it when leaving Practice.
- const fromPractice=isSheet&&!$('practice').hidden;
- const item=fromPractice?currentExercise():null;
- if(fromPractice){
+ if(active){active=null;updateButtons();}
+}
+function showKana(activity,previous){
+ if(activity==='practice'){
+  // Keep focus in the activation gesture so mobile keyboards can open.
+  highlightReferenceCell(null);
+  focusReadingIfReady();
+  requestAnimationFrame(fitPractice);
+  return;
+ }
+ // A subject switch restores the sheet in place. Only follow a prompt
+ // when switching directly from Kana Practice to Kana Reference.
+ if(!previous)return;
+ const item=previous==='practice'?currentExercise():null;
+ if(previous==='practice'){
   const script=item?.script??(scripts.size===1?[...scripts][0]:sheetScript);
   if(sheetScript!==script){
    sheetScript=script;
    renderSheet();
    save();
   }
- }
- $('practice').hidden=isSheet;
- $('sheet').hidden=!isSheet;
- for(const [id,selected] of [['practiceTab',!isSheet],['sheetTab',isSheet]]){
-  $(id).setAttribute('aria-selected',String(selected));
-  $(id).tabIndex=selected?0:-1;
  }
  // The Reference key also maps whole-word prompts to their っ or ッ cell.
  const cell=item&&tallyCells.get(item.key)?.closest('.kana-cell');
@@ -1394,23 +1444,8 @@ function tab(isSheet){
   const top=header.getBoundingClientRect().height+sheetSwitch.getBoundingClientRect().height;
   const rect=cell.getBoundingClientRect();
   window.scrollTo(0,window.scrollY+rect.top+rect.height/2-(window.innerHeight+top)/2);
- }else window.scrollTo(0,0);
- if(!isSheet){
-  // Keep focus in the tab activation gesture so mobile keyboards can open.
-  focusReadingIfReady();
-  requestAnimationFrame(fitPractice);
  }
 }
-$('practiceTab').onclick=()=>tab(false);
-$('sheetTab').onclick=()=>tab(true);
-for(const id of ['practiceTab','sheetTab'])$(id).addEventListener('keydown',e=>{
- if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
- e.preventDefault();
- const toSheet=e.key==='Home'||(e.key!=='End'&&id==='practiceTab');
- tab(toSheet);
- if(toSheet||document.activeElement!==readingInput)
-  $(toSheet?'sheetTab':'practiceTab').focus({preventScroll:true});
-});
 const header=document.querySelector('.top'),sheet=$('sheet'),grid=$('sheetGrid');
 const sheetSwitch=sheet.querySelector('.sheet-switch');
 const sheetRadios=[...document.querySelectorAll('input[name="referenceScript"]')];
@@ -1532,6 +1567,160 @@ for(const input of sheetRadios)input.addEventListener('change',()=>{
   disarm();sheetScript=input.value;renderSheet();save();
  }
 });
+
+// Register only usable subjects. Each owns two mounted panels and its own
+// exercises. Navigation remembers only the tab and scroll offset per subject.
+function startNavigation(subjects){
+ const preference='kana-brush-subject-v1';
+ const tabs={reference:$('sheetTab'),practice:$('practiceTab')};
+ const places=new Map();
+ for(const subject of subjects){
+  places.set(subject.id,{subject,activity:'reference',scroll:0});
+  for(const panel of Object.values(subject.panels))panel.hidden=true;
+ }
+ let current;
+ const updateMenu=places.size>1?setupSubjectMenu(subjects,selectSubject):null;
+
+ function display(previous){
+  const {subject,activity,scroll}=current;
+  for(const [name,button] of Object.entries(tabs)){
+   const panel=subject.panels[name],selected=name===activity;
+   panel.hidden=!selected;
+   panel.setAttribute('aria-labelledby',button.id);
+   button.setAttribute('aria-controls',panel.id);
+   button.setAttribute('aria-selected',String(selected));
+   button.tabIndex=selected?0:-1;
+  }
+  window.scrollTo(0,previous?0:scroll);
+  subject.show(activity,previous);
+ }
+ function selectSubject(id){
+  const next=places.get(id);
+  if(!next||current===next)return;
+  if(current){
+   current.scroll=window.scrollY;
+   current.subject.leave();
+   current.subject.panels[current.activity].hidden=true;
+   $('toast').hidden=true;
+   try{localStorage.setItem(preference,id);}catch{/* Switching still works in memory. */}
+  }
+  current=next;
+  updateMenu?.(current.subject);
+  display(null);
+ }
+ for(const [name,button] of Object.entries(tabs)){
+  button.onclick=()=>{
+   const previous=current.activity;
+   current.subject.leave();
+   current.activity=name;
+   display(previous);
+  };
+  button.addEventListener('keydown',e=>{
+   if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+   e.preventDefault();
+   const toReference=e.key==='Home'||(e.key!=='End'&&name==='practice');
+   const target=toReference?tabs.reference:tabs.practice;
+   target.focus({preventScroll:true});
+   target.click();
+  });
+ }
+ let initial;
+ if(updateMenu){
+  try{initial=localStorage.getItem(preference);}catch{/* Use Kana. */}
+ }
+ selectSubject(places.has(initial)?initial:'kana');
+}
+
+function setupSubjectMenu(subjects,selectSubject){
+ const menu=$('subjectMenu'),drawer=$('subjectDrawer'),toggle=$('subjectToggle');
+ const close=$('subjectClose'),label=$('subjectLabel');
+ const wide=matchMedia('(min-width: 900px)');
+ let collapsed=false;
+ document.body.classList.add('has-subjects');
+ toggle.hidden=label.hidden=false;
+ const choices=subjects.map(subject=>{
+  const button=document.createElement('button'),detail=document.createElement('small');
+  button.type='button';button.className='subject-choice';
+  button.dataset.subject=subject.id;
+  detail.textContent=subject.modes.join(' · ');
+  button.append(subject.label,detail);
+  button.onclick=()=>{
+   if(drawer.open)dismiss();
+   selectSubject(subject.id);
+  };
+  menu.append(button);
+  return button;
+ });
+ function expanded(open){
+  toggle.setAttribute('aria-expanded',String(open));
+  toggle.setAttribute('aria-label',open?'Close subjects':'Open subjects');
+ }
+ function layout(){
+  const docked=wide.matches&&!collapsed;
+  if(drawer.open)drawer.close();
+  if(!docked&&menu.contains(document.activeElement))toggle.focus({preventScroll:true});
+  document.body.classList.toggle('sidebar-open',docked);
+  if(wide.matches){
+   if(menu.parentNode===drawer)drawer.after(menu);
+   toggle.setAttribute('aria-controls',menu.id);
+   toggle.removeAttribute('aria-haspopup');
+  }else{
+   drawer.append(menu);
+   toggle.setAttribute('aria-controls',drawer.id);
+   toggle.setAttribute('aria-haspopup','dialog');
+  }
+  menu.hidden=wide.matches&&collapsed;
+  expanded(docked);
+ }
+ function dismiss(){
+  if(wide.matches){collapsed=true;layout();}
+  else{drawer.close();expanded(false);}
+  toggle.focus({preventScroll:true});
+ }
+ toggle.onclick=()=>{
+  if(wide.matches){
+   collapsed=!collapsed;
+   layout();
+   if(collapsed)return;
+  }else{
+   drawer.showModal();
+   expanded(true);
+  }
+  menu.querySelector('[aria-current]').focus({preventScroll:true});
+ };
+ close.onclick=dismiss;
+ drawer.addEventListener('cancel',e=>{e.preventDefault();dismiss();});
+ drawer.addEventListener('click',e=>{if(e.target===drawer)dismiss();});
+ // Native modal behaviour makes the app inert. Wrap Tab at both ends.
+ drawer.addEventListener('keydown',e=>{
+  if(e.key!=='Tab')return;
+  const last=choices.at(-1);
+  if(e.target===(e.shiftKey?close:last)){
+   e.preventDefault();
+   (e.shiftKey?last:close).focus();
+  }
+ });
+ let start;
+ drawer.addEventListener('touchstart',e=>{
+  start=e.touches.length===1?e.touches[0]:null;
+ },{passive:true});
+ drawer.addEventListener('touchend',e=>{
+  if(!start)return;
+  const end=e.changedTouches[0],dx=start.clientX-end.clientX,dy=start.clientY-end.clientY;
+  start=null;
+  if(dx>50&&dx>Math.abs(dy)*1.5){e.preventDefault();dismiss();}
+ },{passive:false});
+ wide.addEventListener('change',layout);
+ layout();
+ return subject=>{
+  label.textContent=subject.label;
+  for(const button of choices){
+   if(button.dataset.subject===subject.id)button.setAttribute('aria-current','true');
+   else button.removeAttribute('aria-current');
+  }
+ };
+}
+
 /* QR encoder embedded from qrcode-terminal/vendor/QRCode.
 Upstream attribution and license:
 
@@ -3096,7 +3285,8 @@ $('nativeShare').onclick=async()=>{
  catch(error){if(error.name!=='AbortError')$('shareStatus').textContent='Sharing is unavailable. Use Copy link instead.';}
 };
 
-buildSheet();renderSheet();activateMode();tab(true);
+buildSheet();renderSheet();activateMode();disarm();
+startNavigation([kanaSubject]);
 </script>
 </body>
 </html>
