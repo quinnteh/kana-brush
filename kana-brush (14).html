@@ -1,0 +1,3867 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f6f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181d1b" media="(prefers-color-scheme: dark)">
+<title>Kana Brush — Kana and vocabulary practice</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&display=swap');
+:root{color-scheme:light dark;--bg:#f8f6f0;--paper:#fffdf8;--ink:#252f2b;--muted:#67716a;--line:#dcded3;--accent:#285c4b;--on-accent:#fff;--soft:#e8efe7;--red:#b14c4e;--red-soft:#fae9e5;--guide:#c9cec3;--shadow:0 8px 24px #273b2910;--kana:'Noto Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic',Meiryo,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#181d1b;--paper:#202824;--ink:#edf1e9;--muted:#a6b3a9;--line:#3b4941;--accent:#a8d7bb;--on-accent:#172d22;--soft:#2a3c32;--red:#f29191;--red-soft:#422b2b;--guide:#48594e;--shadow:none}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-tap-highlight-color:transparent}button,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:disabled{opacity:.4;cursor:default}button,select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--paper)}button{padding:10px 14px;font-weight:650}button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}button.secondary{background:var(--soft);border-color:transparent;color:var(--accent)}[hidden]{display:none!important}.shell{max-width:500px;margin:auto;padding:0 18px max(26px,env(safe-area-inset-bottom))}.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}.top-inner{max-width:500px;margin:auto;padding:12px 18px 0}.brand{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.brand-name{font-weight:760;font-size:20px;letter-spacing:-.7px;display:flex;align-items:center;gap:9px}.brand-icon{width:29px;height:29px;color:var(--accent)}.brand-sub{font-family:var(--kana);font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tabs button{background:transparent;border:0;border-radius:0;border-bottom:3px solid transparent;color:var(--muted);padding:10px 4px 11px;min-height:44px}.tabs button[aria-selected=true]{border-color:var(--accent);color:var(--accent)}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}.set-picker{display:flex;align-items:center;gap:7px;min-width:0}.set-picker label{color:var(--muted);font-size:12px;font-weight:650}.set-picker select{font-size:13px;font-weight:650;padding:8px 9px;min-height:40px;max-width:170px}.score{text-align:right;white-space:nowrap}.score strong{font-size:19px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}.score small{display:block;color:var(--muted);font-size:11px;line-height:1.1}.prompt{text-align:center;padding:13px 0 12px}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:650}.romaji{font-size:clamp(54px,15vw,78px);font-weight:700;letter-spacing:-.065em;line-height:1.02;margin:3px 0 4px}.prompt p{font-size:13px;color:var(--muted);margin:0}.drawing{position:relative;width:min(100%,var(--canvas-size,360px));max-width:360px;aspect-ratio:1;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;isolation:isolate}.guides,.ink,.reference{position:absolute;inset:0;width:100%;height:100%}.guides{pointer-events:none}.guides line{stroke:var(--guide);stroke-width:.45;stroke-dasharray:2 2}.ink{touch-action:none;cursor:crosshair;z-index:1}.reference{pointer-events:none;z-index:2;color:var(--red);opacity:.52}.reference path{fill:none;stroke:currentColor;stroke-width:3.7;stroke-linecap:round;stroke-linejoin:round}.drawing.locked .ink{cursor:default;opacity:.67}.canvas-caption{display:flex;justify-content:space-between;max-width:360px;margin:7px auto 0;color:var(--muted);font-size:11px}.actions{max-width:360px;margin:12px auto 0;display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:8px}.actions button{display:flex;justify-content:center;align-items:center;gap:6px;font-size:14px;padding:10px 7px}.actions svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.result{max-width:360px;margin:12px auto 0;padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--paper)}.result-top{display:flex;align-items:center;gap:11px}.answer-kana{font-family:var(--kana);font-size:39px;line-height:1.3;min-width:49px;text-align:center;color:var(--red)}.result-title{font-size:15px;font-weight:750}.result-tip{font-size:13px;color:var(--muted);margin:2px 0 0}.grade{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.grade button{font-size:14px}.grade button.suggest-yes{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}.grade button.suggest-no{background:var(--red-soft);color:var(--red);border:1px solid var(--red)}.grade-note{font-size:11px;color:var(--muted);text-align:center;margin:8px 0 0}.foot{max-width:360px;margin:15px auto 0;display:flex;align-items:center;justify-content:space-between;gap:8px}.foot small{font-size:11px;color:var(--muted)}.reset{border:0;background:transparent;min-height:44px;padding:4px 0 4px 8px;font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}.reset.armed{color:var(--red)}.sheet-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.col-head{text-align:center;color:var(--muted);font-size:12px;font-weight:700;padding:0 0 3px}.kana-cell{min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;background:var(--paper);border:1px solid var(--line)}.kana-cell .char{font-family:var(--kana);font-weight:400;font-size:30px;line-height:1.2}.kana-cell .reading{font-size:12px;color:var(--muted);margin-top:4px}.sheet-note{font-size:12px;color:var(--muted);margin:14px 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:360px){.shell,.top-inner{padding-left:12px;padding-right:12px}.sheet-grid{gap:5px}.kana-cell .char{font-size:26px}.brand-sub{font-size:10px}.set-picker label{display:none}}@media(min-width:600px){.prompt{padding:17px 0 16px}}
+.tally{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;text-align:center;line-height:1.3;margin-top:3px}
+.toolbar{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px}
+.mode-picker{position:relative;display:inline-flex;align-items:center}
+.mode-picker select{appearance:none;-webkit-appearance:none;cursor:pointer;background:var(--soft);color:var(--accent);border-color:transparent;margin:0;padding:8px 29px 8px 12px;font-weight:700;font-size:13px}
+.mode-picker select:focus,.mode-picker select:active{border:1px solid var(--accent);outline:none;outline-offset:0}
+.mode-picker::after,.set-menu summary::after{content:'';display:block;width:6px;height:6px;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:translateY(-2px) rotate(45deg);flex-shrink:0;pointer-events:none}
+.mode-picker::after{position:absolute;right:13px;color:var(--accent)}
+.set-menu{width:100%;min-width:0;max-width:225px}
+.set-menu[open]{z-index:30}
+.set-backdrop{position:fixed;inset:0;z-index:1}
+.set-menu[open] summary{position:relative;z-index:2}
+.set-menu summary{list-style:none;cursor:pointer;display:flex;gap:8px;align-items:center;min-height:44px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-size:13px;font-weight:650;white-space:nowrap}
+.set-menu summary::-webkit-details-marker{display:none}
+.set-menu summary::after{margin-left:auto;color:var(--muted)}
+.set-menu summary{padding-right:13px}
+.set-menu summary span{white-space:normal;line-height:1.12}
+.set-menu summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.set-options{position:absolute;top:calc(100% + 6px);left:0;z-index:12;width:240px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);padding:8px;border-radius:14px}
+.set-options label{display:flex;align-items:center;gap:9px;min-height:44px;padding:6px 8px;border-radius:8px;font-size:13px;cursor:pointer;color:var(--ink);font-weight:600}
+.set-options label:hover{background:var(--soft)}
+.set-options label:has(input:disabled){opacity:.62}
+.set-options label span{flex:1;display:flex;justify-content:space-between;gap:4px;align-items:center}
+.set-options label small{font-size:11px;color:var(--muted)}
+.set-options input{width:19px;height:19px;accent-color:var(--accent);flex:none}
+.set-options button{width:100%;margin-top:5px;font-size:13px}
+.sheet-group{margin:22px 0 0}.sheet-group:first-child{margin-top:0}.sheet-group h2{font-size:17px;margin:0 0 3px}.sheet-group p{font-size:12px;color:var(--muted);margin:0 0 12px}
+.sheet-grid.yoon{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sheet-grid.yoon .kana-cell .char{font-size:29px}
+.kana-cell{min-height:79px}
+.kana-cell[aria-current="true"]{background:var(--soft);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.kana-cell[aria-current="true"] .char{color:var(--accent)}
+.tab-bar{border-top:1px solid var(--line)}
+.tab-bar .tabs{max-width:500px;margin:auto;padding:0 18px}
+@media(max-width:360px){.tab-bar .tabs{padding:0 12px}}
+.score strong{display:block;line-height:1.1}
+.score .restart{display:block;margin:0 0 0 auto;padding:5px 0;min-height:30px;line-height:1.2;text-decoration:underline;text-underline-offset:2px}
+.foot{justify-content:center}
+@media(max-width:600px){
+ .shell{padding-bottom:max(20px,env(safe-area-inset-bottom))}
+ .top-inner{padding-top:6px}
+ .brand{margin-bottom:6px}
+ .brand-name{font-size:19px}
+ .brand-icon{width:27px;height:27px}
+ .tabs button{padding:7px 4px 8px}
+ .toolbar{margin-top:10px;gap:9px}
+ .prompt{padding:10px 0 12px}
+ .romaji{font-size:clamp(43px,12vw,60px);line-height:1;margin:1px 0}
+ .prompt p{font-size:11px;line-height:1.2}
+ .drawing{border-radius:16px}
+ .canvas-caption{margin-top:9px;font-size:11px}
+ .actions{margin-top:14px;gap:9px}
+ .actions button,.grade button{padding:10px 9px;min-height:48px}
+ .result{margin-top:14px;padding:14px;border-radius:15px}
+ .result-top{gap:11px}
+ .result-title{font-size:14px;line-height:1.25}
+ .result-tip{font-size:12px;line-height:1.25}
+ .answer-kana{font-size:32px;min-width:40px}
+ .grade{margin-top:13px;gap:9px}
+ .grade-note{margin-top:9px;font-size:11px;line-height:1.35}
+ .foot{margin-top:14px}
+ .foot small{font-size:11px}
+}
+.brand-tools{display:flex;align-items:center;gap:9px;min-width:0}
+.share-trigger{min-height:34px;padding:5px 8px;font-size:12px;display:flex;align-items:center;gap:5px;background:transparent;border:1px solid var(--line);border-radius:9px;color:var(--accent);white-space:nowrap}
+.share-trigger svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:430px){.brand-tools .brand-sub{display:none}}
+#shareDialog{border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink);padding:18px;width:min(360px,calc(100% - 28px));max-height:calc(100dvh - 30px);overflow:auto;box-shadow:var(--shadow);margin:auto}
+#shareDialog::backdrop{background:#17221dc0}
+.share-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.share-header h2{margin:0;font-size:19px;letter-spacing:-.4px}
+.share-close{border:0;background:transparent;font-size:27px;line-height:1;min-width:44px;padding:4px;color:var(--muted)}
+.share-intro{font-size:13px;color:var(--muted);margin:3px 0 12px}
+.share-qr{background:white;color:black;border-radius:10px;max-width:236px;width:100%;margin:0 auto 14px;aspect-ratio:1;overflow:hidden}
+.share-qr svg{display:block;width:100%;height:100%}
+.share-url{display:block;width:100%;min-height:44px;padding:9px 10px;font:13px system-ui,sans-serif;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
+.share-actions{display:flex;gap:8px;margin-top:10px}
+.share-actions button{flex:1;font-size:13px}
+.share-status{font-size:12px;color:var(--muted);margin:8px 0 0;overflow-wrap:anywhere}
+.share-status:empty{display:none}
+/* Script controls use native radios and checkboxes for touch and keyboard users. */
+.sheet-progress{display:flex;gap:10px;justify-content:space-between;align-items:stretch;margin:2px 0 16px}
+.sheet-progress select{align-self:stretch}
+.sheet-summary{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:2px;min-width:0;text-align:right}
+#sheetStats{font-size:13px;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--muted);margin:0}
+.sheet-summary .reset{display:flex;align-items:flex-end;min-height:26px;line-height:1.25;padding:0 0 0 8px;text-decoration:underline;text-underline-offset:2px}
+.sheet-options,.set-options fieldset{border:0;min-width:0;padding:0;margin:0}
+.sheet-switch{position:sticky;top:var(--header-height);z-index:10;background:var(--bg);padding:8px 0}
+.sheet-options,.script-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.sheet-options label,.script-options label{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:12px;min-height:46px;padding:7px 8px;font-size:14px;font-weight:650;cursor:pointer}
+.sheet-options label:has(:checked),.script-options label:has(:checked){color:var(--accent);border-color:var(--accent);background:var(--soft);opacity:1}
+.sheet-options input,.set-options input{accent-color:var(--accent);width:17px;height:17px;margin:0;cursor:pointer;flex-shrink:0}
+.sheet-options input:focus-visible,.set-options input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.sheet-options label span{font:500 20px/1 var(--kana);margin-left:3px}
+.sheet-grid .kana-cell.pair .char{font-size:clamp(22px,6.5vw,29px);white-space:nowrap}
+#extraVowels{padding-top:7px}
+@media(max-width:360px){#extraVowels{padding-top:5px}}
+.vowel-note{grid-column:span 3;align-self:center;color:var(--muted);font-size:12px;line-height:1.45;padding-right:6px}
+/* Both versions share a slot so text wrapping and tallies never move the next row. */
+.sheet-pair{display:grid;grid-template-columns:minmax(0,1fr)}
+.sheet-pair>*{grid-area:1/1}
+#sheet[data-script="hiragana"] [data-script="katakana"],
+#sheet[data-script="katakana"] [data-script="hiragana"]{visibility:hidden}
+.sheet-pair.single{grid-column:1/-1}
+.kana-cell.single{flex-direction:row;justify-content:flex-start;gap:12px;padding:8px 16px;min-height:58px}
+.kana-cell.single .char{min-width:36px;text-align:center}
+.kana-cell.single .reading{margin:0;font-size:14px}
+.kana-cell.single .tally{margin:0 0 0 auto;font-size:12px}
+.set-options{width:min(310px,calc(100vw - 80px));max-height:max(140px,calc(100dvh - 188px));overflow-y:auto;overscroll-behavior:contain;padding:11px 11px 0;box-shadow:0 12px 36px #152e2433;scroll-padding-bottom:62px}
+.set-options legend{padding:0 4px;color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.11em;margin-bottom:4px}
+.set-options fieldset+fieldset{margin-top:12px}
+.set-options label{font-size:14px}
+.set-options .script-options label{padding:6px 4px;gap:6px;min-height:42px;font-size:13px;border-radius:9px}
+.set-options .script-options label:has(:disabled){cursor:default;opacity:1}
+.set-options label small{font-variant-numeric:tabular-nums;font-size:12px}
+.set-options input:disabled{cursor:default}
+.set-footer{background:var(--paper);padding:7px 0 10px;position:sticky;bottom:0;border-top:1px solid var(--line);margin-top:4px}
+.set-footer button{font-size:14px;margin:0}
+#promptScript{display:inline-block;line-height:1.5;color:var(--accent);font-weight:750;letter-spacing:.12em;padding:2px 9px;border-radius:6px}
+#promptScript[data-script="katakana"]{background:var(--soft)}
+.romaji.word{font-size:clamp(32px,9vw,51px);letter-spacing:-.045em;margin-bottom:.26em}
+.word-focus{color:var(--accent);text-decoration:underline;text-decoration-thickness:.065em;text-underline-offset:.09em}
+.word-focus.descenders{text-underline-offset:.27em;text-decoration-skip-ink:none}
+.drawing.word-pad{width:min(100%,2 * var(--canvas-size,360px));max-width:none;aspect-ratio:2}
+.word-pad+.canvas-caption{max-width:none;width:min(100%,464px)}
+.word-pad .guides line{stroke-width:.8;stroke-dasharray:3 3}
+.word-pad .guides line.divider{stroke-dasharray:none;stroke-width:1.2}
+.answer-kana.word{font-size:clamp(21px,6vw,27px)}
+.answer-kana{white-space:nowrap;flex:none}
+@media(max-width:360px){
+ .set-options{width:calc(100vw - 24px)}
+ .sheet-options label{font-size:13px;gap:6px}
+ .sheet-options label span{font-size:17px;margin:0}
+ #sheetStats{font-size:12px}
+}
+.result-top>div:last-child{min-width:0}
+@media(max-height:625px) and (max-width:600px){
+ .prompt{padding:5px 0 7px}
+ .romaji:not(.word){font-size:40px}
+ .canvas-caption{margin-top:5px}
+ .result{padding:10px;margin-top:8px}
+ .grade{margin-top:8px}
+ .grade-note{margin-top:5px;line-height:1.22}
+ .answer-kana{font-size:28px}
+ .shell{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+ .result-top{gap:8px}
+}
+@media(max-height:708px){
+ .set-options{padding-top:8px}
+ .set-options label{min-height:41px}
+ .set-options fieldset+fieldset{margin-top:6px}
+ .set-footer{padding:5px 0 7px}
+}
+@media(max-height:600px) and (max-width:600px){
+ .set-options{max-height:max(140px,calc(100dvh - 162px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));padding-top:6px}
+ .set-options label{min-height:40px}
+ .set-footer{margin-top:0}
+}
+.toast{position:fixed;z-index:40;left:50%;bottom:max(16px,calc(env(safe-area-inset-bottom) + 12px));transform:translateX(-50%);width:max-content;max-width:min(380px,calc(100% - 32px));padding:12px 16px;border-radius:12px;background:var(--accent);color:var(--on-accent);box-shadow:0 4px 18px #0003;font-size:13px;font-weight:600;line-height:1.4;text-align:center;pointer-events:none}
+/* Keep both pickers, the session score and restart in one row on phones. */
+.set-options{width:min(100%,310px);left:0;right:0;margin-inline:auto}
+.score .restart{max-width:100px;white-space:normal}
+@media(max-width:390px){
+ .toolbar{gap:6px}
+ .mode-picker select{padding-left:9px;padding-right:24px}
+ .mode-picker::after{right:10px}
+ .set-menu summary{padding-inline:9px 11px;gap:5px}
+ .score .restart{font-size:11px;max-width:86px}
+ .sheet-progress{gap:7px}
+}
+@media(max-width:350px){
+ .mode-picker select,.set-menu summary{font-size:12px}
+ .toolbar{gap:5px}
+ .set-menu summary{padding-inline:6px 9px}
+}
+/* The prompt and answer stay together when a phone keyboard is open. */
+#readingForm{max-width:360px;margin:clamp(12px,4vh,36px) auto 0}
+.read-card{text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:clamp(12px,3vh,24px) 16px 16px}
+#readingScript{color:var(--accent);letter-spacing:.12em}
+#readingKana{display:grid;place-items:center;height:clamp(96px,min(34vw,20vh),146px);font:400 clamp(68px,min(24vw,14vh),104px)/1.2 var(--kana);margin:10px 0 22px;white-space:nowrap}
+#readingKana.word{font-size:clamp(38px,14vw,60px)}
+#readingHint{color:var(--muted);font-size:12px;margin:9px 0 0}
+.read-entry{display:flex;align-items:stretch;gap:8px}
+#readingInput{flex:1;min-width:0;width:0;min-height:50px;padding:9px 12px;font:500 19px/1.3 system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--guide);border-radius:12px}
+#readingInput:focus{outline:2px solid var(--accent);outline-offset:1px}
+#readingInput::placeholder{font-size:16px;font-weight:400;color:var(--muted)}
+#readingInput[aria-invalid=true]{color:var(--red);border-color:var(--red)}
+#readingSubmit{min-width:86px;font-size:15px}
+.read-status{display:flex;align-items:center;gap:6px;justify-content:space-between;margin-top:8px;min-height:44px}
+.read-feedback{font-size:14px;color:var(--accent);font-weight:600;overflow-wrap:anywhere}
+#readingFeedback.missed{color:var(--red)}
+.read-diff{color:var(--ink)}
+.read-diff del,.read-diff ins{font-weight:750;text-decoration-thickness:2px;text-decoration-skip-ink:none}
+.read-diff del{color:var(--red);background:var(--red-soft)}
+.read-diff ins{color:var(--accent);background:var(--soft);text-underline-offset:.2em}
+.read-feedback [lang=ja]{font-family:var(--kana)}
+.read-feedback small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
+#lastReading{margin-bottom:8px}
+#readingSkip{margin-left:auto;color:var(--accent);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+#readingForm.compact{margin-top:8px}
+.compact .read-card{padding:10px 12px 12px}
+.compact #readingKana{font-size:60px;height:78px;margin:2px 0 10px}
+.compact #readingKana.word{font-size:min(13vw,48px)}
+.compact .read-status{margin-top:3px}
+/* One subject list, docked on wide screens or inside a modal drawer. */
+.has-subjects .brand-icon,.has-subjects .brand-sub{display:none}
+/* Keep explicit navigation above the practice set dismissal backdrop. */
+.has-subjects .top,.sidebar-open #subjectMenu{z-index:31}
+#subjectToggle,#subjectClose{width:44px;flex:none;padding:0;display:grid;place-items:center;color:var(--accent);background:transparent}
+#subjectToggle svg{width:21px;height:21px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#subjectLabel{display:block;font-size:13px;line-height:1.2;letter-spacing:0;color:var(--accent);overflow-wrap:anywhere}
+#subjectDrawer{position:fixed;inset:0 auto 0 0;margin:0;padding:0;border:0;max-width:none;max-height:none;background:var(--paper);color:var(--ink)}
+#subjectDrawer::backdrop{background:#17221d99}
+html:has(#subjectDrawer[open]){overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+ #subjectDrawer[open]{animation:slideIn .18s ease-out}
+ @keyframes slideIn{from{transform:translateX(-100%)}}
+}
+#subjectMenu{width:min(280px,85vw);height:100vh;height:100dvh;padding:calc(12px + env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;background:var(--paper);border-right:1px solid var(--line)}
+.sidebar-open{padding-left:240px}
+.sidebar-open #subjectMenu{position:fixed;inset:0 auto 0 0;width:240px}
+.subject-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px 12px}
+#subjectClose{font-size:25px;border:0}
+.subject-choice{display:block;text-align:left;width:100%;margin:6px 0;border-color:transparent}
+.subject-choice small{display:block;font-weight:500;color:var(--muted);margin-top:2px}
+.subject-choice:hover{border-color:var(--line)}
+.subject-choice[aria-current]{color:var(--accent);background:var(--soft)}
+/* Vocabulary follows the same sheet, toolbar and answer-card layout as Kana. */
+#vocabularyReference .sheet-options{grid-template-columns:.8fr 1fr 1fr}
+#vocabularyReference .sheet-options label{padding-inline:4px;gap:6px}
+#vocabStats{font-size:12px;margin:0;color:var(--muted);line-height:1.3}
+.vocab-table{width:100%;table-layout:fixed;border-spacing:0;border-radius:14px;border:1px solid var(--line);overflow:hidden;background:var(--paper);font-size:14px;text-align:left}
+.vocab-table :is(th,td){padding:10px;overflow-wrap:anywhere;font-weight:500}
+.vocab-table thead th{background:var(--soft);color:var(--accent);font-size:12px;font-weight:700}
+.vocab-table tr>:first-child{width:42%}
+.vocab-table tr>:last-child{width:21%;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px}
+.vocab-table tbody tr+tr>*{border-top:1px solid var(--line)}
+.vocab-table [lang=ja]{display:block;font:500 clamp(18px,5.3vw,21px)/1.45 var(--kana)}
+.vocab-table small{font-size:13px;color:var(--muted)}
+.vocab-table [aria-current]{background:var(--soft);color:var(--accent);box-shadow:inset 4px 0 var(--accent)}
+#vocabSummary{padding-block:6px}
+#vocabLengthLabel{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:3px}
+#vocabMenu .vocab-length{justify-content:space-between;padding:8px 0 0;font-size:13px}
+#vocabMenu .vocab-length:hover{background:none}
+#vocabLength{min-width:108px;padding-inline:8px;font-size:14px}
+#vocabSettingsHint{font-size:12px;color:var(--muted);margin:8px 1px}
+.vocab-progress{display:flex;align-items:center;gap:12px;margin:12px 0 22px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.vocab-progress>div{flex:1;border-radius:6px;background:var(--line);overflow:hidden}
+#vocabFill{height:5px;background:var(--accent);border-radius:6px}
+#vocabCue,#vocabOutcome{color:var(--accent)}
+#vocabPrompt{display:grid;place-items:center;min-height:clamp(84px,15vh,135px);margin:6px 0 18px;font-weight:700;font-size:clamp(27px,7.5vw,36px);line-height:1.16;letter-spacing:-.035em;overflow-wrap:anywhere}
+#vocabPrompt[lang=ja]{font:400 clamp(35px,12vw,58px)/1.3 var(--kana);letter-spacing:0}
+#vocabChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#vocabChoices button{padding:10px 7px;font-size:15px;line-height:1.25;min-height:62px;background:var(--bg);overflow-wrap:anywhere}
+@media(hover:hover){#vocabChoices button:enabled:hover{border-color:var(--accent);background:var(--soft)}}
+#vocabChoices .right,#vocabChoices .wrong{opacity:1}
+#vocabChoices .right{color:var(--accent);border-color:var(--accent);background:var(--soft)}
+#vocabChoices .wrong{color:var(--red);border-color:var(--red);background:var(--red-soft)}
+#vocabChoices .right::before{content:'✓ '}
+#vocabChoices .wrong::before{content:'✕ '}
+#vocabInput{background:var(--bg);font:500 19px/1.35 system-ui,var(--kana);color:var(--ink);min-width:0;flex:1;border-radius:12px;border:1px solid var(--guide);padding:10px;min-height:50px}
+#vocabInput::placeholder{font-size:16px;color:var(--muted);font-weight:400}
+#vocabInput:focus{outline:2px solid var(--accent);outline-offset:1px}
+#vocabInput[aria-invalid]{color:var(--red);border-color:var(--red)}
+#vocabNotice:not(:empty){color:var(--muted);font-size:13px;margin-top:10px}
+#vocabSkipRow{text-align:right;margin-top:6px}
+#vocabSkip{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-size:13px}
+#vocabFeedback{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:12px 16px;border-radius:14px;background:var(--soft);font-size:14px;overflow-wrap:anywhere}
+#vocabFeedback.missed{background:var(--red-soft)}
+#vocabFeedback.missed strong{color:var(--red)}
+#vocabKana{font:500 21px/1.5 var(--kana);margin-right:6px}
+#vocabReading{color:var(--muted)}
+#vocabNext{min-width:86px}
+#vocabComplete{margin-top:14px}
+#vocabComplete .result-title{font-size:21px;color:var(--accent)}
+#vocabSummaryText{font-size:15px;margin:8px auto 15px}
+#vocabNew{margin-bottom:12px}
+@media(max-width:380px){
+ #vocabularyReference .sheet-options label{font-size:12px;gap:4px}
+ #vocabularyReference .sheet-options input{width:14px;height:14px}
+ .vocab-table :is(th,td){padding:8px 6px}
+ .vocab-table [lang=ja]{font-size:17px}
+ #vocabularyPractice .mode-picker select{padding-left:7px;padding-right:21px;font-size:12px}
+ #vocabSummary{padding-inline:5px 7px;gap:4px}
+ #vocabChoices button{font-size:14px}
+ #vocabCheck{font-size:14px;padding:8px 12px}
+}
+#vocabularyPractice.compact .vocab-progress{margin:5px 0 9px}
+#vocabularyPractice.compact #vocabPrompt{min-height:56px;font-size:25px;margin:4px 0 10px}
+#vocabularyPractice.compact #vocabPrompt[lang=ja]{font-size:36px}
+#vocabularyPractice.compact #vocabChoices button{min-height:50px}
+#vocabularyPractice.compact #vocabFeedback{padding:8px 12px;margin-top:8px}
+</style>
+</head>
+<body>
+<dialog id="subjectDrawer" aria-label="Choose a subject"></dialog>
+<nav id="subjectMenu" aria-label="Learning subjects" hidden>
+ <div class="subject-heading"><strong>Subjects</strong><button type="button" id="subjectClose" aria-label="Close subjects">×</button></div>
+</nav>
+<header class="top"><div class="top-inner"><div class="brand"><div class="brand-name">
+ <button id="subjectToggle" type="button" aria-label="Open subjects" aria-controls="subjectMenu" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+ <svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor" opacity=".13"/><path d="M8 23c5-1 7-6 9-11l3-6 5 3-4 6c-4 5-7 8-13 8Z" fill="currentColor"/><path d="M6 26c7 1 14 0 20-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Kana Brush<span id="subjectLabel" hidden></span></span>
+</div><div class="brand-tools"><div class="brand-sub" lang="ja">ひらがな · カタカナ</div><button id="shareOpen" class="share-trigger" type="button" aria-haspopup="dialog" aria-label="Share Kana Brush"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button></div></div></div>
+ <div class="tab-bar"><nav class="tabs" role="tablist" aria-label="Kana Brush"><button id="sheetTab" role="tab" aria-selected="true" aria-controls="sheet">Reference</button><button id="practiceTab" role="tab" aria-selected="false" aria-controls="practice" tabindex="-1">Practice</button></nav></div>
+</header>
+<main class="shell">
+<section id="practice" role="tabpanel" aria-labelledby="practiceTab" hidden>
+<div class="toolbar">
+ <label class="mode-picker"><span class="sr-only">Practice mode</span>
+  <select id="practiceMode" autocomplete="off"><option value="reading">Reading</option><option value="writing">Writing</option></select>
+ </label>
+ <div class="set-picker">
+  <details class="set-menu" id="setMenu">
+   <summary id="setSummary"><span id="setName">Hiragana (46)</span></summary>
+   <div class="set-backdrop" aria-hidden="true"></div>
+   <div class="set-options">
+    <fieldset><legend>Scripts</legend>
+     <div class="script-options">
+      <label><input type="checkbox" name="script" value="hiragana" checked>Hiragana</label>
+      <label><input type="checkbox" name="script" value="katakana">Katakana</label>
+     </div>
+    </fieldset>
+    <fieldset><legend>Practice sets</legend>
+     <label><input type="checkbox" name="set" value="basic" checked><span>Basic <small>46</small></span></label>
+     <label><input type="checkbox" name="set" value="dakuon"><span>Dakuon (濁音) <small>20</small></span></label>
+     <label><input type="checkbox" name="set" value="handakuon"><span>Handakuon (半濁音) <small>5</small></span></label>
+     <label><input type="checkbox" name="set" value="yoon"><span>Yōon (拗音) <small>33</small></span></label>
+     <label><input type="checkbox" name="set" value="sokuon"><span><span id="sokuonLabel">Small tsu (っ)</span><small>3 words</small></span></label>
+     <label><input type="checkbox" name="set" value="long"><span><span id="longLabel">Long vowels (長音)</span><small>7</small></span></label>
+    </fieldset>
+    <div class="set-footer"><button id="setsDone" type="button" class="secondary">Done</button></div>
+   </div>
+  </details>
+ </div>
+ <div class="score"><strong id="score" aria-live="polite" aria-label="Correct answers / total attempts this visit">0 / 0</strong><button class="reset restart" id="restart">Restart session</button></div>
+</div>
+<div id="complete" class="result" hidden>
+ <div id="lastReading" class="read-feedback" hidden></div>
+ <div class="result-title" role="status">Practice set complete!</div>
+ <p class="result-tip"><span id="completeSummary"></span> Change practice sets or reload to start a new session and keep these results. Restart session to undo them.</p>
+</div>
+<div id="exercise">
+<form id="readingForm" hidden autocomplete="off">
+ <div class="read-card">
+  <div aria-live="polite" aria-atomic="true">
+   <div class="eyebrow" id="readingScript"></div>
+   <div id="readingKana" lang="ja"></div>
+  </div>
+  <div class="read-entry">
+   <input type="text" id="readingInput" aria-label="Romaji answer" aria-describedby="readingKana readingHint" placeholder="Type romaji" lang="en" inputmode="text" enterkeyhint="go" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" maxlength="32">
+   <button class="primary" id="readingSubmit" type="button">Check</button>
+  </div>
+  <p id="readingHint" hidden></p>
+ </div>
+ <div class="read-status">
+  <div id="readingFeedback" class="read-feedback" role="status" aria-atomic="true"></div>
+  <button class="reset" id="readingSkip" type="button" title="Show the answer and count this as a miss">I don’t know</button>
+ </div>
+</form>
+<div id="writingExercise"><div class="prompt" aria-live="polite" aria-atomic="true"><div class="eyebrow" id="promptScript">Write in hiragana</div><div id="romaji" class="romaji">a</div><p id="promptHint">Draw the character from memory.</p></div>
+<div class="drawing" id="drawing"><svg class="guides" viewBox="0 0 100 100" aria-hidden="true"><line x1="50" y1="0" x2="50" y2="100"/><line x1="0" y1="50" x2="100" y2="50"/></svg><canvas id="ink" class="ink" aria-label="Drawing canvas. Use a finger, stylus or mouse to write the kana."></canvas><svg id="reference" class="reference" viewBox="0 0 100 100" aria-hidden="true" hidden></svg></div>
+<div class="canvas-caption"><span id="strokeCount">0 strokes</span><span id="canvasHint">Draw with your finger or mouse</span></div>
+<div class="actions" id="drawActions"><button id="undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5-5 5 5 5M4 10h10a5 5 0 0 1 0 10h-3"/></svg>Undo</button><button id="clear" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 15 9-10a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3l-8 8H8l-4-4Z M9 10l8 8 M12 20h8"/></svg>Clear</button><button id="check" class="primary">Check <span aria-hidden="true">✓</span></button></div>
+<div id="result" class="result" hidden><div class="result-top"><div class="answer-kana" id="answerKana" lang="ja"></div><div><div id="resultTitle" class="result-title" role="status"></div><p class="result-tip" id="resultTip"></p></div></div><div class="grade"><button id="got">Got it</button><button id="missed">Missed it</button></div><p class="grade-note" id="gradeNote">Your judgement is final.</p></div>
+</div></div><div class="foot" id="practiceFoot"><small id="storageNote">Shape only · no stroke order</small></div>
+</section>
+<section id="sheet" role="tabpanel" aria-labelledby="sheetTab">
+ <div class="sheet-switch">
+  <fieldset class="sheet-options">
+   <legend class="sr-only">Reference script</legend>
+   <label><input type="radio" name="referenceScript" value="hiragana" checked>Hiragana <span lang="ja" aria-hidden="true">あ</span></label>
+   <label><input type="radio" name="referenceScript" value="katakana">Katakana <span lang="ja" aria-hidden="true">ア</span></label>
+  </fieldset>
+ </div>
+ <div class="sheet-progress">
+  <label class="mode-picker"><span class="sr-only">Practice mode and progress</span>
+   <select id="progressMode" autocomplete="off"><option value="reading">Reading</option><option value="writing">Writing</option></select>
+  </label>
+  <div class="sheet-summary">
+   <p id="sheetStats" aria-live="polite"></p>
+   <button class="reset" id="reset" title="Reset saved progress for both scripts and start a fresh session">Reset progress</button>
+  </div>
+ </div>
+ <div id="sheetGrid"></div>
+ <div id="sheetNote" class="sheet-pair">
+  <div data-script="hiragana">
+   <div id="extraVowels" class="sheet-grid">
+    <div class="vowel-note">Long e and o each have two spellings. The word determines which to use.</div>
+   </div>
+   <p class="sheet-note">Printed and handwritten forms can differ slightly, especially き and さ.</p>
+  </div>
+  <p class="sheet-note" data-script="katakana">For シ and ン, sweep up from the lower left. For ツ and ソ, sweep down from the upper right.</p>
+ </div>
+</section>
+<div id="announcement" class="sr-only" aria-live="polite"></div></main>
+<div id="toast" class="toast" aria-hidden="true" hidden></div>
+<dialog id="shareDialog" aria-labelledby="shareHeading">
+ <div class="share-header"><h2 id="shareHeading">Share Kana Brush</h2><button id="shareClose" class="share-close" type="button" aria-label="Close share dialog" autofocus>×</button></div>
+ <p class="share-intro">Scan to open Kana Brush on another device.</p>
+ <div class="share-qr" id="shareQR" role="img" aria-label="QR code for the current page"></div>
+ <label for="shareURL" class="sr-only">Page link</label>
+ <input id="shareURL" class="share-url" type="text" readonly spellcheck="false" autocapitalize="off">
+ <div class="share-actions"><button id="copyURL" class="primary" type="button">Copy link</button><button id="nativeShare" type="button" hidden>Share link</button></div>
+ <p id="shareStatus" class="share-status" role="status" aria-live="polite"></p>
+</dialog>
+<script>
+'use strict';
+// Original, simplified centre-line models of ordinary handwritten hiragana.
+// Coordinates are in a 100 x 100 writing square. Each path is a single pen stroke.
+const HIRAGANA=[
+['a','あ','M24 30 Q48 29 73 24|M48 13 Q35 48 44 76|M66 40 C65 55 49 76 30 80 C12 82 15 60 34 49 C61 32 87 49 84 67 Q81 82 64 88','Keep the top cross and the loop around the middle stroke.'],
+['i','い','M24 27 C19 43 21 67 31 75 Q36 77 43 61|M68 29 Q82 43 83 63','Keep the two strokes separate, with the longer curve on the left.'],
+['u','う','M40 18 Q53 23 64 23|M25 44 C57 29 78 38 70 61 Q64 78 42 88','Keep the small top stroke above the broad lower curve.'],
+['e','え','M39 17 Q51 23 62 23|M24 40 Q45 39 69 32 L37 68 Q51 56 57 64 C63 72 50 83 65 83 L83 80','Keep the top dash separate and finish the lower zigzag with a rightward tail.'],
+['o','お','M21 32 Q43 32 61 25|M43 15 L42 68 C42 84 25 84 23 74 C19 59 47 44 66 46 C90 47 89 77 68 82|M73 27 Q82 32 88 42','Include the small right-hand dash beside the large loop.'],
+['ka','か','M19 36 Q35 32 51 31 C65 31 58 61 52 73 Q48 79 40 72|M41 15 Q36 48 20 78|M71 30 Q83 42 88 58','Keep the detached right stroke beside the hooked left part.'],
+['ki','き','M21 30 Q47 29 74 23|M18 46 Q48 44 79 37|M45 14 Q51 42 67 58|M28 65 C18 82 47 87 68 84','Use two crossbars, a descending stroke, and a separate lower curve.'],
+['ku','く','M66 16 L35 44 Q28 50 36 57 L67 84','Make one angled curve, opening toward the right.'],
+['ke','け','M22 21 Q13 51 24 75 L30 62|M44 38 Q65 37 84 31|M65 15 C69 43 72 70 50 87','Keep the left stroke apart from the cross and long right-hand curve.'],
+['ko','こ','M23 33 Q48 26 73 31 L67 36|M23 61 C15 77 48 82 77 76','Keep the two horizontal curves separate, with a wide lower sweep.'],
+['sa','さ','M21 32 Q49 31 77 24|M43 14 Q50 40 66 53|M28 60 C17 77 44 84 66 82','Use one crossbar, one descending stroke, and a separate lower curve.'],
+['shi','し','M38 15 C37 39 28 67 42 77 Q59 93 82 65','Make a single long downward curve that turns up toward the right.'],
+['su','す','M15 33 Q49 33 87 28|M54 12 L55 52 C54 67 37 65 36 53 C35 40 56 38 61 53 Q68 71 47 88','Let the descending stroke make a small loop before sweeping down left.'],
+['se','せ','M14 42 Q52 36 87 34|M66 14 L64 58 Q61 66 51 57|M33 23 L34 68 Q34 82 75 77','Keep both vertical strokes crossing the long horizontal line.'],
+['so','そ','M30 20 Q46 22 67 17 L39 43 Q63 38 81 39 C48 49 43 66 60 78 Q66 82 78 84','Keep the angled top and the lower open curve in the same overall shape.',['M28 18 L36 28|M66 17 L39 43 Q63 38 81 39 C48 49 43 66 60 78 Q66 82 78 84']],
+['ta','た','M16 32 Q39 33 57 26|M39 14 Q32 51 18 80|M54 45 Q70 41 83 44|M55 65 C46 80 69 83 85 79','Keep the two short right-side strokes separate from the left cross.'],
+['chi','ち','M20 34 Q47 34 77 26|M47 13 Q43 37 33 53 C61 34 87 54 73 71 Q62 83 42 85','Start with a crossbar and finish with a broad open curve on the right.'],
+['tsu','つ','M17 40 C44 27 77 25 81 47 Q87 68 49 79','Use one broad arch that sweeps down and back left.'],
+['te','て','M16 32 L81 23 C59 37 44 50 45 65 Q46 78 71 84','Make a long top line and an open curve that ends on the right.'],
+['to','と','M33 17 Q37 35 46 47|M74 32 C52 42 20 56 25 70 Q30 86 78 80','Place the short descending stroke above the open lower bowl.'],
+['na','な','M16 32 Q37 33 54 26|M40 15 Q33 43 19 61|M65 25 Q79 30 85 39|M65 45 C63 57 70 75 55 80 C42 87 33 77 40 68 Q52 57 82 75','Keep the detached upper-right dash and the little loop at the bottom.'],
+['ni','に','M23 19 Q14 49 24 77 L30 64|M47 34 Q64 29 81 32|M46 60 Q38 78 82 76','Keep the left vertical apart from the two right-hand strokes.'],
+['nu','ぬ','M24 26 Q29 52 50 72|M63 14 C61 39 52 63 32 76 C11 85 11 55 32 40 C55 24 83 37 84 59 C85 74 73 85 65 76 C56 66 71 62 86 81','Finish with the small closed loop at the lower right, unlike め.'],
+['ne','ね','M31 15 L28 86|M16 37 Q37 31 45 25 L19 63 C37 43 69 16 78 44 C84 63 70 86 58 76 C47 65 65 61 86 81','Make the left cross and a small loop at the lower right, unlike れ or わ.'],
+['no','の','M51 31 C48 56 36 79 24 68 C10 53 27 30 49 25 C77 18 90 43 79 63 Q74 77 61 83','Make one continuous inward-to-outward oval with an open lower-right finish.'],
+['ha','は','M22 18 Q13 49 24 76 L30 63|M44 37 Q65 36 83 30|M65 14 L66 65 C68 84 43 86 43 73 C43 62 59 60 83 77','Use one crossbar on the right and finish its vertical with a loop.'],
+['hi','ひ','M17 31 Q31 30 44 22 C25 40 19 65 34 77 C49 90 66 73 66 51 L62 24 Q73 43 85 51','Make one broad U-shaped stroke with its two ends at the top.'],
+['fu','ふ','M40 16 Q53 20 61 26|M49 36 C63 47 70 62 58 73 Q51 79 42 72|M27 50 Q22 64 13 71|M74 49 Q84 58 89 70','Include the top dash, central hook and two separate side strokes.'],
+['he','へ','M15 57 L42 30 Q47 25 53 31 L86 62','Make one shallow mountain shape, with a longer right slope.'],
+['ho','ほ','M21 17 Q13 50 23 76 L29 64|M45 25 Q65 24 82 20|M44 43 Q65 42 84 37|M65 22 L66 65 C69 84 43 86 43 73 C43 62 60 61 83 77','Use two right-hand crossbars, not the single bar of は.'],
+['ma','ま','M20 29 Q48 28 78 23|M21 46 Q48 45 75 39|M51 13 L52 68 C53 82 29 85 26 74 C22 61 47 58 78 80','Keep the two bars crossed by a central stroke that ends in a loop.'],
+['mi','み','M23 24 L49 21 C43 43 36 72 23 76 C9 78 12 59 26 52 C40 45 65 51 84 65|M72 36 Q70 66 55 85','Keep the long first stroke looped on the left, crossed by the descending right stroke.'],
+['mu','む','M16 33 Q36 33 56 26|M41 14 L39 62 C36 75 22 68 23 56 C24 44 42 42 42 55 C42 70 30 77 55 81 Q73 84 79 71|M72 30 Q84 34 88 45','Include the small left loop, long lower sweep, and separate upper-right dash.'],
+['me','め','M24 26 Q28 53 49 72|M63 14 C60 40 52 64 32 76 C12 86 11 54 33 40 C57 25 85 38 83 63 Q80 78 67 84','Leave the lower right open, without the small final loop of ぬ.'],
+['mo','も','M47 13 C43 34 29 61 37 74 C47 91 77 80 77 62|M19 34 Q42 36 63 29|M17 49 Q40 51 61 44','Make two horizontal bars across the long curved stroke.'],
+['ya','や','M17 40 C36 34 61 21 75 28 C91 35 79 55 64 52|M54 14 L60 29|M29 21 Q41 48 53 85','Keep the small top dash separate and the long diagonal descending through the middle.'],
+['yu','ゆ','M19 28 L19 66 C30 49 49 30 68 30 C91 30 92 57 72 66 Q56 72 44 63|M57 14 C60 43 65 70 43 87','Make the rounded main stroke and let the long central stroke cross its lower edge.'],
+['yo','よ','M52 13 L53 66 C52 84 29 86 25 73 C20 61 47 58 78 79|M53 34 Q67 34 78 28','Keep one rightward crossbar and a loop at the bottom of the vertical.'],
+['ra','ら','M41 17 Q52 24 65 26|M34 35 L27 58 C44 45 77 42 79 60 Q80 77 46 85','Keep the top dash separate from the open curved lower stroke.'],
+['ri','り','M30 18 Q24 39 31 55 L39 44|M66 14 C72 43 68 71 45 86','Make a short left stroke and a longer right stroke that curves down left.'],
+['ru','る','M24 25 L69 19 L39 48 C61 36 86 48 81 66 C77 81 48 87 43 75 C38 63 55 60 65 78','Include the small closed loop at the bottom, unlike ろ.'],
+['re','れ','M31 15 L28 86|M16 37 Q36 32 45 25 L18 63 C36 44 65 16 72 40 L67 67 Q64 83 86 77','Finish with an open rightward tail, not the loop of ね.'],
+['ro','ろ','M24 25 L69 19 L39 48 C62 36 86 48 81 67 Q75 81 51 86','Finish with a broad open curve, without the bottom loop of る.'],
+['wa','わ','M31 15 L28 86|M16 37 Q37 31 45 25 L19 63 C38 43 66 25 79 45 C91 64 75 77 57 81','Make the left cross and a broad open right-hand bowl, unlike ね.'],
+['wo','を','M19 27 Q43 28 74 21|M47 13 Q40 38 25 48 C47 35 63 39 61 64|M82 39 C61 49 29 61 35 76 Q41 88 77 81','Use three strokes: the top bar, the small central bend, and the sweeping lower bowl.'],
+['n','ん','M51 15 L23 75 C39 49 55 50 54 68 C52 91 76 85 85 59','Make one continuous stroke with a long descent and a rising right-hand finish.']
+];
+// The same reading can have very different strokes in the two scripts.
+const KATAKANA=[
+ ['a','ア','M17 24 L84 21 Q77 35 61 45|M49 36 Q49 69 27 84','Keep the top corner sharp and curve the middle stroke down to the left.'],
+ ['i','イ','M73 15 Q54 40 16 55|M53 35 L53 86','Start the upright stroke where the diagonal passes through the middle.'],
+ ['u','ウ','M50 13 L50 30|M19 30 L21 50|M20 32 L81 29 Q77 72 39 86','Put a short upright above the roof and leave the lower left open.'],
+ ['e','エ','M25 27 L75 25|M50 27 L50 74|M15 75 L85 73','Join the two bars with a central upright and make the bottom bar wider.'],
+ ['o','オ','M15 33 L85 30|M62 13 L63 79 Q63 85 51 80|M58 33 Q44 57 16 71','Place the upright right of centre and sweep the diagonal down to the left.'],
+ ['ka','カ','M18 34 L78 31 Q76 61 69 79 Q67 85 53 78|M48 14 Q46 63 17 84','Make a hooked outer corner and sweep the crossing stroke down to the left.'],
+ ['ki','キ','M23 32 L76 24|M16 57 L85 46|M43 13 L58 87','Slant the crossbars slightly upwards and lean the long centre stroke to the right.'],
+ ['ku','ク','M44 13 Q36 34 16 49|M38 27 L81 24 Q72 65 30 85','Start the top bar partway down the short diagonal and curve back to the lower left.'],
+ ['ke','ケ','M38 14 Q32 35 15 51|M32 32 L86 30|M62 32 Q60 68 32 86','Let the top bar extend past the long downward sweep.'],
+ ['ko','コ','M22 27 L79 25 L75 74|M21 76 L80 74','Leave the left side open and meet the lower bar with the right edge.'],
+ ['sa','サ','M13 37 L87 34|M33 19 L34 57|M67 14 Q72 69 42 85','Cross the bar twice and let only the right stroke curve down to the left.'],
+ ['shi','シ','M25 21 Q35 25 42 31|M16 42 Q26 45 34 51|M24 81 Q62 70 85 31','Stack the two short strokes down the left and sweep up from the lower left.'],
+ ['su','ス','M24 24 L73 22 Q56 60 15 80|M53 52 Q70 64 85 82','Make a broad sweep to the left and add the lower right leg at the bend.'],
+ ['se','セ','M15 42 L85 31 Q77 46 67 54|M37 15 L37 67 Q37 83 79 76','Run the tall left stroke through the slanted bar and turn it right at the bottom.'],
+ ['so','ソ','M22 23 Q31 34 35 47|M78 18 Q72 65 30 85','Keep the short stroke steep and start the long curve high on the right.'],
+ ['ta','タ','M45 13 Q36 34 16 50|M38 27 L82 24 Q72 65 27 86|M34 44 Q47 51 60 61','Add the short diagonal inside the open shape of ク.'],
+ ['chi','チ','M71 14 Q52 23 25 25|M14 46 L86 43|M55 22 Q59 70 29 86','Cross the middle bar with a stroke that begins at the sloping top line.'],
+ ['tsu','ツ','M17 27 Q24 37 29 51|M42 19 Q48 29 51 43|M83 22 Q77 68 32 85','Place two short strokes side by side across the top and sweep down from the right.'],
+ ['te','テ','M26 21 L75 19|M14 44 L86 41|M54 43 Q52 73 28 86','Leave a gap below the short top bar and start the curve on the longer bar.'],
+ ['to','ト','M40 14 L40 86|M41 39 Q61 46 78 58','Use a long upright with one short branch slanting down to the right.'],
+ ['na','ナ','M15 37 L85 34|M55 14 Q60 66 27 85','Start above the bar and bend the long stroke to the lower left.'],
+ ['ni','ニ','M26 29 L75 27|M15 73 L85 71','Leave a generous gap between the two bars and make the lower one longer.'],
+ ['nu','ヌ','M25 23 L77 21 Q63 63 17 83|M30 41 Q57 55 81 79','Cross the long sweep with a diagonal that starts well inside the top bar.'],
+ ['ne','ネ','M41 13 L57 21|M22 33 L75 30 Q50 55 13 68|M50 50 L50 88|M61 52 L86 68','Leave the top dash separate and drop an upright from the middle of the sweep.'],
+ ['no','ノ','M72 16 Q63 63 22 84','Write one long curve from high on the right to low on the left.'],
+ ['ha','ハ','M37 30 Q29 58 12 76|M62 27 Q80 49 89 75','Leave the two outward strokes separate at the top.'],
+ ['hi','ヒ','M78 27 Q53 39 26 42|M25 16 L25 65 Q25 84 81 76','Touch the upper diagonal to the left upright and turn smoothly along the bottom.'],
+ ['fu','フ','M18 26 L82 23 Q74 66 31 84','Make one sharp top corner followed by a long curve towards the lower left.'],
+ ['he','ヘ','M13 54 L39 28 Q43 24 49 30 Q68 49 88 64','Join the two slopes at a high bend slightly left of centre.'],
+ ['ho','ホ','M17 33 L83 30|M51 13 L51 80 Q51 86 39 80|M31 48 Q25 61 14 72|M69 47 Q80 57 87 71','Keep the two shorter side strokes separate from the central cross.'],
+ ['ma','マ','M13 28 L87 25 Q73 46 50 60|M32 45 Q52 61 67 82','Let the sweep from the top right meet the middle of the lower diagonal.'],
+ ['mi','ミ','M30 17 Q55 21 74 28|M31 43 Q51 46 69 54|M23 68 Q52 73 79 85','Use three downward-sloping strokes and make the bottom one the widest.'],
+ ['mu','ム','M46 16 Q34 53 15 77 L78 68|M62 44 Q77 62 86 81','Turn sharply at the bottom left and let the right diagonal cross the base.'],
+ ['me','メ','M74 14 Q58 61 16 85|M28 32 Q55 47 79 71','Cross two diagonals and let the longer one sweep down to the left.'],
+ ['mo','モ','M26 23 L75 21|M15 48 L85 45|M43 23 L43 70 Q43 83 78 78','Begin the upright at the top bar and curve it right below the wider bar.'],
+ ['ya','ヤ','M14 40 L86 27 Q79 42 67 53|M35 15 L52 86','Cross the rising bar with a long stroke that leans to the right.'],
+ ['yu','ユ','M26 30 L70 28 L64 71|M14 73 L86 71','Lean the right side inwards and extend the base beyond both ends of the top bar.'],
+ ['yo','ヨ','M22 24 L78 22 L76 81|M26 50 L76 48|M21 78 L76 76','Link all three bars on the right and leave the left side open.'],
+ ['ra','ラ','M27 20 L74 18|M17 41 L82 39 Q73 73 35 85','Keep the short upper bar apart from the lower bar and its curved return.'],
+ ['ri','リ','M30 19 L30 55|M70 14 L70 44 Q70 72 42 87','Keep the left stroke short and bend the longer right stroke towards the bottom left.'],
+ ['ru','ル','M35 25 Q37 65 13 82|M57 15 L57 80 Q78 69 89 48','Keep the strokes separate and turn the tall right stroke upwards at the bottom.'],
+ ['re','レ','M29 17 L29 82 Q66 68 85 39','Make one continuous stroke with a sharp turn from the upright to the rising curve.'],
+ ['ro','ロ','M20 24 L24 81|M21 25 L80 23 L76 80|M24 76 L76 75','Close the square with a bottom bar between the two sides.'],
+ ['wa','ワ','M19 24 L21 51|M20 26 L81 23 Q76 69 34 85','Leave the roof clear and curve the right side down to the lower left.'],
+ ['wo','ヲ','M21 24 L80 21|M24 48 L70 46|M80 21 Q72 67 30 85','Add a bar across the middle of the long outer sweep.'],
+ ['n','ン','M21 25 Q31 29 43 39|M21 80 Q62 70 85 30','Use a shallow short stroke and sweep up from the lower left.']
+];
+const SCRIPTS=['hiragana','katakana'];
+const GROUPS=[
+ {id:'basic',label:'Basic',title:'Basic kana',description:'The 46 basic kana in a–i–u–e–o order.'},
+ {id:'dakuon',label:'Dakuon',title:'Dakuon · 濁音'},
+ {id:'handakuon',label:'Handakuon',title:'Handakuon · 半濁音',description:'The small circle (゜) changes the h-row sounds to p sounds.'},
+ {id:'yoon',label:'Yōon',title:'Yōon · 拗音'},
+ {id:'sokuon',label:'Small tsu',title:'Small tsu · 促音'},
+ {id:'long',label:'Long vowels',title:'Long vowels · 長音'}
+];
+const DATA=[];
+const byKana=new Map();
+// Base paths use absolute M/L/Q/C coordinates in a 100 × 100 square.
+function transformPath(path,k,dx,dy){
+ let i=0;
+ return path.replace(/-?\d+(?:\.\d+)?/g,n=>String(Math.round((Number(n)*k+(i++%2?dy:dx))*100)/100));
+}
+function addKana(script,group,reading,kana,paths,tip,extra={}){
+ // Keep the original romaji keys for all existing hiragana progress.
+ const key=script==='hiragana'?reading:'katakana:'+reading;
+ const item={script,group,reading,kana,paths,tip,key,strokeCounts:paths.map(p=>p.split('|').length),...extra};
+ DATA.push(item);
+ byKana.set(kana,item);
+}
+const dakuten='M78 12 L84 21|M87 9 L93 18';
+const handakuten='M89 10 C96 10 96 22 89 22 C82 22 82 10 89 10';
+for(const [script,rows] of [['hiragana',HIRAGANA],['katakana',KATAKANA]]){
+ // The corresponding basic, voiced and small kana are 0x60 apart in Unicode.
+ const inScript=h=>script==='hiragana'?h:String.fromCodePoint(h.codePointAt(0)+0x60);
+ for(const [reading,kana,path,tip,other=[]] of rows){
+  addKana(script,'basic',reading,kana,[path,...other],tip);
+ }
+ function marked(group,bases,chars,readings,mark){
+  [...bases].forEach((h,i)=>{
+   const base=inScript(h),kana=inScript(chars[i]);
+   const paths=byKana.get(base).paths.map(v=>transformPath(v,.86,0,8)+'|'+mark);
+   const symbol=group==='dakuon'?'two short dakuten strokes':'a small handakuten circle';
+   const hint=readings[i]==='di'?'Voiced chi':readings[i]==='du'?'Voiced tsu':'';
+   addKana(script,group,readings[i],kana,paths,'Write '+base+' with '+symbol+' at the upper right.',{hint});
+  });
+ }
+ marked('dakuon','かきくけこ','がぎぐげご',['ga','gi','gu','ge','go'],dakuten);
+ marked('dakuon','さしすせそ','ざじずぜぞ',['za','ji','zu','ze','zo'],dakuten);
+ marked('dakuon','たちつてと','だぢづでど',['da','di','du','de','do'],dakuten);
+ marked('dakuon','はひふへほ','ばびぶべぼ',['ba','bi','bu','be','bo'],dakuten);
+ marked('handakuon','はひふへほ','ぱぴぷぺぽ',['pa','pi','pu','pe','po'],handakuten);
+ for(const [h,prefix] of [['き','ky'],['ぎ','gy'],['し','sh'],['じ','j'],['ち','ch'],['に','ny'],['ひ','hy'],['び','by'],['ぴ','py'],['み','my'],['り','ry']]){
+  const base=inScript(h);
+  for(const [full,small,vowel] of [['や','ゃ','a'],['ゆ','ゅ','u'],['よ','ょ','o']]){
+   const tail=byKana.get(inScript(full)),suffix=inScript(small);
+   const paths=byKana.get(base).paths.flatMap(a=>tail.paths.map(b=>transformPath(a,.58,0,18)+'|'+transformPath(b,.35,59,43)));
+   addKana(script,'yoon',prefix+vowel,base+suffix,paths,'Write '+base+' first, then place a smaller '+suffix+' at its lower right.',{tailStrokes:tail.paths[0].split('|').length});
+  }
+ }
+ // Small tsu uses the same strokes as tsu, so compare size before normalising.
+ const tsu=byKana.get(inScript('つ'));
+ tsu.hasSmallForm=true;
+ const paths=tsu.paths.map(path=>transformPath(path,.62,19,33));
+ const tip=script==='hiragana'?'Write っ small and low in one curved stroke, sweeping back to the left.':'Keep ッ low and small, with the two short strokes side by side.';
+ addKana(script,'sokuon','small tsu',inScript('っ'),paths,tip,{small:true});
+}
+// Use spelling-based romaji so ei/ee and ou/oo have distinct prompts and tallies.
+const longSounds={a:'ā',i:'ī',u:'ū',e:'ē',o:'ō'};
+for(const [kana,example] of [
+ ['ああ','おかあさん (mother)'],['いい','いい (good)'],['うう','くうき (air)'],
+ ['えい','えいが (film)'],['おう','おうさま (king)'],
+ ['ええ','ええ (yes)'],['おお','おおきい (big)']
+]){
+ const [left,right]=[...kana].map(ch=>byKana.get(ch));
+ const paths=left.paths.flatMap(a=>right.paths.map(b=>
+  transformPath(a,.5,0,25)+'|'+transformPath(b,.5,50,25)));
+ const hint='Long '+left.reading+' ('+longSounds[left.reading]+') · Write two full-size kana.';
+ const tip='Add a full-size '+right.kana+' for the extra beat, as in '+example+'.';
+ addKana('hiragana','long',left.reading+right.reading,kana,paths,tip,{hint,tailStrokes:right.strokeCounts[0]});
+}
+for(const [base,reading] of [['ア','ā'],['イ','ī'],['ウ','ū'],['エ','ē'],['オ','ō']]){
+ const item=byKana.get(base);
+ const paths=item.paths.map(path=>transformPath(path,.51,0,24.5)+'|M56 50 L94 50');
+ addKana('katakana','long',reading,base+'ー',paths,'Write '+base+' on the left and centre the horizontal ー on its right.',{hint:'Long '+item.reading+' · Write the vowel and its mark.'});
+}
+// Vocabulary IDs are permanent. Keep them when editing a spelling or gloss.
+// Entries describe words independently of the exercises that use them.
+const Vocabulary=createVocabulary([
+ {id:'kitte-postage-stamp',kana:'きって',romaji:'kitte',meaning:'Postage stamp',type:'noun'},
+ {id:'kippu-ticket',kana:'きっぷ',romaji:'kippu',meaning:'Ticket',type:'noun'},
+ {id:'nikki-diary',kana:'にっき',romaji:'nikki',meaning:'Diary',type:'noun'},
+ {id:'zasshi-magazine',kana:'ざっし',romaji:'zasshi',meaning:'Magazine',type:'noun'},
+ {id:'happa-leaf',kana:'はっぱ',romaji:'happa',meaning:'Leaf',type:'noun'},
+ {id:'motto-more',kana:'もっと',romaji:'motto',meaning:'More',type:'adverb'},
+ {id:'gakkou-school',kana:'がっこう',romaji:'gakkou',meaning:'School',type:'noun'},
+ {id:'asatte-day-after-tomorrow',kana:'あさって',romaji:'asatte',meaning:'Day after tomorrow',type:'noun'},
+ {id:'sekken-soap',kana:'せっけん',romaji:'sekken',meaning:'Soap',type:'noun'},
+ {id:'nattou-fermented-soybeans',kana:'なっとう',romaji:'nattou',meaning:'Fermented soybeans',type:'noun'},
+ {id:'nekko-root',kana:'ねっこ',romaji:'nekko',meaning:'Root',type:'noun'},
+ {id:'shippo-tail',kana:'しっぽ',romaji:'shippo',meaning:'Tail',type:'noun'},
+ {id:'otto-husband',kana:'おっと',romaji:'otto',meaning:'Husband',type:'noun'},
+ {id:'sakka-writer',kana:'さっか',romaji:'sakka',meaning:'Writer',type:'noun'},
+ {id:'jikka-family-home',kana:'じっか',romaji:'jikka',meaning:'Family home',type:'noun'},
+ {id:'hikkoshi-moving-house',kana:'ひっこし',romaji:'hikkoshi',meaning:'Moving house',type:'noun'},
+ {id:'kekkon-marriage',kana:'けっこん',romaji:'kekkon',meaning:'Marriage',type:'noun'},
+ {id:'kekka-result',kana:'けっか',romaji:'kekka',meaning:'Result',type:'noun'},
+ {id:'jikken-experiment',kana:'じっけん',romaji:'jikken',meaning:'Experiment',type:'noun'},
+ {id:'shippai-failure',kana:'しっぱい',romaji:'shippai',meaning:'Failure',type:'noun'},
+ {id:'nippon-japan',kana:'にっぽん',romaji:'nippon',meaning:'Japan',type:'noun'},
+ {id:'kikkake-trigger-or-occasion',kana:'きっかけ',romaji:'kikkake',meaning:'Trigger or occasion',type:'noun'},
+ {id:'mikka-three-days',kana:'みっか',romaji:'mikka',meaning:'Three days',type:'noun'},
+ {id:'yokka-four-days',kana:'よっか',romaji:'yokka',meaning:'Four days',type:'noun'},
+ {id:'ikkai-once',kana:'いっかい',romaji:'ikkai',meaning:'Once',type:'noun'},
+ {id:'ippun-one-minute',kana:'いっぷん',romaji:'ippun',meaning:'One minute',type:'noun'},
+ {id:'ippo-one-step',kana:'いっぽ',romaji:'ippo',meaning:'One step',type:'noun'},
+ {id:'ippai-a-lot',kana:'いっぱい',romaji:'ippai',meaning:'A lot',type:'adverb'},
+ {id:'makka-bright-red',kana:'まっか',romaji:'makka',meaning:'Bright red',type:'na-adjective'},
+ {id:'masshiro-pure-white',kana:'まっしろ',romaji:'masshiro',meaning:'Pure white',type:'na-adjective'},
+ {id:'makkuro-pitch-black',kana:'まっくろ',romaji:'makkuro',meaning:'Pitch black',type:'na-adjective'},
+ {id:'massugu-straight-ahead',kana:'まっすぐ',romaji:'massugu',meaning:'Straight ahead',type:'adverb'},
+ {id:'sakki-a-moment-ago',kana:'さっき',romaji:'sakki',meaning:'A moment ago',type:'adverb'},
+ {id:'sassoku-right-away',kana:'さっそく',romaji:'sassoku',meaning:'Right away',type:'adverb'},
+ {id:'zutto-all-along',kana:'ずっと',romaji:'zutto',meaning:'All along',type:'adverb'},
+ {id:'yatto-at-last',kana:'やっと',romaji:'yatto',meaning:'At last',type:'adverb'},
+ {id:'kitto-surely',kana:'きっと',romaji:'kitto',meaning:'Surely',type:'adverb'},
+ {id:'sotto-gently',kana:'そっと',romaji:'sotto',meaning:'Gently',type:'adverb'},
+ {id:'yukkuri-slowly',kana:'ゆっくり',romaji:'yukkuri',meaning:'Slowly',type:'adverb'},
+ {id:'hakkiri-clearly',kana:'はっきり',romaji:'hakkiri',meaning:'Clearly',type:'adverb'},
+ {id:'shikkari-firmly',kana:'しっかり',romaji:'shikkari',meaning:'Firmly',type:'adverb'},
+ {id:'pittari-a-perfect-fit',kana:'ぴったり',romaji:'pittari',meaning:'A perfect fit',type:'adverb'},
+ {id:'tappuri-plenty',kana:'たっぷり',romaji:'tappuri',meaning:'Plenty',type:'adverb'},
+ {id:'sukkari-completely',kana:'すっかり',romaji:'sukkari',meaning:'Completely',type:'adverb'},
+ {id:'bikkuri-surprise',kana:'びっくり',romaji:'bikkuri',meaning:'Surprise',type:'adverb'},
+ {id:'gakkari-disappointment',kana:'がっかり',romaji:'gakkari',meaning:'Disappointment',type:'adverb'},
+ {id:'nikkori-with-a-smile',kana:'にっこり',romaji:'nikkori',meaning:'With a smile',type:'adverb'},
+ {id:'ukkari-by-mistake',kana:'うっかり',romaji:'ukkari',meaning:'By mistake',type:'adverb'},
+ {id:'kossori-secretly',kana:'こっそり',romaji:'kossori',meaning:'Secretly',type:'adverb'},
+ {id:'yappari-as-expected',kana:'やっぱり',romaji:'yappari',meaning:'As expected',type:'adverb'},
+ {id:'baggu-bag',kana:'バッグ',romaji:'baggu',meaning:'Bag',type:'noun'},
+ {id:'kappu-cup',kana:'カップ',romaji:'kappu',meaning:'Cup',type:'noun'},
+ {id:'beddo-bed',kana:'ベッド',romaji:'beddo',meaning:'Bed',type:'noun'},
+ {id:'petto-pet',kana:'ペット',romaji:'petto',meaning:'Pet',type:'noun'},
+ {id:'netto-internet',kana:'ネット',romaji:'netto',meaning:'Internet',type:'noun'},
+ {id:'koppu-drinking-glass',kana:'コップ',romaji:'koppu',meaning:'Drinking glass',type:'noun'},
+ {id:'chiketto-ticket',kana:'チケット',romaji:'chiketto',meaning:'Ticket',type:'noun'},
+ {id:'torakku-truck',kana:'トラック',romaji:'torakku',meaning:'Truck',type:'noun'},
+ {id:'poketto-pocket',kana:'ポケット',romaji:'poketto',meaning:'Pocket',type:'noun'},
+ {id:'surippa-slippers',kana:'スリッパ',romaji:'surippa',meaning:'Slippers',type:'noun'},
+ {id:'sokkusu-socks',kana:'ソックス',romaji:'sokkusu',meaning:'Socks',type:'noun'},
+ {id:'nitto-knitwear',kana:'ニット',romaji:'nitto',meaning:'Knitwear',type:'noun'},
+ {id:'matto-mat',kana:'マット',romaji:'matto',meaning:'Mat',type:'noun'},
+ {id:'moppu-mop',kana:'モップ',romaji:'moppu',meaning:'Mop',type:'noun'},
+ {id:'bokkusu-box',kana:'ボックス',romaji:'bokkusu',meaning:'Box',type:'noun'},
+ {id:'kurippu-paper-clip',kana:'クリップ',romaji:'kurippu',meaning:'Paper clip',type:'noun'},
+ {id:'rappu-plastic-wrap',kana:'ラップ',romaji:'rappu',meaning:'Plastic wrap',type:'noun'},
+ {id:'pakku-pack',kana:'パック',romaji:'pakku',meaning:'Pack',type:'noun'},
+ {id:'korokke-croquette',kana:'コロッケ',romaji:'korokke',meaning:'Croquette',type:'noun'},
+ {id:'nattsu-nuts',kana:'ナッツ',romaji:'nattsu',meaning:'Nuts',type:'noun'},
+ {id:'sunakku-snack',kana:'スナック',romaji:'sunakku',meaning:'Snack',type:'noun'},
+ {id:'mikkusu-mix',kana:'ミックス',romaji:'mikkusu',meaning:'Mix',type:'noun'},
+ {id:'robotto-robot',kana:'ロボット',romaji:'robotto',meaning:'Robot',type:'noun'},
+ {id:'roketto-rocket',kana:'ロケット',romaji:'roketto',meaning:'Rocket',type:'noun'},
+ {id:'yotto-yacht',kana:'ヨット',romaji:'yotto',meaning:'Yacht',type:'noun'},
+ {id:'mappu-map',kana:'マップ',romaji:'mappu',meaning:'Map',type:'noun'},
+ {id:'raketto-racket',kana:'ラケット',romaji:'raketto',meaning:'Racket',type:'noun'},
+ {id:'batto-baseball-bat',kana:'バット',romaji:'batto',meaning:'Baseball bat',type:'noun'},
+ {id:'kikku-kick',kana:'キック',romaji:'kikku',meaning:'Kick',type:'noun'},
+ {id:'hitto-hit',kana:'ヒット',romaji:'hitto',meaning:'Hit',type:'noun'},
+ {id:'ressun-lesson',kana:'レッスン',romaji:'ressun',meaning:'Lesson',type:'noun'},
+ {id:'suteppu-step',kana:'ステップ',romaji:'suteppu',meaning:'Step',type:'noun'},
+ {id:'sutaffu-staff',kana:'スタッフ',romaji:'sutaffu',meaning:'Staff',type:'noun'},
+ {id:'chippu-tip',kana:'チップ',romaji:'chippu',meaning:'Tip',type:'noun'},
+ {id:'setto-set',kana:'セット',romaji:'setto',meaning:'Set',type:'noun'},
+ {id:'kitto-kit',kana:'キット',romaji:'kitto',meaning:'Kit',type:'noun'},
+ {id:'burokku-block',kana:'ブロック',romaji:'burokku',meaning:'Block',type:'noun'},
+ {id:'komikku-comic-book',kana:'コミック',romaji:'komikku',meaning:'Comic book',type:'noun'},
+ {id:'bajji-badge',kana:'バッジ',romaji:'bajji',meaning:'Badge',type:'noun'},
+ {id:'guzzu-merchandise',kana:'グッズ',romaji:'guzzu',meaning:'Merchandise',type:'noun'},
+ {id:'kurikku-click',kana:'クリック',romaji:'kurikku',meaning:'Click',type:'noun'},
+ {id:'risetto-reset',kana:'リセット',romaji:'risetto',meaning:'Reset',type:'noun'},
+ {id:'rokku-rock-music',kana:'ロック',romaji:'rokku',meaning:'Rock music',type:'noun'},
+ {id:'nokku-knock',kana:'ノック',romaji:'nokku',meaning:'Knock',type:'noun'},
+ {id:'sutoppu-stop',kana:'ストップ',romaji:'sutoppu',meaning:'Stop',type:'noun'},
+ {id:'katto-cut',kana:'カット',romaji:'katto',meaning:'Cut',type:'noun'},
+ {id:'toppu-top',kana:'トップ',romaji:'toppu',meaning:'Top',type:'noun'},
+ {id:'wakkusu-wax',kana:'ワックス',romaji:'wakkusu',meaning:'Wax',type:'noun'},
+ {id:'burakku-black',kana:'ブラック',romaji:'burakku',meaning:'Black',type:'noun'},
+ {id:'reddo-red',kana:'レッド',romaji:'reddo',meaning:'Red',type:'noun'}
+]);
+
+function createVocabulary(entries){
+ const byId=new Map(entries.map(word=>[word.id,word]));
+ if(byId.size!==entries.length)throw new Error('Duplicate vocabulary ID');
+ const scripts={hiragana:/^[ぁ-ゖー]+$/,katakana:/^[ァ-ヺー]+$/};
+ function query({script,type,where}={}){
+  return entries.filter(word=>
+   (!script||scripts[script].test(word.kana))&&
+   (!type||word.type===type)&&
+   (!where||where(word))
+  );
+ }
+ return {getById:id=>byId.get(id),query};
+}
+
+// Draw without replacement from a copy, preserving the order of the source.
+function sampleWords(words,count){
+ const pool=words.slice();
+ return Array.from({length:Math.min(count,pool.length)},()=>
+  pool.splice(Math.floor(Math.random()*pool.length),1)[0]
+ );
+}
+
+// Both modes need one interior small tsu, a doubled consonant in the
+// reading and a drawable model for each kana on the writing pad.
+const tsuWordsPerScript=3;
+const doubledConsonant=/([b-df-hj-np-tv-z])\1/;
+function smallTsuWords(script){
+ return Vocabulary.query({script,where:word=>
+  /^[^っッ]+[っッ][^っッ]+$/.test(word.kana)&&
+  doubledConsonant.test(word.romaji)&&
+  [...word.kana].every(ch=>byKana.has(ch))
+ });
+}
+
+function smallTsuExercise(target,word){
+ const {kana,romaji:reading,meaning}=word;
+ // Each word is a separate prompt. Its score belongs to the script's っ/ッ.
+ return {
+  script:target.script,group:target.group,key:target.key,kana,reading,
+  letters:[...kana].map(ch=>byKana.get(ch)),tsuIndex:kana.indexOf(target.kana),
+  double:reading.match(doubledConsonant)[0],meaning,hint:meaning+' · Write the whole word.'
+ };
+}
+function sessionExercises(){
+ return DATA.flatMap(d=>{
+  if(d.group!=='sokuon')return [d];
+  return sampleWords(smallTsuWords(d.script),tsuWordsPerScript)
+   .map(word=>smallTsuExercise(d,word));
+ });
+}
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const STORE='kana-brush-v1';
+let saved={},storageOK=true;
+try{
+ saved=JSON.parse(localStorage.getItem(STORE)||'{}')||{};
+ if(typeof saved!=='object')saved={};
+}catch(e){storageOK=false;saved={};}
+const scripts=new Set(SCRIPTS.filter(id=>Array.isArray(saved.scripts)&&saved.scripts.includes(id)));
+if(!scripts.size)scripts.add('hiragana');
+const selected=new Set(GROUPS.map(g=>g.id).filter(id=>Array.isArray(saved.sets)&&saved.sets.includes(id)));
+let sheetScript=saved.sheetScript==='katakana'?'katakana':'hiragana';
+// Kana history uses Reference keys. Vocabulary history uses stable word IDs.
+const kanaKeys=DATA.map(d=>d.key);
+function readProgress(source,keys=kanaKeys){
+ const hard={},tallies={};
+ for(const key of keys){
+  const v=Number(source?.hard?.[key]);
+  if(Number.isFinite(v)&&v>0)hard[key]=Math.min(8,v);
+  const t=source?.tallies?.[key];
+  if(t&&Number.isSafeInteger(t.attempts)&&t.attempts>=0&&Number.isSafeInteger(t.correct)&&t.correct>=0&&t.correct<=t.attempts)
+   tallies[key]={correct:t.correct,attempts:t.attempts};
+ }
+ return {hard,tallies};
+}
+function updateHistory({hard,tallies},key,ok){
+ const t=tallies[key]||(tallies[key]={correct:0,attempts:0});
+ t.attempts++;
+ if(ok){
+  t.correct++;
+  if(hard[key]>1)hard[key]--;else delete hard[key];
+ }else hard[key]=Math.min(8,(hard[key]||0)+2);
+}
+// The current and mastered indices refer to positions in the supplied list.
+function weightedIndex(items,hard,keyOf,mastered,current,eligible=()=>true){
+ let choices=items.map((d,i)=>({i,w:1+(hard[keyOf(d)]||0)}))
+  .filter(x=>eligible(items[x.i])&&!mastered.has(x.i));
+ if(!choices.length)return -1;
+ if(choices.length>1)choices=choices.filter(x=>x.i!==current);
+ let r=Math.random()*choices.reduce((s,x)=>s+x.w,0);
+ for(const x of choices){r-=x.w;if(r<0)return x.i;}
+ return choices[choices.length-1].i;
+}
+
+// Only vocabulary exercises opt in, e.g. VocabularyProgress.forSkill('recall').
+// Filtering a list by topic never changes the history of a word in that list.
+const VocabularyProgress=(()=>{
+ const skills=new Set(['reading','writing','recognition','recall','kanji-reading','listening']);
+ const cache=new Map();
+ function forSkill(skill){
+  if(!skills.has(skill))throw new RangeError('Unknown vocabulary skill');
+  if(cache.has(skill))return cache.get(skill);
+  const storageKey='kana-brush-vocabulary-v1:'+skill;
+  let saved;
+  try{saved=JSON.parse(localStorage.getItem(storageKey)||'{}');}
+  catch(e){saved={};}
+  let history=readProgress(saved,Vocabulary.query().map(word=>word.id));
+  function requireWord(id){
+   if(!Vocabulary.getById(id))throw new RangeError('Unknown vocabulary ID');
+  }
+  // If storage is unavailable, retain progress in memory for this visit.
+  function persist(){
+   try{localStorage.setItem(storageKey,JSON.stringify(history));return true;}
+   catch(e){return false;}
+  }
+  const tracker={
+   get(id){
+    requireWord(id);
+    const {correct=0,attempts=0}=history.tallies[id]||{};
+    return {correct,attempts,incorrect:attempts-correct,difficulty:history.hard[id]||0};
+   },
+   record(id,ok){
+    requireWord(id);
+    if(typeof ok!=='boolean')throw new TypeError('Expected a boolean result');
+    updateHistory(history,id,ok);
+    return persist();
+   },
+   choose(words,mastered=new Set(),current=null){
+    return weightedIndex(words,history.hard,word=>word.id,mastered,current);
+   },
+   snapshot(words){
+    const ids=words.map(word=>word.id);
+    return {ids,...readProgress(history,ids)};
+   },
+   restore(snapshot){
+    // Restore only the words in this sample, including previously unseen ones.
+    const before=readProgress(snapshot,snapshot.ids);
+    for(const id of snapshot.ids){
+     requireWord(id);
+     for(const field of ['hard','tallies']){
+      if(id in before[field])history[field][id]=before[field][id];
+      else delete history[field][id];
+     }
+    }
+    return persist();
+   },
+   reset(){
+    history={hard:{},tallies:{}};
+    return persist();
+   }
+  };
+  cache.set(skill,tracker);
+  return tracker;
+ }
+ return {forSkill};
+})();
+
+// Keep the original top-level writing keys, even for people upgrading mid-course.
+const progress={writing:readProgress(saved),reading:readProgress(saved.reading)};
+let mode=saved.mode==='writing'?'writing':'reading';
+$('practiceMode').value=$('progressMode').value=mode;
+// Both modes initially draw from the same word sample. Each keeps its own
+// position, mastered prompts and rollback point until the sets change.
+function newSession(name,exercises=sessionExercises()){
+ return {exercises,mastered:new Set(),correct:0,graded:0,current:null,baseline:readProgress(progress[name])};
+}
+function bothSessions(){
+ const exercises=sessionExercises();
+ return {writing:newSession('writing',exercises),reading:newSession('reading',exercises)};
+}
+let sessions=bothSessions();
+let session=sessions[mode];
+function currentExercise(){return session.exercises[session.current];}
+function updatePracticeFoot(){
+ $('storageNote').textContent=storageOK?'Shape only · no stroke order':'Progress stays in this visit';
+ $('practiceFoot').hidden=storageOK&&(mode==='reading'||locked||session.current===-1);
+}
+function save(){
+ try{localStorage.setItem(STORE,JSON.stringify({sets:[...selected],scripts:[...scripts],sheetScript,mode,...progress.writing,reading:progress.reading}));storageOK=true;}
+ catch(e){storageOK=false;}
+ updatePracticeFoot();
+}
+// Keep the existing Kana panels and their live controls mounted for the visit.
+// Sessions, progress and grading stay with Kana, outside the shared navigation.
+const kanaSubject={
+ id:'kana',label:'Kana',
+ panels:{reference:$('sheet'),practice:$('practice')},
+ modes:Array.from($('practiceMode').options,option=>option.text),
+ filters:{
+  scriptInputs:[...document.querySelectorAll('#setMenu input[name="script"]')],
+  setInputs:[...document.querySelectorAll('#setMenu input[name="set"]')]
+ },
+ controls:{modePickers:[$('practiceMode'),$('progressMode')],setMenu:$('setMenu'),reset:$('reset'),restart:$('restart')},
+ leave:leaveKana,show:showKana
+};
+const {scriptInputs,setInputs}=kanaSubject.filters;
+function included(d){return scripts.has(d.script)&&selected.has(d.group);}
+function updateSetMenu(menuScripts=scripts,menuSets=selected){
+ const {exercises}=session;
+ for(const input of scriptInputs){
+  input.checked=menuScripts.has(input.value);
+  input.disabled=input.checked&&menuScripts.size===1;
+ }
+ $('longLabel').textContent=menuScripts.has('hiragana')?'Long vowels (長音)':'Long vowels (ー)';
+ const smallTsu=menuScripts.size===2?'っ / ッ':menuScripts.has('hiragana')?'っ':'ッ';
+ $('sokuonLabel').textContent='Small tsu ('+smallTsu+')';
+ const counts=new Map();
+ for(const d of exercises)if(menuScripts.has(d.script))counts.set(d.group,(counts.get(d.group)||0)+1);
+ for(const id of menuSets)if(!counts.has(id))menuSets.delete(id);
+ if(!menuSets.size)menuSets.add('basic');
+ for(const input of setInputs){
+  const count=counts.get(input.value)||0;
+  input.checked=menuSets.has(input.value);
+  input.disabled=!count||(input.checked&&menuSets.size===1);
+  input.closest('label').querySelector('small').textContent=input.value==='sokuon'?count+(count===1?' word':' words'):count;
+ }
+ const label=scripts.size===2?'Both':scripts.has('katakana')?'Katakana':'Hiragana';
+ const summary=label+' ('+exercises.filter(included).length+')';
+ const details=GROUPS.filter(g=>selected.has(g.id)).map(g=>g.label).join(', ');
+ $('setName').textContent=summary;
+ $('setSummary').title=details;
+ $('setSummary').setAttribute('aria-label','Choose practice sets. '+summary+'. '+details);
+}
+updateSetMenu();
+let verdict=null,strokes=[],active=null,locked=false,resetTimer=0,armedUntil=0;
+const canvas=$('ink'),ctx=canvas.getContext('2d'),ref=$('reference');
+const guides=$('drawing').querySelector('.guides');
+// A single kana occupies 100 × 100 units, even when several share the pad.
+let board={width:100,height:100,top:0};
+function configureBoard(d){
+ const count=d.letters?.length||1;
+ const width=count*100,height=count===1?100:width/2;
+ board={width,height,top:(height-100)/2};
+ $('drawing').classList.toggle('word-pad',!!d.letters);
+ for(const svg of [guides,ref])svg.setAttribute('viewBox','0 0 '+width+' '+height);
+ guides.replaceChildren();
+ function line(x1,y1,x2,y2,divider=false){
+  const el=document.createElementNS(NS,'line');
+  for(const [name,v] of Object.entries({x1,y1,x2,y2}))el.setAttribute(name,v);
+  if(divider)el.classList.add('divider');
+  guides.append(el);
+ }
+ for(let x=0;x<width;x+=100){
+  if(x)line(x,0,x,height,true);
+  line(x+50,0,x+50,height);
+ }
+ line(0,height/2,width,height/2);
+}
+function showText(el,text,focus){
+ el.classList.toggle('word',!!focus);
+ if(!focus){el.textContent=text;return;}
+ const start=text.indexOf(focus);
+ const span=document.createElement('span');
+ span.className='word-focus';span.textContent=focus;
+ if(/[gp]/.test(focus))span.classList.add('descenders');
+ el.replaceChildren(text.slice(0,start),span,text.slice(start+focus.length));
+}
+function choose(){
+ const {exercises,mastered,current}=session;
+ return weightedIndex(exercises,progress[mode].hard,d=>d.key,mastered,current,included);
+}
+function updateScore(){
+ $('score').textContent=session.correct+' / '+session.graded;
+ $('score').setAttribute('aria-label',mode+' session. '+session.correct+' correct out of '+session.graded+' attempts');
+}
+function showSession(){
+ const reading=mode==='reading',complete=session.current===-1;
+ $('readingForm').hidden=!reading;$('writingExercise').hidden=reading;
+ $('complete').hidden=!complete;$('exercise').hidden=complete;
+ if(complete){
+  $('lastReading').hidden=!reading;
+  $('completeSummary').textContent=reading?'You’ve read every prompt in these sets correctly.':'You’ve passed both checks for every prompt in these sets.';
+ }
+ updateScore();updatePracticeFoot();
+ if(!complete)requestAnimationFrame(fitPractice);
+}
+function next(){
+ session.current=choose();
+ showSession();
+ if(session.current===-1)return;
+ const d=currentExercise();
+ if(mode==='reading'){promptReading(d);return;}
+ strokes=[];active=null;locked=false;verdict=null;
+ updatePracticeFoot();
+ configureBoard(d);
+ $('promptScript').textContent='Write in '+d.script;
+ $('promptScript').dataset.script=d.script;
+ showText($('romaji'),d.reading,d.double);
+ $('promptHint').textContent=d.hint||'';
+ $('promptHint').hidden=!d.hint;
+ canvas.setAttribute('aria-label','Drawing canvas. Write '+d.reading+' in '+d.script+'.');
+ $('drawing').classList.remove('locked');
+ ref.setAttribute('hidden','');ref.replaceChildren();
+ $('result').hidden=true;$('drawActions').hidden=false;
+ $('canvasHint').textContent=d.letters?'One kana per box':'Draw with your finger or mouse';
+ redraw();updateButtons();
+}
+function updateButtons(){const n=strokes.length;$('strokeCount').textContent=n+' stroke'+(n===1?'':'s');$('undo').disabled=locked||n===0;$('clear').disabled=locked||n===0;}
+function redraw(){if(!ctx)return;const w=canvas.width,h=canvas.height;if(!w||!h)return;ctx.clearRect(0,0,w,h);ctx.save();ctx.scale(w/board.width,h/board.height);ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim();ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=2.9;ctx.lineCap='round';ctx.lineJoin='round';for(const s of strokes){if(!s.length)continue;ctx.beginPath();if(s.length===1){ctx.arc(s[0][0],s[0][1],1.45,0,Math.PI*2);ctx.fill();continue;}ctx.moveTo(...s[0]);for(let i=1;i<s.length;i++)ctx.lineTo(...s[i]);ctx.stroke();}ctx.restore();}
+// Use the visible viewport so a soft keyboard can also trigger compact mode.
+function fitPractice(){
+ if($('practice').hidden||$('exercise').hidden)return;
+ const viewport=window.visualViewport;
+ // Don't interfere with the user's pinch-zoom or accessibility zoom.
+ if(viewport&&viewport.scale>1.01)return;
+ const height=Math.min(window.innerHeight,viewport?.height||window.innerHeight);
+ if(mode==='reading'){
+  $('readingForm').classList.toggle('compact',height<=650);
+  return;
+ }
+ const drawing=$('drawing'),shell=document.querySelector('main.shell');
+ const pageBottom=shell.getBoundingClientRect().bottom+window.scrollY;
+ const occupied=pageBottom-drawing.getBoundingClientRect().height;
+ // Maintain a usable writing area on extremely short/landscape viewports.
+ const available=Math.max(120,Math.floor(height-occupied-1));
+ const target=Math.min(360,available)+'px';
+ if(drawing.style.getPropertyValue('--canvas-size')!==target)
+  drawing.style.setProperty('--canvas-size',target);
+ resize();
+}
+window.addEventListener('resize',fitPractice);
+window.visualViewport?.addEventListener('resize',fitPractice);
+document.fonts?.ready.then(fitPractice);
+function resize(){const rect=canvas.getBoundingClientRect();if(!rect.width)return;const dpr=Math.min(window.devicePixelRatio||1,3);canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);redraw();}
+if('ResizeObserver'in window)new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize);const dark=matchMedia('(prefers-color-scheme:dark)');dark.addEventListener?.('change',redraw);
+function point(e){
+ const b=canvas.getBoundingClientRect();
+ const x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
+ return [Math.max(0,Math.min(1,x))*board.width,Math.max(0,Math.min(1,y))*board.height];
+}
+function addPoint(e){if(!active)return;const p=point(e),s=active.stroke;if(Math.hypot(p[0]-s[s.length-1][0],p[1]-s[s.length-1][1])>.13)s.push(p);}
+canvas.addEventListener('pointerdown',e=>{if(locked||active||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();const s=[point(e)];strokes.push(s);active={id:e.pointerId,stroke:s};try{canvas.setPointerCapture(e.pointerId);}catch{}redraw();updateButtons();});
+canvas.addEventListener('pointermove',e=>{if(locked||!active||e.pointerId!==active.id)return;e.preventDefault();const samples=e.getCoalescedEvents?.()||[];for(const p of samples.length?samples:[e])addPoint(p);redraw();});
+function end(e,include){if(!active||e.pointerId!==active.id)return;if(include)addPoint(e);active=null;redraw();updateButtons();}
+canvas.addEventListener('pointerup',e=>end(e,true));canvas.addEventListener('pointercancel',e=>end(e,false));canvas.addEventListener('lostpointercapture',e=>end(e,false));
+$('undo').onclick=()=>{if(!locked&&!active){strokes.pop();redraw();updateButtons();}};$('clear').onclick=()=>{if(!locked&&!active){strokes=[];redraw();updateButtons();}};
+// Shape comparison: resample, translate and uniformly scale the drawing, compare
+// each unordered stroke against reference strokes, and check competing kana.
+// Symmetric point distances and endpoint geometry ignore drawing direction.
+function bounds(ss){let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;for(const s of ss)for(const [x,y] of s){minX=Math.min(x,minX);minY=Math.min(y,minY);maxX=Math.max(x,maxX);maxY=Math.max(y,maxY);}return {cx:(minX+maxX)/2,cy:(minY+maxY)/2,size:Math.max(maxX-minX,maxY-minY),w:maxX-minX,h:maxY-minY};}
+function length(s){let d=0;for(let i=1;i<s.length;i++)d+=dist(s[i-1],s[i]);return d;}
+function dist(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1]);}
+function resample(s,n=32){if(s.length===1)return Array.from({length:n},()=>s[0]);const cum=[0];for(let i=1;i<s.length;i++)cum.push(cum[i-1]+dist(s[i-1],s[i]));let total=cum.at(-1);if(total<.0001)return Array.from({length:n},()=>s[0]);let j=1;return Array.from({length:n},(_,i)=>{let t=i*total/(n-1);while(j<cum.length-1&&cum[j]<t)j++;let f=(t-cum[j-1])/Math.max(.00001,cum[j]-cum[j-1]);return [s[j-1][0]+f*(s[j][0]-s[j-1][0]),s[j-1][1]+f*(s[j][1]-s[j-1][1])];});}
+function norm(ss){const b=bounds(ss);if(!Number.isFinite(b.size)||b.size<.01)throw Error('Not enough shape');return ss.map(s=>resample(s).map(([x,y])=>[(x-b.cx)/b.size,(y-b.cy)/b.size]));}
+// Sample each model once. Keep the measuring path in the document for mobile browsers.
+const models=new Map();
+const measureSVG=document.createElementNS(NS,'svg');
+measureSVG.setAttribute('aria-hidden','true');
+measureSVG.style.cssText='position:absolute;top:0;left:-9999px;width:1px;height:1px;visibility:hidden;pointer-events:none';
+const measurePath=document.createElementNS(NS,'path');
+measureSVG.append(measurePath);
+document.body.append(measureSVG);
+function modelsFor(d){
+ if(!models.has(d)){
+  const variants=d.paths.map(str=>{
+   const paths=str.split('|');
+   const raw=paths.map(path=>{
+    measurePath.setAttribute('d',path);
+    const len=measurePath.getTotalLength();
+    return Array.from({length:64},(_,i)=>{
+     const p=measurePath.getPointAtLength(len*i/63);
+     return [p.x,p.y];
+    });
+   });
+   return {paths,raw,normal:norm(raw)};
+  });
+  models.set(d,variants);
+ }
+ return models.get(d);
+}
+function directed(a,b){let sum=0;for(const p of a){let m=Infinity;for(const q of b)m=Math.min(m,dist(p,q));sum+=m;}return sum/a.length;}
+function strokeCost(a,b){let chamfer=(directed(a,b)+directed(b,a))/2;let same=(dist(a[0],b[0])+dist(a.at(-1),b.at(-1)))/2,rev=(dist(a[0],b.at(-1))+dist(a.at(-1),b[0]))/2;let end=Math.min(same,rev);let l=Math.abs(length(a)-length(b));return .70*chamfer+.22*end+.08*Math.min(l,.7);}
+function compare(a,b){if(a.length!==b.length)return Infinity;let mat=a.map(s=>b.map(t=>strokeCost(s,t))),best=Infinity;const ordered=mat.map(row=>row.map((_,j)=>j).sort((x,y)=>row[x]-row[y]));function visit(i,mask,sum,worst){if(.76*sum/a.length+.24*worst>=best)return;if(i===a.length){best=Math.min(best,.76*sum/a.length+.24*worst);return;}for(const j of ordered[i])if(!(mask&(1<<j)))visit(i+1,mask|(1<<j),sum+mat[i][j],Math.max(worst,mat[i][j]));}visit(0,0,0,0);return best;}
+// Assign each complete stroke to a box by its centre. This also works when
+// the user returns to an earlier kana to add a voicing mark.
+function wordBoxes(d,ink){
+ const boxes=d.letters.map(()=>[]);
+ for(const stroke of ink){
+  const col=Math.max(0,Math.min(boxes.length-1,Math.floor(bounds([stroke]).cx/100)));
+  boxes[col].push(stroke.map(([x,y])=>[x-100*col,y-board.top]));
+ }
+ return boxes;
+}
+function judge(){
+ const d=currentExercise();
+ if(!strokes.length)return {kind:'none',title:'Compare for yourself',tip:d.letters?'Check the whole word against the red example, then grade your answer.':'No drawing was recorded, so mark whether you remembered the shape.'};
+ if(!ctx)return {kind:'none',title:'Compare for yourself',tip:'The drawing canvas is unavailable, but you can still grade your answer.'};
+ try{
+  return d.letters?judgeWord(d,wordBoxes(d,strokes)):judgeKana(d,strokes);
+ }catch(e){return {kind:'none',title:'Compare for yourself',tip:'The shape checker is unavailable, but you can still grade your answer.'};}
+}
+function judgeWord(d,boxes){
+ const i=d.tsuIndex,tsu=d.letters[i].kana;
+ if(boxes.some(box=>!box.length))
+  return {kind:'no',title:'Write the whole word',tip:'Use one box per kana, with a small '+tsu+' in box '+(i+1)+'.'};
+ const small=bounds(boxes[i]),before=bounds(boxes[i-1]),after=bounds(boxes[i+1]);
+ if(small.size>.85*(before.size+after.size)/2||small.cy<(before.cy+after.cy)/2-5)
+  return {kind:'no',title:'Keep '+tsu+' small and low',tip:'Write '+tsu+' a little lower and smaller than '+d.kana[i-1]+' and '+d.kana[i+1]+'.'};
+ // Compare one kana at a time, prioritising feedback on small tsu.
+ const order=[i,...[...boxes.keys()].filter(n=>n!==i)];
+ for(const n of order){
+  const result=judgeKana(d.letters[n],boxes[n]);
+  if(result.kind!=='yes')return {...result,title:'Box '+(n+1)+' · '+result.title};
+ }
+ return {kind:'yes',title:'Looks right!',tip:'The small '+tsu+' marks the doubled '+d.double[0]+' in '+d.reading+'.'};
+}
+function judgeKana(d,strokes){
+ const counts=[...new Set(d.strokeCounts)];
+ if(!counts.includes(strokes.length)){
+  const unit=counts.length===1&&counts[0]===1?'stroke':'strokes';
+  return {kind:'no',title:'Check the stroke count',tip:d.kana+' usually has '+counts.join(' or ')+' '+unit+'. You drew '+strokes.length+'.'};
+ }
+ const {size,cy}=bounds(strokes);
+ if(size<8)return {kind:'none',title:'Compare for yourself',tip:'The drawing is too small for a reliable shape check.'};
+ if(d.small&&size>55)return {kind:'no',title:'Make the kana smaller',tip:d.tip};
+ if(d.hasSmallForm&&size<48&&cy>55)return {kind:'no',title:'Write the full-size kana',tip:'Use more of the square for '+d.kana+' and centre it between the guides.'};
+ const variants=modelsFor(d);
+ // Compare the two parts by position, regardless of stroke order.
+ if(d.group==='yoon'){
+  function heightRatio(ss){
+   const ordered=ss.slice().sort((a,b)=>bounds([a]).cx-bounds([b]).cx);
+   return bounds(ordered.slice(-d.tailStrokes)).h/Math.max(1e-6,bounds(ordered.slice(0,-d.tailStrokes)).h);
+  }
+  const limit=Math.max(...variants.map(v=>heightRatio(v.raw)))*1.38;
+  if(heightRatio(strokes)>limit)return {kind:'no',title:'Make the second kana smaller',tip:d.tip};
+ }
+ if(d.group==='long'&&d.script==='hiragana'){
+  const parts=strokes.slice().sort((a,b)=>bounds([a]).cx-bounds([b]).cx);
+  const left=bounds(parts.slice(0,-d.tailStrokes)),right=bounds(parts.slice(-d.tailStrokes));
+  if(Math.min(left.size,right.size)<.62*Math.max(left.size,right.size))
+   return {kind:'no',title:'Make both kana full size',tip:d.tip};
+ }
+ if(d.group==='long'&&d.script==='katakana'){
+  const parts=strokes.slice().sort((a,b)=>bounds([a]).cx-bounds([b]).cx);
+  const mark=bounds([parts.pop()]);
+  if(mark.h>mark.w*.24||mark.w<size*.24)return {kind:'no',title:'Keep the long mark level',tip:d.tip};
+  const left=bounds(parts);
+  if(Math.abs(mark.cy-left.cy)>size*.16||mark.cx-mark.w/2<left.cx+left.w/2-size*.04)
+   return {kind:'no',title:'Check the mark’s position',tip:d.tip};
+ }
+ const user=norm(strokes);
+ const cost=item=>Math.min(...modelsFor(item).map(v=>compare(user,v.normal)));
+ const score=cost(d);
+ let nearest=null,rival=Infinity;
+ for(const other of DATA){
+  if(other===d||other.script!==d.script||other.small!==d.small||!other.strokeCounts.includes(strokes.length))continue;
+  const value=cost(other);
+  if(value<rival){rival=value;nearest=other;}
+ }
+ if(rival<.145&&rival+.017<score)return {kind:'no',title:'Looks closer to '+nearest.kana,tip:d.tip};
+ if(score<=.105||(score<=.13&&score+.008<rival))return {kind:'yes',title:'Looks right!',tip:d.tip};
+ if(score<=.16&&Math.abs(rival-score)<.018)return {kind:'no',title:'Close — check the distinguishing shape',tip:d.tip};
+ return {kind:'no',title:'Shape needs another try',tip:d.tip};
+}
+function overlay(){
+ const d=currentExercise();
+ if(d.letters){
+  const boxes=wordBoxes(d,strokes);
+  const groups=d.letters.map((letter,i)=>{
+   const g=document.createElementNS(NS,'g');
+   g.setAttribute('transform','translate('+100*i+' '+board.top+')');
+   g.append(kanaOverlay(letter,boxes[i],false));
+   return g;
+  });
+  ref.replaceChildren(...groups);
+ }else ref.replaceChildren(kanaOverlay(d,strokes,true));
+ ref.removeAttribute('hidden');
+}
+function kanaOverlay(d,strokes,align){
+ let paths=d.paths[0].split('|'),raw=null;
+ try{
+  const variants=modelsFor(d);
+  let v=variants[0];
+  if(strokes.length&&variants.length>1){
+   const a=norm(strokes);
+   for(const alt of variants)if(compare(a,alt.normal)<compare(a,v.normal))v=alt;
+  }
+  paths=v.paths;raw=v.raw;
+ }catch{}
+ const g=document.createElementNS(NS,'g');
+ if(align&&raw&&strokes.length&&!d.small){
+  const a=bounds(strokes),b=bounds(raw);
+  if(a.size>=24){
+   const scale=Math.min(1.18,Math.max(.55,a.size/b.size));
+   const cx=Math.max(b.w*scale/2+3,Math.min(97-b.w*scale/2,a.cx));
+   const cy=Math.max(b.h*scale/2+3,Math.min(97-b.h*scale/2,a.cy));
+   g.setAttribute('transform','translate('+cx+' '+cy+') scale('+scale+') translate('+(-b.cx)+' '+(-b.cy)+')');
+  }
+ }
+ for(const path of paths){
+  const p=document.createElementNS(NS,'path');p.setAttribute('d',path);g.append(p);
+ }
+ return g;
+}
+$('check').onclick=()=>{
+ if(mode!=='writing'||locked||session.current===-1)return;
+ active=null;locked=true;$('drawing').classList.add('locked');updateButtons();
+ const d=currentExercise(),j=judge();
+ verdict=j.kind;overlay();
+ showText($('answerKana'),d.kana,d.letters&&d.kana[d.tsuIndex]);
+ $('resultTitle').textContent=j.title;
+ $('resultTip').textContent=j.tip;
+ $('got').className=j.kind==='yes'?'suggest-yes':'';
+ $('missed').className=j.kind==='no'?'suggest-no':'';
+ $('gradeNote').textContent=j.kind==='none'?'No automatic suggestion · your judgement is final.':'Highlighted answer is a suggestion · your judgement is final.';
+ $('drawActions').hidden=true;
+ $('canvasHint').textContent=d.letters?'Red = reference word':'Red = reference shape';
+ $('result').hidden=false;$('practiceFoot').hidden=true;
+ requestAnimationFrame(fitPractice);
+};
+// A prompt is retired by index, while its history uses the Reference key.
+// In particular, each small-tsu word is asked separately and shares one tally.
+function recordResult(ok,passed){
+ const key=currentExercise().key;
+ updateHistory(progress[mode],key,ok);
+ session.graded++;
+ if(ok){
+  session.correct++;
+  if(passed)session.mastered.add(session.current);
+ }
+ refreshTallies(key);save();
+}
+function grade(ok){
+ if(mode!=='writing'||!locked||session.current===-1)return;
+ recordResult(ok,verdict==='yes');next();
+}
+$('got').onclick=()=>grade(true);$('missed').onclick=()=>grade(false);
+
+// Reading uses the same kana and spelling as the reference chart. Accept
+// common Hepburn readings for the chart's disambiguated keyboard spellings.
+const readingInput=$('readingInput'),readingSubmit=$('readingSubmit'),feedback=$('readingFeedback');
+const readingAlternates={n:'nn',di:'ji',du:'zu',wo:'o'};
+function readingAnswers(d){
+ const answers=[d.reading];
+ if(d.group==='long'&&d.script==='katakana'){
+  answers.push(byKana.get(d.kana[0]).reading.repeat(2));
+ }else if(d.letters&&d.reading.endsWith('ou')){
+  answers.push(d.reading.slice(0,-2)+'ō');
+ }else if(readingAlternates[d.reading]){
+  answers.push(readingAlternates[d.reading]);
+ }
+ return answers;
+}
+function promptReading(d){
+ $('readingScript').textContent=d.letters?'Read the whole word':'Read '+d.script;
+ $('readingKana').textContent=d.kana;
+ $('readingKana').classList.toggle('word',!!d.letters);
+ readingInput.readOnly=false;readingInput.value='';
+ readingInput.removeAttribute('aria-invalid');
+ readingInput.placeholder='Type romaji';
+ readingSubmit.textContent='Check';
+ $('readingSkip').hidden=false;
+ feedback.replaceChildren();feedback.classList.remove('missed');
+ const hint=$('readingHint');
+ hint.hidden=d.group!=='long';
+ hint.textContent=hint.hidden?'':d.script==='katakana'?'Type the vowel twice or use a macron.':'Type both vowels as written.';
+}
+// Align short romaji strings so a missing or extra letter doesn't mark
+// everything that follows. A swap of neighbouring letters is one edit.
+function alignReading(answer,expected){
+ const a=[...answer],b=[...expected],m=a.length,n=b.length;
+ const costs=Array.from({length:m+1},()=>Array(n+1));
+ const swapped=(i,j)=>i+1<m&&j+1<n&&a[i]===b[j+1]&&a[i+1]===b[j];
+ for(let i=m;i>=0;i--){
+  for(let j=n;j>=0;j--){
+   if(i===m)costs[i][j]=n-j;
+   else if(j===n)costs[i][j]=m-i;
+   else if(a[i]===b[j])costs[i][j]=costs[i+1][j+1];
+   else costs[i][j]=1+Math.min(costs[i+1][j],costs[i][j+1],costs[i+1][j+1],
+    swapped(i,j)?costs[i+2][j+2]:Infinity);
+  }
+ }
+ const wrong=new Set(),needed=new Set();
+ let i=0,j=0;
+ while(i<m||j<n){
+  const cost=costs[i][j];
+  if(a[i]===b[j]){i++;j++;}
+  else if(swapped(i,j)&&cost===1+costs[i+2][j+2]){
+   wrong.add(i).add(i+1);needed.add(j).add(j+1);i+=2;j+=2;
+  }else if(i<m&&j<n&&cost===1+costs[i+1][j+1]){
+   wrong.add(i++);needed.add(j++);
+  }else if(i<m&&cost===1+costs[i+1][j])wrong.add(i++);
+  else needed.add(j++);
+ }
+ return {cost:costs[0][0],a,b,wrong,needed};
+}
+function markReading(el,letters,marks,tag){
+ el.className='read-diff';
+ for(let i=0;i<letters.length;){
+  const start=i,marked=marks.has(i++);
+  while(i<letters.length&&marks.has(i)===marked)i++;
+  const text=letters.slice(start,i).join('');
+  if(!marked){el.append(text);continue;}
+  const part=document.createElement(tag);
+  part.textContent=text;
+  el.append(part);
+ }
+}
+function showReadingFeedback(d,ok,skipped,target=feedback,answer=''){
+ const kana=document.createElement('span');
+ kana.lang='ja';kana.textContent=d.kana;
+ const spelling=document.createElement('strong');
+ const answers=readingAnswers(d);
+ target.classList.toggle('missed',!ok);
+ if(d.letters&&!ok&&!skipped){
+  const diff=answers.map(s=>alignReading(answer,s)).sort((x,y)=>x.cost-y.cost)[0];
+  const typed=document.createElement('span');
+  markReading(typed,diff.a,diff.wrong,'del');
+  markReading(spelling,diff.b,diff.needed,'ins');
+  target.replaceChildren('Not quite · ',typed,' → ',spelling);
+ }else{
+  showText(spelling,d.reading,d.double);
+  target.replaceChildren(ok?'✓ Correct · ':skipped?'Answer · ':'Not quite · ',kana,' → ',spelling);
+ }
+ const alternate=answers[1];
+ if(d.meaning){
+  const meaning=document.createElement('small');
+  meaning.textContent=d.meaning;target.append(meaning);
+ }else if(d.reading!=='n'&&alternate){
+  target.append(' or '+alternate);
+ }
+}
+function checkReading(skipped=false){
+ if(mode!=='reading'||session.current===-1||readingInput.readOnly)return;
+ const d=currentExercise(),answer=readingInput.value.trim().toLowerCase().normalize('NFC');
+ if(!skipped&&!answer){
+  feedback.classList.remove('missed');
+  feedback.textContent='Type your answer first.';
+  readingInput.focus({preventScroll:true});
+  return;
+ }
+ const ok=!skipped&&readingAnswers(d).includes(answer);
+ recordResult(ok,ok);
+ if(ok){
+  // Keep the keyboard ready for the next response, with the result in view.
+  next();
+  if(session.current===-1){showReadingFeedback(d,true,false,$('lastReading'));return;}
+  readingInput.focus({preventScroll:true});
+ }else{
+  // Leave the correction visible until Next, without counting a second attempt.
+  updateScore();
+  readingInput.readOnly=true;
+  if(skipped){readingInput.value='';readingInput.placeholder='Skipped';}
+  else readingInput.setAttribute('aria-invalid','true');
+  $('readingSkip').hidden=true;
+  readingSubmit.textContent='Next';
+  readingSubmit.focus({preventScroll:true});
+ }
+ showReadingFeedback(d,ok,skipped,feedback,answer);
+}
+// Handle the action directly rather than relying on native form submission,
+// which may be suppressed in embedded HTML previews.
+function submitReading(){
+ if(mode!=='reading'||session.current===-1||$('practice').hidden)return;
+ if(readingInput.readOnly){
+  next();
+  if(session.current!==-1)readingInput.focus({preventScroll:true});
+ }else checkReading();
+}
+readingSubmit.addEventListener('click',submitReading);
+$('readingForm').addEventListener('keydown',e=>{
+ if(e.key!=='Enter')return;
+ if(e.repeat){e.preventDefault();return;}
+ // Let an IME finish composing text before using Enter to check the answer.
+ if(e.isComposing||e.keyCode===229)return;
+ if(e.target===readingInput){
+  e.preventDefault();
+  submitReading();
+ }
+});
+// Keep the form handler as a fallback for mobile keyboards.
+$('readingForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ submitReading();
+});
+$('readingSkip').onclick=()=>checkReading(true);
+function activateMode(){
+ highlightReferenceCell(null);
+ session=sessions[mode];
+ if(session.current===null)next();else showSession();
+}
+function focusReadingIfReady(){
+ if($('practice').hidden||mode!=='reading'||!currentExercise()||readingInput.readOnly||readingInput.disabled)return;
+ readingInput.focus({preventScroll:true});
+}
+function switchMode(name){
+ mode=name;
+ $('practiceMode').value=$('progressMode').value=mode;
+ disarm();active=null;
+ activateMode();renderSheet();refreshTallies();save();
+ focusReadingIfReady();
+}
+for(const picker of kanaSubject.controls.modePickers)picker.onchange=()=>switchMode(picker.value);
+// Keep menu edits separate from the active session until Done is pressed.
+const {setMenu}=kanaSubject.controls;
+let draftScripts=null,draftSets=null;
+function openSetMenu(){
+ draftScripts=new Set(scripts);draftSets=new Set(selected);
+ updateSetMenu(draftScripts,draftSets);
+ setMenu.open=true;
+ setMenu.querySelector('.set-options').scrollTop=0;
+}
+function closeSetMenu(){
+ setMenu.open=false;
+ draftScripts=draftSets=null;
+ updateSetMenu();
+}
+$('setSummary').addEventListener('click',e=>{
+ e.preventDefault();
+ if(setMenu.open)closeSetMenu();else openSetMenu();
+});
+for(const input of [...scriptInputs,...setInputs])input.addEventListener('change',()=>{
+ if(!setMenu.open||!draftScripts)return;
+ const selection=input.name==='script'?draftScripts:draftSets;
+ if(input.checked)selection.add(input.value);
+ else if(selection.size>1)selection.delete(input.value);
+ updateSetMenu(draftScripts,draftSets);
+});
+function sameSelection(a,b){return a.size===b.size&&[...a].every(id=>b.has(id));}
+$('setsDone').onclick=()=>{
+ if(!draftScripts)return;
+ const changed=!sameSelection(scripts,draftScripts)||!sameSelection(selected,draftSets);
+ if(changed){
+  scripts.clear();for(const id of draftScripts)scripts.add(id);
+  selected.clear();for(const id of draftSets)selected.add(id);
+ }
+ closeSetMenu();$('setSummary').focus();
+ // Only a net selection change commits the previous session and starts a new one.
+ if(changed){
+  sessions=bothSessions();
+  disarm();activateMode();save();
+  $('announcement').textContent='New practice session started.';
+ }
+};
+// The transparent backdrop intercepts the dismissal tap before it can draw,
+// grade, clear or otherwise interact with the exercise behind the menu.
+function bindMenuDismissal(menu,summary,close){
+ document.addEventListener('click',e=>{
+  if(menu.open&&(!menu.contains(e.target)||e.target.closest('.set-backdrop'))){
+   // An explicit navigation action (including keyboard activation) should
+   // continue after discarding the draft. A backdrop tap only dismisses.
+   if(e.target.closest('#subjectMenu,#subjectToggle,[role="tab"]')){close();return;}
+   e.preventDefault();e.stopPropagation();
+   close();summary.focus({preventScroll:true});
+  }
+ },true);
+ document.addEventListener('keydown',e=>{
+  if(menu.open&&e.key==='Escape'){
+   e.preventDefault();e.stopPropagation();
+   close();summary.focus({preventScroll:true});
+  }
+ },true);
+}
+bindMenuDismissal(setMenu,$('setSummary'),closeSetMenu);
+let toastTimer=0;
+function showToast(message){
+ $('announcement').textContent=message;
+ const toast=$('toast');
+ clearTimeout(toastTimer);
+ toast.textContent=message;
+ toast.hidden=false;
+ toastTimer=setTimeout(()=>{toast.hidden=true;toastTimer=0;},4000);
+}
+let armedAction=null;
+function resetLabel(){return mode==='writing'?'Reset writing':'Reset reading';}
+function disarm(){
+ armedUntil=0;armedAction=null;clearTimeout(resetTimer);
+ for(const [id,label] of [['reset',resetLabel()],['restart','Restart session']]){$(id).textContent=label;$(id).classList.remove('armed');}
+}
+function startSession(){
+ sessions[mode]=newSession(mode);
+ activateMode();
+ refreshTallies();disarm();save();
+}
+function resetProgress(){
+ progress[mode]=readProgress();
+ startSession();
+ showToast((mode==='reading'?'Reading':'Writing')+' progress reset for both scripts.');
+}
+function restartSession(){
+ progress[mode]=session.baseline;
+ startSession();
+ showToast('Session restarted. This session’s results have been undone.');
+}
+function confirmAction(id){
+ if(armedAction===id&&Date.now()<armedUntil){
+  if(id==='restart')restartSession();
+  else if(id==='reset')resetProgress();
+  return;
+ }
+ disarm();armedAction=id;armedUntil=Date.now()+3000;
+ $(id).textContent=id==='reset'?'Tap again to reset':'Tap again to restart';$(id).classList.add('armed');
+ resetTimer=setTimeout(disarm,3000);
+}
+kanaSubject.controls.reset.onclick=()=>confirmAction('reset');
+kanaSubject.controls.restart.onclick=()=>confirmAction('restart');
+function leaveKana(){
+ if(setMenu.open)closeSetMenu();
+ disarm();
+ if(active){active=null;updateButtons();}
+}
+function showKana(activity,previous){
+ if(activity==='practice'){
+  // Keep focus in the activation gesture so mobile keyboards can open.
+  highlightReferenceCell(null);
+  focusReadingIfReady();
+  requestAnimationFrame(fitPractice);
+  return;
+ }
+ // A subject switch restores the sheet in place. Only follow a prompt
+ // when switching directly from Kana Practice to Kana Reference.
+ if(!previous)return;
+ const item=previous==='practice'?currentExercise():null;
+ if(previous==='practice'){
+  const script=item?.script??(scripts.size===1?[...scripts][0]:sheetScript);
+  if(sheetScript!==script){
+   sheetScript=script;
+   renderSheet();
+   save();
+  }
+ }
+ // The Reference key also maps whole-word prompts to their っ or ッ cell.
+ const cell=item&&tallyCells.get(item.key)?.closest('.kana-cell');
+ highlightReferenceCell(cell);
+ if(cell){
+  // Centre the row in the space below both sticky controls.
+  const top=header.getBoundingClientRect().height+sheetSwitch.getBoundingClientRect().height;
+  const rect=cell.getBoundingClientRect();
+  window.scrollTo(0,window.scrollY+rect.top+rect.height/2-(window.innerHeight+top)/2);
+ }
+}
+const header=document.querySelector('.top'),sheet=$('sheet'),grid=$('sheetGrid');
+const sheetSwitch=sheet.querySelector('.sheet-switch');
+const sheetRadios=[...document.querySelectorAll('input[name="referenceScript"]')];
+// The sticky header includes the safe area, branding and both tabs.
+function positionSheetOptions(){
+ document.documentElement.style.setProperty('--header-height',header.getBoundingClientRect().height+'px');
+}
+positionSheetOptions();
+if('ResizeObserver'in window)new ResizeObserver(positionSheetOptions).observe(header,{box:'border-box'});
+else window.addEventListener('resize',positionSheetOptions);
+
+function sheetPair(parent,makeVariant){
+ parent.classList.add('sheet-pair');
+ for(const script of SCRIPTS){
+  const el=makeVariant(script);
+  el.dataset.script=script;
+  parent.append(el);
+ }
+}
+function sheetText(el,hiragana,katakana){
+ if(hiragana===katakana){el.textContent=hiragana;return;}
+ sheetPair(el,script=>{
+  const span=document.createElement('span');
+  span.textContent=script==='katakana'?katakana:hiragana;
+  return span;
+ });
+}
+function groupDescription(group,script){
+ const kata=script==='katakana';
+ if(group.id==='dakuon')
+  return kata?'Two short marks (゛) indicate voicing. Use di and du for ヂ and ヅ, and ji and zu for ジ and ズ.':'Two short marks (゛) indicate voicing. Use di and du for ぢ and づ, and ji and zu for じ and ず.';
+ if(group.id==='yoon')return 'An i-row kana followed by small '+(kata?'ャ, ュ or ョ.':'ゃ, ゅ or ょ.');
+ if(group.id==='sokuon'){
+  const example=kata?'In カップ (kappu, cup), ッ marks the doubled p.':'In がっこう (gakkou, school), っ marks the doubled k.';
+  return example+' Each session picks '+tsuWordsPerScript+' of '+smallTsuWords(script).length+' words. All attempts count towards this score.';
+ }
+ if(group.id==='long')
+  return kata?'The mark ー adds one beat to the vowel before it, as in コーヒー (kōhī, coffee).':'A second full-size kana adds one beat to the vowel, as in おかあさん (mother).';
+ return group.description;
+}
+let highlightedCell=null;
+function highlightReferenceCell(cell){
+ highlightedCell?.removeAttribute('aria-current');
+ highlightedCell=cell;
+ highlightedCell?.setAttribute('aria-current','true');
+}
+const tallyCells=new Map();
+function sheetCell(d,single){
+ const cell=document.createElement('div');
+ cell.className='kana-cell';
+ if(single)cell.classList.add('single');
+ if(d.group==='long')cell.classList.add('pair');
+ const c=document.createElement('span');
+ c.className='char';c.lang='ja';c.textContent=d.kana;
+ const r=document.createElement('span');r.className='reading';r.textContent=d.reading;
+ const tally=document.createElement('span');tally.className='tally';tally.dataset.key=d.key;
+ tallyCells.set(d.key,tally);
+ cell.append(c,r,tally);
+ return cell;
+}
+function buildSheet(){
+ for(const group of GROUPS){
+  const cards=DATA.filter(d=>d.group===group.id);
+  const rows=Object.fromEntries(SCRIPTS.map(script=>[script,cards.filter(d=>d.script===script)]));
+  const section=document.createElement('section');
+  section.className='sheet-group';
+  const heading=document.createElement('h2');
+  function title(script){
+   const count=rows[script].length;
+   return (group.id==='basic'?'Basic '+script:group.title)+(count>1?' ('+count+')':'');
+  }
+  sheetText(heading,title('hiragana'),title('katakana'));
+  const desc=document.createElement('p');
+  sheetText(desc,groupDescription(group,'hiragana'),groupDescription(group,'katakana'));
+  const cells=document.createElement('div');
+  cells.className='sheet-grid'+(group.id==='yoon'?' yoon':'');
+  section.append(heading,desc,cells);grid.append(section);
+  const single=rows.hiragana.length===1;
+  const headers=group.id==='long'?Object.values(longSounds):group.id==='yoon'?['ya','yu','yo']:single?[]:['a','i','u','e','o'];
+  for(const v of headers){
+   const h=document.createElement('div');h.className='col-head';h.textContent=v;cells.append(h);
+  }
+  // Both tables follow the same order. Keep the gaps in the y and w rows.
+  rows.hiragana.forEach((d,i)=>{
+   if(group.id==='basic'&&['yu','yo','wo'].includes(d.reading)){
+    const gap=document.createElement('div');
+    if(d.reading==='wo')gap.style.gridColumn='span 3';
+    gap.setAttribute('aria-hidden','true');cells.append(gap);
+   }
+   if(group.id==='long'&&!rows.katakana[i]){
+    $('extraVowels').append(sheetCell(d,false));
+    return;
+   }
+   const slot=document.createElement('div');
+   if(single)slot.className='single';
+   sheetPair(slot,script=>sheetCell(rows[script][i],single));
+   cells.append(slot);
+  });
+ }
+ refreshTallies();
+}
+function renderSheet(){
+ sheet.dataset.script=sheetScript;
+ for(const input of sheetRadios)input.checked=input.value===sheetScript;
+ $('sheetStats').textContent=DATA.filter(d=>d.script===sheetScript).length+' items · Correct / Attempts';
+ $('reset').title='Reset '+mode+' progress for both scripts';
+}
+function refreshTallies(changedKey){
+ const {tallies}=progress[mode];
+ for(const key of changedKey?[changedKey]:tallyCells.keys()){
+  const el=tallyCells.get(key);
+  const t=tallies[key]||{correct:0,attempts:0};
+  el.textContent=t.correct+' / '+t.attempts;
+  el.setAttribute('aria-label',mode+': '+t.correct+' correct out of '+t.attempts+' attempts');
+ }
+}
+for(const input of sheetRadios)input.addEventListener('change',()=>{
+ if(input.checked){
+  disarm();sheetScript=input.value;renderSheet();save();
+ }
+});
+
+// A subject can supply existing panels or build them once, on first use.
+// Navigation remembers only the tab and scroll offset per subject.
+function startNavigation(subjects){
+ const preference='kana-brush-subject-v1';
+ const tabs={reference:$('sheetTab'),practice:$('practiceTab')};
+ const places=new Map();
+ for(const subject of subjects){
+  places.set(subject.id,{subject,activity:'reference',scroll:0});
+  for(const panel of Object.values(subject.panels||{}))panel.hidden=true;
+ }
+ let current;
+ const updateMenu=places.size>1?setupSubjectMenu(subjects,selectSubject):null;
+
+ function display(previous){
+  const {subject,activity,scroll}=current;
+  if(!subject.panels)subject.mount();
+  for(const [name,button] of Object.entries(tabs)){
+   const panel=subject.panels[name],selected=name===activity;
+   panel.hidden=!selected;
+   panel.setAttribute('aria-labelledby',button.id);
+   button.setAttribute('aria-controls',panel.id);
+   button.setAttribute('aria-selected',String(selected));
+   button.tabIndex=selected?0:-1;
+  }
+  window.scrollTo(0,previous?0:scroll);
+  subject.show(activity,previous);
+ }
+ function selectSubject(id){
+  const next=places.get(id);
+  if(!next||current===next)return;
+  if(current){
+   current.scroll=window.scrollY;
+   current.subject.leave();
+   current.subject.panels[current.activity].hidden=true;
+   $('toast').hidden=true;
+   try{localStorage.setItem(preference,id);}catch{/* Switching still works in memory. */}
+  }
+  current=next;
+  updateMenu?.(current.subject);
+  display(null);
+ }
+ for(const [name,button] of Object.entries(tabs)){
+  button.onclick=()=>{
+   const previous=current.activity;
+   current.subject.leave();
+   current.activity=name;
+   display(previous);
+  };
+  button.addEventListener('keydown',e=>{
+   if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+   e.preventDefault();
+   const toReference=e.key==='Home'||(e.key!=='End'&&name==='practice');
+   const target=toReference?tabs.reference:tabs.practice;
+   target.focus({preventScroll:true});
+   target.click();
+  });
+ }
+ let initial;
+ if(updateMenu){
+  try{initial=localStorage.getItem(preference);}catch{/* Use Kana. */}
+ }
+ selectSubject(places.has(initial)?initial:'kana');
+}
+
+function setupSubjectMenu(subjects,selectSubject){
+ const menu=$('subjectMenu'),drawer=$('subjectDrawer'),toggle=$('subjectToggle');
+ const close=$('subjectClose'),label=$('subjectLabel');
+ const wide=matchMedia('(min-width: 900px)');
+ let collapsed=false;
+ document.body.classList.add('has-subjects');
+ toggle.hidden=label.hidden=false;
+ const choices=subjects.map(subject=>{
+  const button=document.createElement('button'),detail=document.createElement('small');
+  button.type='button';button.className='subject-choice';
+  button.dataset.subject=subject.id;
+  detail.textContent=subject.modes.join(' · ');
+  button.append(subject.label,detail);
+  button.onclick=()=>{
+   if(drawer.open)dismiss();
+   selectSubject(subject.id);
+  };
+  menu.append(button);
+  return button;
+ });
+ function expanded(open){
+  toggle.setAttribute('aria-expanded',String(open));
+  toggle.setAttribute('aria-label',open?'Close subjects':'Open subjects');
+ }
+ function layout(){
+  const docked=wide.matches&&!collapsed;
+  if(drawer.open)drawer.close();
+  if(!docked&&menu.contains(document.activeElement))toggle.focus({preventScroll:true});
+  document.body.classList.toggle('sidebar-open',docked);
+  if(wide.matches){
+   if(menu.parentNode===drawer)drawer.after(menu);
+   toggle.setAttribute('aria-controls',menu.id);
+   toggle.removeAttribute('aria-haspopup');
+  }else{
+   drawer.append(menu);
+   toggle.setAttribute('aria-controls',drawer.id);
+   toggle.setAttribute('aria-haspopup','dialog');
+  }
+  menu.hidden=wide.matches&&collapsed;
+  expanded(docked);
+ }
+ function dismiss(){
+  if(wide.matches){collapsed=true;layout();}
+  else{drawer.close();expanded(false);}
+  toggle.focus({preventScroll:true});
+ }
+ toggle.onclick=()=>{
+  if(wide.matches){
+   collapsed=!collapsed;
+   layout();
+   if(collapsed)return;
+  }else{
+   drawer.showModal();
+   expanded(true);
+  }
+  menu.querySelector('[aria-current]').focus({preventScroll:true});
+ };
+ close.onclick=dismiss;
+ drawer.addEventListener('cancel',e=>{e.preventDefault();dismiss();});
+ drawer.addEventListener('click',e=>{if(e.target===drawer)dismiss();});
+ // Native modal behaviour makes the app inert. Wrap Tab at both ends.
+ drawer.addEventListener('keydown',e=>{
+  if(e.key!=='Tab')return;
+  const last=choices.at(-1);
+  if(e.target===(e.shiftKey?close:last)){
+   e.preventDefault();
+   (e.shiftKey?last:close).focus();
+  }
+ });
+ let start;
+ drawer.addEventListener('touchstart',e=>{
+  start=e.touches.length===1?e.touches[0]:null;
+ },{passive:true});
+ drawer.addEventListener('touchend',e=>{
+  if(!start)return;
+  const end=e.changedTouches[0],dx=start.clientX-end.clientX,dy=start.clientY-end.clientY;
+  start=null;
+  if(dx>50&&dx>Math.abs(dy)*1.5){e.preventDefault();dismiss();}
+ },{passive:false});
+ wide.addEventListener('change',layout);
+ layout();
+ return subject=>{
+  label.textContent=subject.label;
+  for(const button of choices){
+   if(button.dataset.subject===subject.id)button.setAttribute('aria-current','true');
+   else button.removeAttribute('aria-current');
+  }
+ };
+}
+
+// Vocabulary learning state is independent of the two views. Word IDs identify
+// history. Positions in a fixed sample identify prompts passed in this session.
+const vocabularyLengths=['10','25','50','all'];
+const scriptName={both:'Both',hiragana:'Hiragana',katakana:'Katakana'};
+function wordScript(word){return /^[ぁ-ゖ]/.test(word.kana)?'hiragana':'katakana';}
+function vocabularyPool(script){
+ return Vocabulary.query({script:script==='both'?undefined:script});
+}
+function availableLength(preferred,count){
+ return Number(preferred)>count?'all':preferred;
+}
+function normalAnswer(text){return text.normalize('NFKC').trim().toLowerCase();}
+function recallAnswers(word){
+ const answers=[word.kana,word.romaji];
+ if(word.romaji.endsWith('ou'))answers.push(word.romaji.slice(0,-2)+'ō');
+ if(word.id==='nippon-japan')answers.push('にほん','nihon');
+ return answers;
+}
+// Avoid presenting near-synonyms as competing meanings in the starter list.
+const overlappingMeanings=[
+ ['A lot','Plenty'],['Bright red','Red'],['Pitch black','Black'],
+ ['One step','Step'],['Cup','Drinking glass']
+];
+function recognitionChoices(word){
+ const covered=new Set([word.meaning]);
+ for(const group of overlappingMeanings)if(group.includes(word.meaning))for(const meaning of group)covered.add(meaning);
+ // Prefer the same word class and script. A small practice set can still
+ // draw distractors from the full dictionary without changing its scores.
+ const pools=[[],[],[],[]];
+ for(const other of Vocabulary.query()){
+  if(other.kana===word.kana||covered.has(other.meaning))continue;
+  const priority=(other.type===word.type?0:2)+(wordScript(other)===wordScript(word)?0:1);
+  pools[priority].push(other.meaning);
+ }
+ const options=[word.meaning];
+ for(const pool of pools){
+  const unique=[...new Set(pool)].filter(value=>!covered.has(value));
+  for(const value of sampleWords(unique,4-options.length)){
+   options.push(value);covered.add(value);
+  }
+  if(options.length===4)break;
+ }
+ return sampleWords(options,options.length);
+}
+function createVocabularyStudy(){
+ const settingsKey='kana-brush-vocabulary-settings-v1';
+ let saved={},canSave=true;
+ try{saved=JSON.parse(localStorage.getItem(settingsKey)||'{}')||{};}
+ catch{canSave=false;}
+ const validScript=value=>SCRIPTS.includes(value)?value:'both';
+ const prefs={
+  skill:saved.skill==='recall'?'recall':'recognition',
+  script:validScript(saved.script),reference:validScript(saved.reference),
+  length:vocabularyLengths.includes(saved.length)?saved.length:'10'
+ };
+ let sessions={};
+ function saveSettings(){
+  try{localStorage.setItem(settingsKey,JSON.stringify(prefs));}
+  catch{canSave=false;}
+ }
+ function tracker(){return VocabularyProgress.forSkill(prefs.skill);}
+ function advance(s){
+  s.current=tracker().choose(s.words,s.mastered,s.current);
+  s.draft='';s.result=null;s.notice='';
+  s.choices=s.current!==-1&&prefs.skill==='recognition'?recognitionChoices(s.words[s.current]):[];
+ }
+ function start(){
+  const pool=vocabularyPool(prefs.script);
+  const length=availableLength(prefs.length,pool.length);
+  const words=[];
+  if(length==='all'||Number(length)===pool.length)words.push(...pool);
+  else{
+   // Sample harder words more often even in a short session.
+   const drawn=new Set();
+   while(words.length<Number(length)){
+    const i=tracker().choose(pool,drawn);
+    if(i===-1)break;
+    drawn.add(i);words.push(pool[i]);
+   }
+  }
+  const s={words,mastered:new Set(),attempts:0,current:null,baseline:tracker().snapshot(words)};
+  sessions[prefs.skill]=s;
+  advance(s);
+  return s;
+ }
+ function answer(value,skipped=false){
+  const s=sessions[prefs.skill];
+  if(!s||s.result||s.current===-1)return false;
+  const word=s.words[s.current];
+  let correct=false;
+  if(!skipped&&prefs.skill==='recall'){
+   const typed=normalAnswer(value);
+   s.draft=value;
+   if(!typed){s.notice='Type your answer first.';return false;}
+   correct=recallAnswers(word).includes(typed);
+   if(!correct){
+    // A valid translation in another script (e.g. チケット for きっぷ)
+    // needs a clearer cue, not a penalty against the requested word.
+    const other=Vocabulary.query({where:w=>w.meaning===word.meaning&&recallAnswers(w).includes(typed)});
+    if(other.some(w=>wordScript(w)===wordScript(word)))correct=true;
+    else if(other.length){
+     s.notice='That also means “'+word.meaning+'”. Try the '+wordScript(word)+' word.';
+     return false;
+    }
+   }
+  }else if(!skipped){
+   if(!s.choices.includes(value))return false;
+   correct=value===word.meaning;
+  }
+  s.result={word,correct,skipped,value};
+  s.notice='';s.attempts++;
+  if(!tracker().record(word.id,correct))canSave=false;
+  if(correct)s.mastered.add(s.current);
+  if(s.mastered.size===s.words.length)s.current=-1;
+  return true;
+ }
+ return {
+  prefs,tracker,saveSettings,start,answer,
+  get canSave(){return canSave;},
+  get session(){return sessions[prefs.skill];},
+  configure(script,length){
+   if(script===prefs.script&&length===prefs.length)return false;
+   prefs.script=script;prefs.length=length;
+   // As in Kana, committing new practice sets keeps past attempts and
+   // retires both samples. Merely viewing Reference never changes a set.
+   sessions={};saveSettings();return true;
+  },
+  next(){
+   const s=sessions[prefs.skill];
+   if(s?.result&&s.current!==-1)advance(s);
+  },
+  restart(){
+   const s=sessions[prefs.skill];
+   if(s&&!tracker().restore(s.baseline))canSave=false;
+   start();
+  },
+  reset(){
+   if(!tracker().reset())canSave=false;
+   delete sessions[prefs.skill];
+  }
+ };
+}
+
+// Register just enough information for navigation. No word rows, listeners
+// or practice sessions are created until Vocabulary is first opened.
+const vocabularySubject={
+ id:'vocabulary',label:'Vocabulary',modes:['Recognition','Recall'],
+ panelIds:{reference:'vocabularyReference',practice:'vocabularyPractice'},
+ mount(){
+  const study=createVocabularyStudy();
+  document.querySelector('main.shell').insertAdjacentHTML('beforeend',`<section id="vocabularyReference" role="tabpanel" aria-labelledby="sheetTab" hidden>
+ <div class="sheet-switch">
+  <fieldset class="sheet-options">
+   <legend class="sr-only">Vocabulary reference script</legend>
+   <label><input type="radio" name="vocabReferenceScript" value="both">Both</label>
+   <label><input type="radio" name="vocabReferenceScript" value="hiragana">Hiragana</label>
+   <label><input type="radio" name="vocabReferenceScript" value="katakana">Katakana</label>
+  </fieldset>
+ </div>
+ <div class="sheet-progress">
+  <label class="mode-picker"><span class="sr-only">Vocabulary skill and progress</span>
+   <select id="vocabProgressMode" autocomplete="off"></select>
+  </label>
+  <div class="sheet-summary">
+   <p id="vocabStats" aria-live="polite"></p>
+   <button type="button" class="reset" id="vocabReset"></button>
+  </div>
+ </div>
+ <table class="vocab-table">
+  <caption class="sr-only">Vocabulary and progress by word</caption>
+  <thead><tr><th scope="col">Word</th><th scope="col">Meaning</th><th scope="col">Score</th></tr></thead>
+  <tbody id="vocabRows"></tbody>
+ </table>
+ <p id="vocabReferenceNote" class="sheet-note" hidden>Progress stays in this visit.</p>
+</section>
+<section id="vocabularyPractice" role="tabpanel" aria-labelledby="practiceTab" hidden>
+ <div class="toolbar">
+  <label class="mode-picker"><span class="sr-only">Vocabulary practice mode</span>
+   <select id="vocabMode" autocomplete="off"></select>
+  </label>
+  <div class="set-picker">
+   <details class="set-menu" id="vocabMenu">
+    <summary id="vocabSummary"><span><span id="vocabScripts"></span><small id="vocabLengthLabel"></small></span></summary>
+    <div class="set-backdrop" aria-hidden="true"></div>
+    <div class="set-options">
+     <fieldset><legend>Scripts</legend>
+      <div class="script-options">
+       <label><input type="checkbox" name="vocabScript" value="hiragana">Hiragana</label>
+       <label><input type="checkbox" name="vocabScript" value="katakana">Katakana</label>
+      </div>
+     </fieldset>
+     <label class="vocab-length" for="vocabLength">Session length
+      <select id="vocabLength" autocomplete="off">
+       <option value="10">10 words</option><option value="25">25 words</option>
+       <option value="50">50 words</option><option value="all">All</option>
+      </select>
+     </label>
+     <p id="vocabSettingsHint">Changing these settings starts fresh sessions in both modes. Your scores are kept.</p>
+     <div class="set-footer"><button type="button" id="vocabDone" class="secondary">Done</button></div>
+    </div>
+   </details>
+  </div>
+  <div class="score"><strong id="vocabScore" aria-live="polite"></strong><button type="button" class="reset restart" id="vocabRestart">Restart session</button></div>
+ </div>
+ <div class="vocab-progress"><div aria-hidden="true"><div id="vocabFill"></div></div><span id="vocabCount"></span></div>
+ <div id="vocabExercise" class="read-card">
+  <div aria-live="polite" aria-atomic="true">
+   <div id="vocabCue" class="eyebrow"></div>
+   <div id="vocabPrompt"></div>
+  </div>
+  <div id="vocabChoices" role="group" aria-label="Choose the English meaning"></div>
+  <form id="vocabEntry" class="read-entry" autocomplete="off" hidden>
+   <input type="text" id="vocabInput" placeholder="Kana or romaji" aria-label="Kana or romaji answer" aria-describedby="vocabCue vocabPrompt vocabNotice" maxlength="64" enterkeyhint="go" autocorrect="off" autocapitalize="none" autocomplete="off" spellcheck="false">
+   <button type="button" id="vocabCheck" class="primary">Check</button>
+  </form>
+  <div id="vocabNotice" role="status"></div>
+ </div>
+ <div id="vocabSkipRow"><button type="button" class="reset" id="vocabSkip" title="Reveal the answer and count a miss">I don’t know</button></div>
+ <div id="vocabFeedback" hidden>
+  <div role="status" aria-atomic="true">
+   <strong id="vocabOutcome"></strong>
+   <div><span id="vocabKana" lang="ja"></span> <span id="vocabReading"></span></div>
+   <span id="vocabMeaning"></span>
+  </div>
+  <button type="button" class="primary" id="vocabNext">Next</button>
+ </div>
+ <div id="vocabComplete" class="read-card" tabindex="-1" hidden>
+  <strong class="result-title" role="status">Session complete!</strong>
+  <p id="vocabSummaryText"></p>
+  <button type="button" id="vocabNew" class="primary">New session</button>
+  <p class="result-tip">New session keeps these results. Restart session undoes them.</p>
+ </div>
+ <p id="vocabEmpty" class="sheet-note" hidden>No words match these settings. Choose another script.</p>
+ <p id="vocabPracticeNote" class="sheet-note" hidden>Progress stays in this visit.</p>
+</section>
+`);
+  this.panels={reference:$(this.panelIds.reference),practice:$(this.panelIds.practice)};
+  const view=bindVocabulary(this.panels,study,this.modes);
+  this.leave=view.leave;this.show=view.show;
+ }
+};
+function bindVocabulary({reference,practice},study,modes){
+ const {prefs}=study;
+ const skillPickers=[$('vocabProgressMode'),$('vocabMode')];
+ const radios=[...reference.querySelectorAll('input[name="vocabReferenceScript"]')];
+ const menu=$('vocabMenu'),summary=$('vocabSummary'),lengthPicker=$('vocabLength');
+ const filters=[...menu.querySelectorAll('input[name="vocabScript"]')];
+ const input=$('vocabInput'),choices=$('vocabChoices'),check=$('vocabCheck');
+ const reset=$('vocabReset'),restart=$('vocabRestart'),nextButton=$('vocabNext');
+ const rows=new Map();
+ const collator=new Intl.Collator('ja');
+ for(const word of Vocabulary.query().sort((a,b)=>collator.compare(a.kana,b.kana))){
+  const row=document.createElement('tr'),head=document.createElement('th');
+  const kana=document.createElement('span'),romaji=document.createElement('small');
+  row.dataset.wordId=word.id;
+  kana.lang='ja';kana.textContent=word.kana;romaji.textContent=word.romaji;
+  head.scope='row';head.append(kana,romaji);row.append(head);
+  row.insertCell().textContent=word.meaning;
+  const score=row.insertCell();
+  rows.set(word.id,{row,score,script:wordScript(word)});
+  $('vocabRows').append(row);
+ }
+ let highlight=null;
+ function showReference(follow){
+  if(follow){
+   highlight=follow.id;
+   if(prefs.reference!=='both'&&prefs.reference!==wordScript(follow)){
+    prefs.reference=wordScript(follow);study.saveSettings();
+   }
+  }
+  for(const radio of radios)radio.checked=radio.value===prefs.reference;
+  const tracker=study.tracker();
+  let count=0;
+  for(const [id,{row,score,script}] of rows){
+   row.hidden=prefs.reference!=='both'&&prefs.reference!==script;
+   if(id===highlight)row.setAttribute('aria-current','true');else row.removeAttribute('aria-current');
+   if(row.hidden)continue;
+   count++;
+   const {correct,attempts}=tracker.get(id);
+   score.textContent=correct+' / '+attempts;
+   score.setAttribute('aria-label',prefs.skill+' · '+correct+' correct out of '+attempts+' attempts');
+  }
+  $('vocabStats').textContent=count+' words · Correct / Attempts';
+  $('vocabReferenceNote').hidden=study.canSave;
+  reset.title='Reset '+prefs.skill+' progress across both scripts';
+  if(follow){
+   const rect=rows.get(follow.id).row.getBoundingClientRect();
+   const top=header.getBoundingClientRect().height+reference.querySelector('.sheet-switch').getBoundingClientRect().height;
+   window.scrollTo(0,window.scrollY+rect.top+rect.height/2-(window.innerHeight+top)/2);
+  }
+ }
+ for(const radio of radios)radio.onchange=()=>{
+  if(!radio.checked)return;
+  disarmAction();highlight=null;prefs.reference=radio.value;study.saveSettings();
+  showReference();window.scrollTo(0,0);
+ };
+ function fitVocabulary(){
+  if(practice.hidden||window.visualViewport?.scale>1.01)return;
+  const height=Math.min(window.innerHeight,window.visualViewport?.height||window.innerHeight);
+  practice.classList.toggle('compact',height<=650);
+ }
+ window.addEventListener('resize',fitVocabulary);
+ window.visualViewport?.addEventListener('resize',fitVocabulary);
+ function renderPractice(focus=false){
+  const s=study.session||study.start();
+  const recall=prefs.skill==='recall',total=s.words.length;
+  const complete=total>0&&s.current===-1,answer=s.result;
+  const word=s.words[s.current];
+  const mastered=s.mastered.size;
+  $('vocabScripts').textContent=scriptName[prefs.script];
+  const length=availableLength(prefs.length,vocabularyPool(prefs.script).length);
+  const lengthLabel=length==='all'?'All ('+total+')':length+' words';
+  $('vocabLengthLabel').textContent=lengthLabel;
+  summary.setAttribute('aria-label','Scripts and session length. '+scriptName[prefs.script]+', '+lengthLabel);
+  summary.title='Choose scripts and session length';
+  $('vocabScore').textContent=mastered+' / '+s.attempts;
+  $('vocabScore').setAttribute('aria-label',mastered+' correct out of '+s.attempts+' attempts');
+  $('vocabCount').textContent=mastered+' / '+total+' words';
+  $('vocabFill').style.width=(total?100*mastered/total:0)+'%';
+  $('vocabPracticeNote').hidden=study.canSave;
+  $('vocabEmpty').hidden=!!total;
+  $('vocabExercise').hidden=!word;
+  $('vocabSkipRow').hidden=!word||!!answer;
+  $('vocabComplete').hidden=!complete;
+  $('vocabFeedback').hidden=!answer;
+  restart.disabled=!total;
+  if(complete){
+   $('vocabSummaryText').textContent='You got all '+total+' words right in '+s.attempts+' attempts.';
+  }
+  if(answer){
+   $('vocabOutcome').textContent=answer.skipped?'Skipped':answer.correct?'Correct':'Incorrect';
+   $('vocabFeedback').classList.toggle('missed',!answer.correct);
+   $('vocabKana').textContent=answer.word.kana;
+   $('vocabReading').textContent=answer.word.romaji;
+   $('vocabMeaning').textContent=answer.word.meaning;
+   nextButton.hidden=complete;
+  }
+  fitVocabulary();
+  if(!word)return;
+  $('vocabCue').textContent=recall?'Recall in '+wordScript(word):'Choose the meaning';
+  const prompt=$('vocabPrompt');
+  prompt.lang=recall?'en':'ja';
+  prompt.textContent=recall?word.meaning:word.kana;
+  $('vocabNotice').textContent=s.notice;
+  $('vocabEntry').hidden=!recall;choices.hidden=recall;
+  if(recall){
+   input.readOnly=!!answer;check.disabled=!!answer;
+   input.value=answer?.skipped?'':s.draft;
+   input.placeholder=answer?.skipped?'Skipped':'Kana or romaji';
+   if(answer&&!answer.correct&&!answer.skipped)input.setAttribute('aria-invalid','true');
+   else input.removeAttribute('aria-invalid');
+   if(focus&&!answer)input.focus({preventScroll:true});
+  }else{
+   choices.replaceChildren();
+   for(const meaning of s.choices){
+    const option=document.createElement('button');
+    option.type='button';option.textContent=meaning;option.disabled=!!answer;
+    if(answer){
+     if(meaning===word.meaning)option.className='right';
+     else if(meaning===answer.value)option.className='wrong';
+    }
+    choices.append(option);
+   }
+  }
+ }
+ function submit(value,skip=false){
+  if(practice.hidden||menu.open||!study.session||study.session.result)return;
+  disarmAction();
+  if(!study.answer(value,skip)){
+   $('vocabNotice').textContent=study.session.notice;
+   if(prefs.skill==='recall'){input.focus({preventScroll:true});input.select();}
+   return;
+  }
+  renderPractice();
+  // A second Enter must not start over when the last answer is graded.
+  (study.session.current===-1?$('vocabComplete'):nextButton).focus({preventScroll:true});
+ }
+ choices.addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if(button&&!button.disabled)submit(button.textContent);
+ });
+ input.oninput=()=>{
+  if(!input.readOnly&&study.session){
+   study.session.draft=input.value;study.session.notice='';$('vocabNotice').textContent='';
+  }
+ };
+ // Handle Check directly in embedded previews. Leave IME composition Enter alone.
+ check.onclick=()=>submit(input.value);
+ input.addEventListener('keydown',event=>{
+  if(event.key!=='Enter'||event.isComposing||event.keyCode===229)return;
+  event.preventDefault();
+  if(!event.repeat&&!input.readOnly)submit(input.value);
+ });
+ $('vocabEntry').onsubmit=event=>{event.preventDefault();if(!input.readOnly)submit(input.value);};
+ $('vocabSkip').onclick=()=>submit('',true);
+ function resume(){
+  disarmAction();renderPractice(true);
+  if(prefs.skill==='recognition')choices.firstElementChild?.focus({preventScroll:true});
+ }
+ nextButton.onclick=()=>{study.next();resume();};
+ $('vocabNew').onclick=()=>{study.start();resume();};
+ practice.addEventListener('keydown',event=>{
+  if(event.key==='Enter'&&event.repeat&&event.target.closest('button'))event.preventDefault();
+ });
+ for(const picker of skillPickers){
+  for(const name of modes)picker.add(new Option(name,name.toLowerCase()));
+  picker.onchange=()=>{
+   prefs.skill=picker.value;study.saveSettings();highlight=null;
+   leave();show(practice.hidden?'reference':'practice',null);
+  };
+ }
+ // Both checkboxes and the preferred length are a single pending change.
+ // A temporary small pool should not erase the learner's preferred length.
+ let draft=null;
+ function refreshOptions(){
+  for(const filter of filters){
+   filter.checked=draft.script==='both'||draft.script===filter.value;
+   filter.disabled=filter.checked&&draft.script!=='both';
+  }
+  const count=vocabularyPool(draft.script).length;
+  for(const option of lengthPicker.options){
+   if(option.value==='all')option.textContent='All ('+count+')';
+   option.disabled=Number(option.value)>count;
+  }
+  lengthPicker.value=availableLength(draft.length,count);
+  $('vocabDone').disabled=!count;
+ }
+ function cancelSettings(){
+  draft=null;menu.open=false;
+ }
+ summary.onclick=event=>{
+  event.preventDefault();disarmAction();
+  if(menu.open){cancelSettings();return;}
+  draft={script:prefs.script,length:prefs.length};
+  refreshOptions();menu.open=true;menu.querySelector('.set-options').scrollTop=0;
+ };
+ for(const filter of filters)filter.onchange=()=>{
+  if(!draft)return;
+  const selected=filters.filter(item=>item.checked);
+  draft.script=selected.length===2?'both':selected[0]?.value||draft.script;
+  refreshOptions();
+ };
+ lengthPicker.onchange=()=>{if(draft)draft.length=lengthPicker.value;};
+ $('vocabDone').onclick=()=>{
+  if(!draft)return;
+  const changed=study.configure(draft.script,draft.length);
+  cancelSettings();summary.focus({preventScroll:true});
+  if(changed){
+   highlight=null;renderPractice(true);
+   $('announcement').textContent='New vocabulary session started.';
+  }
+ };
+ bindMenuDismissal(menu,summary,cancelSettings);
+ let pending=null,timer=0,until=0;
+ function disarmAction(){
+  clearTimeout(timer);pending=null;
+  reset.textContent='Reset '+prefs.skill;restart.textContent='Restart session';
+  reset.classList.remove('armed');restart.classList.remove('armed');
+ }
+ function confirm(button){
+  if(pending===button&&Date.now()<until){
+   disarmAction();highlight=null;
+   if(button===restart){
+    study.restart();renderPractice(true);
+    showToast('Session restarted. This session’s results have been undone.');
+   }else{
+    study.reset();showReference();
+    showToast((prefs.skill==='recall'?'Recall':'Recognition')+' progress reset for both scripts.');
+   }
+   return;
+  }
+  disarmAction();pending=button;until=Date.now()+3000;
+  button.textContent=button===reset?'Tap again to reset':'Tap again to restart';
+  button.classList.add('armed');timer=setTimeout(disarmAction,3000);
+ }
+ reset.onclick=()=>confirm(reset);restart.onclick=()=>confirm(restart);
+ function leave(){
+  cancelSettings();disarmAction();
+ }
+ function show(activity,previous){
+  for(const picker of skillPickers)picker.value=prefs.skill;
+  disarmAction();
+  if(activity==='practice'){renderPractice(true);return;}
+  const s=study.session;
+  const follow=previous==='practice'&&s?(s.words[s.current]||s.result?.word):null;
+  showReference(follow);
+ }
+ return {leave,show};
+}
+
+/* QR encoder embedded from qrcode-terminal/vendor/QRCode.
+Upstream attribution and license:
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+==============================================================
+This product also include the following software:
+==============================================================
+
+ QRCode for JavaScript
+
+ Copyright (c) 2009 Kazuhiko Arase
+
+ URL: http://www.d-project.com/
+
+ Licensed under the MIT license:
+   http://www.opensource.org/licenses/mit-license.php
+
+ The word "QR Code" is registered trademark of 
+ DENSO WAVE INCORPORATED
+   http://www.denso-wave.com/qrcode/faqpatent-e.html
+
+Located in ./vendor/QRCode
+- project has been modified to work in Node and some refactoring was done for code cleanup
+
+MIT License
+
+Copyright (c) 2009 Kazuhiko Arase
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+const LocalQRCode=(()=>{
+ const modules={'./QR8bitByte':function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+},
+'./QRBitBuffer':function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+},
+'./QRErrorCorrectLevel':function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+},
+'./QRMaskPattern':function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+},
+'./QRMath':function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+},
+'./QRMode':function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+},
+'./QRPolynomial':function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+},
+'./QRRSBlock':function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+},
+'./QRUtil':function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+},
+'./index':function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+}};
+ const cache=Object.create(null);
+ function require(id){if(!modules[id])throw new Error('Unknown QR module');if(!cache[id]){const module={exports:{}};cache[id]=module;modules[id](module,module.exports,require);}return cache[id].exports;}
+ return require('./index');
+})();
+
+// Generate the clean public link at the moment the user opens Share.
+function getShareURL(href){
+ const url=new URL(href);
+ if(!['http:','https:'].includes(url.protocol))return '';
+ url.username='';url.password='';url.search='';url.hash='';
+ return url.href;
+}
+function qrMatrix(url){
+ const qr=new LocalQRCode(-1,0); // automatic version, medium error correction
+ qr.addData(url);qr.make();
+ return Array.from({length:qr.getModuleCount()},(_,row)=>Array.from({length:qr.getModuleCount()},(_,col)=>qr.isDark(row,col)));
+}
+function renderShareQR(url){
+ const matrix=qrMatrix(url),n=matrix.length,quiet=4,side=n+quiet*2;
+ const svg=document.createElementNS(NS,'svg');
+ svg.setAttribute('viewBox','0 0 '+side+' '+side);svg.setAttribute('shape-rendering','crispEdges');svg.setAttribute('aria-hidden','true');
+ const background=document.createElementNS(NS,'rect');background.setAttribute('width',side);background.setAttribute('height',side);background.setAttribute('fill','#fff');svg.append(background);
+ const path=document.createElementNS(NS,'path');
+ let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(matrix[y][x])d+='M'+(x+quiet)+' '+(y+quiet)+'h1v1h-1z';
+ path.setAttribute('d',d);path.setAttribute('fill','#000');svg.append(path);
+ $('shareQR').replaceChildren(svg);
+}
+const shareDialog=$('shareDialog');
+let sharedURL='';
+$('shareOpen').onclick=()=>{
+ sharedURL=getShareURL(window.location.href);
+ $('shareURL').value=sharedURL;
+ $('shareURL').hidden=!sharedURL;
+ $('shareQR').hidden=!sharedURL;
+ $('copyURL').hidden=!sharedURL;
+ $('nativeShare').hidden=!sharedURL||typeof navigator.share!=='function';
+ $('shareStatus').textContent='';
+ shareDialog.querySelector('.share-intro').hidden=!sharedURL;
+ if(sharedURL){try{renderShareQR(sharedURL);}catch{$('shareQR').hidden=true;$('shareStatus').textContent='Could not generate a QR code for this URL. You can still copy the link.';}}
+ else $('shareStatus').textContent='Open Kana Brush on its hosted website to share a link. A local HTML file does not have a public address.';
+ shareDialog.showModal();
+};
+$('shareClose').onclick=()=>shareDialog.close();
+shareDialog.addEventListener('click',e=>{if(e.target!==shareDialog)return;const rect=shareDialog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)shareDialog.close();});
+shareDialog.addEventListener('close',()=>$('shareOpen').focus());
+$('shareURL').onclick=()=>$('shareURL').select();
+$('copyURL').onclick=async()=>{
+ if(!sharedURL)return;
+ try{if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(sharedURL);$('shareStatus').textContent='Link copied!';}
+ catch{
+  $('shareURL').focus();$('shareURL').select();$('shareURL').setSelectionRange(0,sharedURL.length);
+  try{if(document.execCommand('copy')){$('shareStatus').textContent='Link copied!';return;}}catch{}
+  $('shareStatus').textContent='Select and copy the link above.';
+ }
+};
+$('nativeShare').onclick=async()=>{
+ if(!sharedURL)return;
+ try{await navigator.share({title:'Kana Brush',url:sharedURL});}
+ catch(error){if(error.name!=='AbortError')$('shareStatus').textContent='Sharing is unavailable. Use Copy link instead.';}
+};
+
+buildSheet();renderSheet();activateMode();disarm();
+startNavigation([kanaSubject,vocabularySubject]);
+</script>
+</body>
+</html>
