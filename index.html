@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f8f6f0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#181d1b" media="(prefers-color-scheme: dark)">
-<title>Kana Brush — Hiragana and Katakana reading and writing practice</title>
+<title>Kana Brush — Kana and vocabulary practice</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&display=swap');
 :root{color-scheme:light dark;--bg:#f8f6f0;--paper:#fffdf8;--ink:#252f2b;--muted:#67716a;--line:#dcded3;--accent:#285c4b;--on-accent:#fff;--soft:#e8efe7;--red:#b14c4e;--red-soft:#fae9e5;--guide:#c9cec3;--shadow:0 8px 24px #273b2910;--kana:'Noto Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic',Meiryo,sans-serif}
@@ -237,6 +237,71 @@ html:has(#subjectDrawer[open]){overflow:hidden}
 .subject-choice small{display:block;font-weight:500;color:var(--muted);margin-top:2px}
 .subject-choice:hover{border-color:var(--line)}
 .subject-choice[aria-current]{color:var(--accent);background:var(--soft)}
+/* Vocabulary follows the same sheet, toolbar and answer-card layout as Kana. */
+#vocabularyReference .sheet-options{grid-template-columns:.8fr 1fr 1fr}
+#vocabularyReference .sheet-options label{padding-inline:4px;gap:6px}
+#vocabStats{font-size:12px;margin:0;color:var(--muted);line-height:1.3}
+.vocab-table{width:100%;table-layout:fixed;border-spacing:0;border-radius:14px;border:1px solid var(--line);overflow:hidden;background:var(--paper);font-size:14px;text-align:left}
+.vocab-table :is(th,td){padding:10px;overflow-wrap:anywhere;font-weight:500}
+.vocab-table thead th{background:var(--soft);color:var(--accent);font-size:12px;font-weight:700}
+.vocab-table tr>:first-child{width:42%}
+.vocab-table tr>:last-child{width:21%;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px}
+.vocab-table tbody tr+tr>*{border-top:1px solid var(--line)}
+.vocab-table [lang=ja]{display:block;font:500 clamp(18px,5.3vw,21px)/1.45 var(--kana)}
+.vocab-table small{font-size:13px;color:var(--muted)}
+.vocab-table [aria-current]{background:var(--soft);color:var(--accent);box-shadow:inset 4px 0 var(--accent)}
+#vocabSummary{padding-block:6px}
+#vocabLengthLabel{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:3px}
+#vocabMenu .vocab-length{justify-content:space-between;padding:8px 0 0;font-size:13px}
+#vocabMenu .vocab-length:hover{background:none}
+#vocabLength{min-width:108px;padding-inline:8px;font-size:14px}
+#vocabSettingsHint{font-size:12px;color:var(--muted);margin:8px 1px}
+.vocab-progress{display:flex;align-items:center;gap:12px;margin:12px 0 22px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.vocab-progress>div{flex:1;border-radius:6px;background:var(--line);overflow:hidden}
+#vocabFill{height:5px;background:var(--accent);border-radius:6px}
+#vocabCue,#vocabOutcome{color:var(--accent)}
+#vocabPrompt{display:grid;place-items:center;min-height:clamp(84px,15vh,135px);margin:6px 0 18px;font-weight:700;font-size:clamp(27px,7.5vw,36px);line-height:1.16;letter-spacing:-.035em;overflow-wrap:anywhere}
+#vocabPrompt[lang=ja]{font:400 clamp(35px,12vw,58px)/1.3 var(--kana);letter-spacing:0}
+#vocabChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#vocabChoices button{padding:10px 7px;font-size:15px;line-height:1.25;min-height:62px;background:var(--bg);overflow-wrap:anywhere}
+@media(hover:hover){#vocabChoices button:enabled:hover{border-color:var(--accent);background:var(--soft)}}
+#vocabChoices .right,#vocabChoices .wrong{opacity:1}
+#vocabChoices .right{color:var(--accent);border-color:var(--accent);background:var(--soft)}
+#vocabChoices .wrong{color:var(--red);border-color:var(--red);background:var(--red-soft)}
+#vocabChoices .right::before{content:'✓ '}
+#vocabChoices .wrong::before{content:'✕ '}
+#vocabInput{background:var(--bg);font:500 19px/1.35 system-ui,var(--kana);color:var(--ink);min-width:0;flex:1;border-radius:12px;border:1px solid var(--guide);padding:10px;min-height:50px}
+#vocabInput::placeholder{font-size:16px;color:var(--muted);font-weight:400}
+#vocabInput:focus{outline:2px solid var(--accent);outline-offset:1px}
+#vocabInput[aria-invalid]{color:var(--red);border-color:var(--red)}
+#vocabNotice:not(:empty){color:var(--muted);font-size:13px;margin-top:10px}
+#vocabSkipRow{text-align:right;margin-top:6px}
+#vocabSkip{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-size:13px}
+#vocabFeedback{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:12px 16px;border-radius:14px;background:var(--soft);font-size:14px;overflow-wrap:anywhere}
+#vocabFeedback.missed{background:var(--red-soft)}
+#vocabFeedback.missed strong{color:var(--red)}
+#vocabKana{font:500 21px/1.5 var(--kana);margin-right:6px}
+#vocabReading{color:var(--muted)}
+#vocabNext{min-width:86px}
+#vocabComplete{margin-top:14px}
+#vocabComplete .result-title{font-size:21px;color:var(--accent)}
+#vocabSummaryText{font-size:15px;margin:8px auto 15px}
+#vocabNew{margin-bottom:12px}
+@media(max-width:380px){
+ #vocabularyReference .sheet-options label{font-size:12px;gap:4px}
+ #vocabularyReference .sheet-options input{width:14px;height:14px}
+ .vocab-table :is(th,td){padding:8px 6px}
+ .vocab-table [lang=ja]{font-size:17px}
+ #vocabularyPractice .mode-picker select{padding-left:7px;padding-right:21px;font-size:12px}
+ #vocabSummary{padding-inline:5px 7px;gap:4px}
+ #vocabChoices button{font-size:14px}
+ #vocabCheck{font-size:14px;padding:8px 12px}
+}
+#vocabularyPractice.compact .vocab-progress{margin:5px 0 9px}
+#vocabularyPractice.compact #vocabPrompt{min-height:56px;font-size:25px;margin:4px 0 10px}
+#vocabularyPractice.compact #vocabPrompt[lang=ja]{font-size:36px}
+#vocabularyPractice.compact #vocabChoices button{min-height:50px}
+#vocabularyPractice.compact #vocabFeedback{padding:8px 12px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -763,6 +828,22 @@ const VocabularyProgress=(()=>{
    },
    choose(words,mastered=new Set(),current=null){
     return weightedIndex(words,history.hard,word=>word.id,mastered,current);
+   },
+   snapshot(words){
+    const ids=words.map(word=>word.id);
+    return {ids,...readProgress(history,ids)};
+   },
+   restore(snapshot){
+    // Restore only the words in this sample, including previously unseen ones.
+    const before=readProgress(snapshot,snapshot.ids);
+    for(const id of snapshot.ids){
+     requireWord(id);
+     for(const field of ['hard','tallies']){
+      if(id in before[field])history[field][id]=before[field][id];
+      else delete history[field][id];
+     }
+    }
+    return persist();
    },
    reset(){
     history={hard:{},tallies:{}};
@@ -1354,21 +1435,24 @@ $('setsDone').onclick=()=>{
 };
 // The transparent backdrop intercepts the dismissal tap before it can draw,
 // grade, clear or otherwise interact with the exercise behind the menu.
-document.addEventListener('click',e=>{
- if(setMenu.open&&(!setMenu.contains(e.target)||e.target.closest('.set-backdrop'))){
-  // An explicit navigation action (including keyboard activation) should
-  // continue after discarding the draft. A backdrop tap only dismisses.
-  if(e.target.closest('#subjectMenu,#subjectToggle,[role="tab"]')){closeSetMenu();return;}
-  e.preventDefault();e.stopPropagation();
-  closeSetMenu();$('setSummary').focus({preventScroll:true});
- }
-},true);
-document.addEventListener('keydown',e=>{
- if(setMenu.open&&e.key==='Escape'){
-  e.preventDefault();e.stopPropagation();
-  closeSetMenu();$('setSummary').focus({preventScroll:true});
- }
-},true);
+function bindMenuDismissal(menu,summary,close){
+ document.addEventListener('click',e=>{
+  if(menu.open&&(!menu.contains(e.target)||e.target.closest('.set-backdrop'))){
+   // An explicit navigation action (including keyboard activation) should
+   // continue after discarding the draft. A backdrop tap only dismisses.
+   if(e.target.closest('#subjectMenu,#subjectToggle,[role="tab"]')){close();return;}
+   e.preventDefault();e.stopPropagation();
+   close();summary.focus({preventScroll:true});
+  }
+ },true);
+ document.addEventListener('keydown',e=>{
+  if(menu.open&&e.key==='Escape'){
+   e.preventDefault();e.stopPropagation();
+   close();summary.focus({preventScroll:true});
+  }
+ },true);
+}
+bindMenuDismissal(setMenu,$('setSummary'),closeSetMenu);
 let toastTimer=0;
 function showToast(message){
  $('announcement').textContent=message;
@@ -1451,7 +1535,7 @@ const sheetSwitch=sheet.querySelector('.sheet-switch');
 const sheetRadios=[...document.querySelectorAll('input[name="referenceScript"]')];
 // The sticky header includes the safe area, branding and both tabs.
 function positionSheetOptions(){
- sheet.style.setProperty('--header-height',header.getBoundingClientRect().height+'px');
+ document.documentElement.style.setProperty('--header-height',header.getBoundingClientRect().height+'px');
 }
 positionSheetOptions();
 if('ResizeObserver'in window)new ResizeObserver(positionSheetOptions).observe(header,{box:'border-box'});
@@ -1568,21 +1652,22 @@ for(const input of sheetRadios)input.addEventListener('change',()=>{
  }
 });
 
-// Register only usable subjects. Each owns two mounted panels and its own
-// exercises. Navigation remembers only the tab and scroll offset per subject.
+// A subject can supply existing panels or build them once, on first use.
+// Navigation remembers only the tab and scroll offset per subject.
 function startNavigation(subjects){
  const preference='kana-brush-subject-v1';
  const tabs={reference:$('sheetTab'),practice:$('practiceTab')};
  const places=new Map();
  for(const subject of subjects){
   places.set(subject.id,{subject,activity:'reference',scroll:0});
-  for(const panel of Object.values(subject.panels))panel.hidden=true;
+  for(const panel of Object.values(subject.panels||{}))panel.hidden=true;
  }
  let current;
  const updateMenu=places.size>1?setupSubjectMenu(subjects,selectSubject):null;
 
  function display(previous){
   const {subject,activity,scroll}=current;
+  if(!subject.panels)subject.mount();
   for(const [name,button] of Object.entries(tabs)){
    const panel=subject.panels[name],selected=name===activity;
    panel.hidden=!selected;
@@ -1719,6 +1804,496 @@ function setupSubjectMenu(subjects,selectSubject){
    else button.removeAttribute('aria-current');
   }
  };
+}
+
+// Vocabulary learning state is independent of the two views. Word IDs identify
+// history. Positions in a fixed sample identify prompts passed in this session.
+const vocabularyLengths=['10','25','50','all'];
+const scriptName={both:'Both',hiragana:'Hiragana',katakana:'Katakana'};
+function wordScript(word){return /^[ぁ-ゖ]/.test(word.kana)?'hiragana':'katakana';}
+function vocabularyPool(script){
+ return Vocabulary.query({script:script==='both'?undefined:script});
+}
+function availableLength(preferred,count){
+ return Number(preferred)>count?'all':preferred;
+}
+function normalAnswer(text){return text.normalize('NFKC').trim().toLowerCase();}
+function recallAnswers(word){
+ const answers=[word.kana,word.romaji];
+ if(word.romaji.endsWith('ou'))answers.push(word.romaji.slice(0,-2)+'ō');
+ if(word.id==='nippon-japan')answers.push('にほん','nihon');
+ return answers;
+}
+// Avoid presenting near-synonyms as competing meanings in the starter list.
+const overlappingMeanings=[
+ ['A lot','Plenty'],['Bright red','Red'],['Pitch black','Black'],
+ ['One step','Step'],['Cup','Drinking glass']
+];
+function recognitionChoices(word){
+ const covered=new Set([word.meaning]);
+ for(const group of overlappingMeanings)if(group.includes(word.meaning))for(const meaning of group)covered.add(meaning);
+ // Prefer the same word class and script. A small practice set can still
+ // draw distractors from the full dictionary without changing its scores.
+ const pools=[[],[],[],[]];
+ for(const other of Vocabulary.query()){
+  if(other.kana===word.kana||covered.has(other.meaning))continue;
+  const priority=(other.type===word.type?0:2)+(wordScript(other)===wordScript(word)?0:1);
+  pools[priority].push(other.meaning);
+ }
+ const options=[word.meaning];
+ for(const pool of pools){
+  const unique=[...new Set(pool)].filter(value=>!covered.has(value));
+  for(const value of sampleWords(unique,4-options.length)){
+   options.push(value);covered.add(value);
+  }
+  if(options.length===4)break;
+ }
+ return sampleWords(options,options.length);
+}
+function createVocabularyStudy(){
+ const settingsKey='kana-brush-vocabulary-settings-v1';
+ let saved={},canSave=true;
+ try{saved=JSON.parse(localStorage.getItem(settingsKey)||'{}')||{};}
+ catch{canSave=false;}
+ const validScript=value=>SCRIPTS.includes(value)?value:'both';
+ const prefs={
+  skill:saved.skill==='recall'?'recall':'recognition',
+  script:validScript(saved.script),reference:validScript(saved.reference),
+  length:vocabularyLengths.includes(saved.length)?saved.length:'10'
+ };
+ let sessions={};
+ function saveSettings(){
+  try{localStorage.setItem(settingsKey,JSON.stringify(prefs));}
+  catch{canSave=false;}
+ }
+ function tracker(){return VocabularyProgress.forSkill(prefs.skill);}
+ function advance(s){
+  s.current=tracker().choose(s.words,s.mastered,s.current);
+  s.draft='';s.result=null;s.notice='';
+  s.choices=s.current!==-1&&prefs.skill==='recognition'?recognitionChoices(s.words[s.current]):[];
+ }
+ function start(){
+  const pool=vocabularyPool(prefs.script);
+  const length=availableLength(prefs.length,pool.length);
+  const words=[];
+  if(length==='all'||Number(length)===pool.length)words.push(...pool);
+  else{
+   // Sample harder words more often even in a short session.
+   const drawn=new Set();
+   while(words.length<Number(length)){
+    const i=tracker().choose(pool,drawn);
+    if(i===-1)break;
+    drawn.add(i);words.push(pool[i]);
+   }
+  }
+  const s={words,mastered:new Set(),attempts:0,current:null,baseline:tracker().snapshot(words)};
+  sessions[prefs.skill]=s;
+  advance(s);
+  return s;
+ }
+ function answer(value,skipped=false){
+  const s=sessions[prefs.skill];
+  if(!s||s.result||s.current===-1)return false;
+  const word=s.words[s.current];
+  let correct=false;
+  if(!skipped&&prefs.skill==='recall'){
+   const typed=normalAnswer(value);
+   s.draft=value;
+   if(!typed){s.notice='Type your answer first.';return false;}
+   correct=recallAnswers(word).includes(typed);
+   if(!correct){
+    // A valid translation in another script (e.g. チケット for きっぷ)
+    // needs a clearer cue, not a penalty against the requested word.
+    const other=Vocabulary.query({where:w=>w.meaning===word.meaning&&recallAnswers(w).includes(typed)});
+    if(other.some(w=>wordScript(w)===wordScript(word)))correct=true;
+    else if(other.length){
+     s.notice='That also means “'+word.meaning+'”. Try the '+wordScript(word)+' word.';
+     return false;
+    }
+   }
+  }else if(!skipped){
+   if(!s.choices.includes(value))return false;
+   correct=value===word.meaning;
+  }
+  s.result={word,correct,skipped,value};
+  s.notice='';s.attempts++;
+  if(!tracker().record(word.id,correct))canSave=false;
+  if(correct)s.mastered.add(s.current);
+  if(s.mastered.size===s.words.length)s.current=-1;
+  return true;
+ }
+ return {
+  prefs,tracker,saveSettings,start,answer,
+  get canSave(){return canSave;},
+  get session(){return sessions[prefs.skill];},
+  configure(script,length){
+   if(script===prefs.script&&length===prefs.length)return false;
+   prefs.script=script;prefs.length=length;
+   // As in Kana, committing new practice sets keeps past attempts and
+   // retires both samples. Merely viewing Reference never changes a set.
+   sessions={};saveSettings();return true;
+  },
+  next(){
+   const s=sessions[prefs.skill];
+   if(s?.result&&s.current!==-1)advance(s);
+  },
+  restart(){
+   const s=sessions[prefs.skill];
+   if(s&&!tracker().restore(s.baseline))canSave=false;
+   start();
+  },
+  reset(){
+   if(!tracker().reset())canSave=false;
+   delete sessions[prefs.skill];
+  }
+ };
+}
+
+// Register just enough information for navigation. No word rows, listeners
+// or practice sessions are created until Vocabulary is first opened.
+const vocabularySubject={
+ id:'vocabulary',label:'Vocabulary',modes:['Recognition','Recall'],
+ panelIds:{reference:'vocabularyReference',practice:'vocabularyPractice'},
+ mount(){
+  const study=createVocabularyStudy();
+  document.querySelector('main.shell').insertAdjacentHTML('beforeend',`<section id="vocabularyReference" role="tabpanel" aria-labelledby="sheetTab" hidden>
+ <div class="sheet-switch">
+  <fieldset class="sheet-options">
+   <legend class="sr-only">Vocabulary reference script</legend>
+   <label><input type="radio" name="vocabReferenceScript" value="both">Both</label>
+   <label><input type="radio" name="vocabReferenceScript" value="hiragana">Hiragana</label>
+   <label><input type="radio" name="vocabReferenceScript" value="katakana">Katakana</label>
+  </fieldset>
+ </div>
+ <div class="sheet-progress">
+  <label class="mode-picker"><span class="sr-only">Vocabulary skill and progress</span>
+   <select id="vocabProgressMode" autocomplete="off"></select>
+  </label>
+  <div class="sheet-summary">
+   <p id="vocabStats" aria-live="polite"></p>
+   <button type="button" class="reset" id="vocabReset"></button>
+  </div>
+ </div>
+ <table class="vocab-table">
+  <caption class="sr-only">Vocabulary and progress by word</caption>
+  <thead><tr><th scope="col">Word</th><th scope="col">Meaning</th><th scope="col">Score</th></tr></thead>
+  <tbody id="vocabRows"></tbody>
+ </table>
+ <p id="vocabReferenceNote" class="sheet-note" hidden>Progress stays in this visit.</p>
+</section>
+<section id="vocabularyPractice" role="tabpanel" aria-labelledby="practiceTab" hidden>
+ <div class="toolbar">
+  <label class="mode-picker"><span class="sr-only">Vocabulary practice mode</span>
+   <select id="vocabMode" autocomplete="off"></select>
+  </label>
+  <div class="set-picker">
+   <details class="set-menu" id="vocabMenu">
+    <summary id="vocabSummary"><span><span id="vocabScripts"></span><small id="vocabLengthLabel"></small></span></summary>
+    <div class="set-backdrop" aria-hidden="true"></div>
+    <div class="set-options">
+     <fieldset><legend>Scripts</legend>
+      <div class="script-options">
+       <label><input type="checkbox" name="vocabScript" value="hiragana">Hiragana</label>
+       <label><input type="checkbox" name="vocabScript" value="katakana">Katakana</label>
+      </div>
+     </fieldset>
+     <label class="vocab-length" for="vocabLength">Session length
+      <select id="vocabLength" autocomplete="off">
+       <option value="10">10 words</option><option value="25">25 words</option>
+       <option value="50">50 words</option><option value="all">All</option>
+      </select>
+     </label>
+     <p id="vocabSettingsHint">Changing these settings starts fresh sessions in both modes. Your scores are kept.</p>
+     <div class="set-footer"><button type="button" id="vocabDone" class="secondary">Done</button></div>
+    </div>
+   </details>
+  </div>
+  <div class="score"><strong id="vocabScore" aria-live="polite"></strong><button type="button" class="reset restart" id="vocabRestart">Restart session</button></div>
+ </div>
+ <div class="vocab-progress"><div aria-hidden="true"><div id="vocabFill"></div></div><span id="vocabCount"></span></div>
+ <div id="vocabExercise" class="read-card">
+  <div aria-live="polite" aria-atomic="true">
+   <div id="vocabCue" class="eyebrow"></div>
+   <div id="vocabPrompt"></div>
+  </div>
+  <div id="vocabChoices" role="group" aria-label="Choose the English meaning"></div>
+  <form id="vocabEntry" class="read-entry" autocomplete="off" hidden>
+   <input type="text" id="vocabInput" placeholder="Kana or romaji" aria-label="Kana or romaji answer" aria-describedby="vocabCue vocabPrompt vocabNotice" maxlength="64" enterkeyhint="go" autocorrect="off" autocapitalize="none" autocomplete="off" spellcheck="false">
+   <button type="button" id="vocabCheck" class="primary">Check</button>
+  </form>
+  <div id="vocabNotice" role="status"></div>
+ </div>
+ <div id="vocabSkipRow"><button type="button" class="reset" id="vocabSkip" title="Reveal the answer and count a miss">I don’t know</button></div>
+ <div id="vocabFeedback" hidden>
+  <div role="status" aria-atomic="true">
+   <strong id="vocabOutcome"></strong>
+   <div><span id="vocabKana" lang="ja"></span> <span id="vocabReading"></span></div>
+   <span id="vocabMeaning"></span>
+  </div>
+  <button type="button" class="primary" id="vocabNext">Next</button>
+ </div>
+ <div id="vocabComplete" class="read-card" tabindex="-1" hidden>
+  <strong class="result-title" role="status">Session complete!</strong>
+  <p id="vocabSummaryText"></p>
+  <button type="button" id="vocabNew" class="primary">New session</button>
+  <p class="result-tip">New session keeps these results. Restart session undoes them.</p>
+ </div>
+ <p id="vocabEmpty" class="sheet-note" hidden>No words match these settings. Choose another script.</p>
+ <p id="vocabPracticeNote" class="sheet-note" hidden>Progress stays in this visit.</p>
+</section>
+`);
+  this.panels={reference:$(this.panelIds.reference),practice:$(this.panelIds.practice)};
+  const view=bindVocabulary(this.panels,study,this.modes);
+  this.leave=view.leave;this.show=view.show;
+ }
+};
+function bindVocabulary({reference,practice},study,modes){
+ const {prefs}=study;
+ const skillPickers=[$('vocabProgressMode'),$('vocabMode')];
+ const radios=[...reference.querySelectorAll('input[name="vocabReferenceScript"]')];
+ const menu=$('vocabMenu'),summary=$('vocabSummary'),lengthPicker=$('vocabLength');
+ const filters=[...menu.querySelectorAll('input[name="vocabScript"]')];
+ const input=$('vocabInput'),choices=$('vocabChoices'),check=$('vocabCheck');
+ const reset=$('vocabReset'),restart=$('vocabRestart'),nextButton=$('vocabNext');
+ const rows=new Map();
+ const collator=new Intl.Collator('ja');
+ for(const word of Vocabulary.query().sort((a,b)=>collator.compare(a.kana,b.kana))){
+  const row=document.createElement('tr'),head=document.createElement('th');
+  const kana=document.createElement('span'),romaji=document.createElement('small');
+  row.dataset.wordId=word.id;
+  kana.lang='ja';kana.textContent=word.kana;romaji.textContent=word.romaji;
+  head.scope='row';head.append(kana,romaji);row.append(head);
+  row.insertCell().textContent=word.meaning;
+  const score=row.insertCell();
+  rows.set(word.id,{row,score,script:wordScript(word)});
+  $('vocabRows').append(row);
+ }
+ let highlight=null;
+ function showReference(follow){
+  if(follow){
+   highlight=follow.id;
+   if(prefs.reference!=='both'&&prefs.reference!==wordScript(follow)){
+    prefs.reference=wordScript(follow);study.saveSettings();
+   }
+  }
+  for(const radio of radios)radio.checked=radio.value===prefs.reference;
+  const tracker=study.tracker();
+  let count=0;
+  for(const [id,{row,score,script}] of rows){
+   row.hidden=prefs.reference!=='both'&&prefs.reference!==script;
+   if(id===highlight)row.setAttribute('aria-current','true');else row.removeAttribute('aria-current');
+   if(row.hidden)continue;
+   count++;
+   const {correct,attempts}=tracker.get(id);
+   score.textContent=correct+' / '+attempts;
+   score.setAttribute('aria-label',prefs.skill+' · '+correct+' correct out of '+attempts+' attempts');
+  }
+  $('vocabStats').textContent=count+' words · Correct / Attempts';
+  $('vocabReferenceNote').hidden=study.canSave;
+  reset.title='Reset '+prefs.skill+' progress across both scripts';
+  if(follow){
+   const rect=rows.get(follow.id).row.getBoundingClientRect();
+   const top=header.getBoundingClientRect().height+reference.querySelector('.sheet-switch').getBoundingClientRect().height;
+   window.scrollTo(0,window.scrollY+rect.top+rect.height/2-(window.innerHeight+top)/2);
+  }
+ }
+ for(const radio of radios)radio.onchange=()=>{
+  if(!radio.checked)return;
+  disarmAction();highlight=null;prefs.reference=radio.value;study.saveSettings();
+  showReference();window.scrollTo(0,0);
+ };
+ function fitVocabulary(){
+  if(practice.hidden||window.visualViewport?.scale>1.01)return;
+  const height=Math.min(window.innerHeight,window.visualViewport?.height||window.innerHeight);
+  practice.classList.toggle('compact',height<=650);
+ }
+ window.addEventListener('resize',fitVocabulary);
+ window.visualViewport?.addEventListener('resize',fitVocabulary);
+ function renderPractice(focus=false){
+  const s=study.session||study.start();
+  const recall=prefs.skill==='recall',total=s.words.length;
+  const complete=total>0&&s.current===-1,answer=s.result;
+  const word=s.words[s.current];
+  const mastered=s.mastered.size;
+  $('vocabScripts').textContent=scriptName[prefs.script];
+  const length=availableLength(prefs.length,vocabularyPool(prefs.script).length);
+  const lengthLabel=length==='all'?'All ('+total+')':length+' words';
+  $('vocabLengthLabel').textContent=lengthLabel;
+  summary.setAttribute('aria-label','Scripts and session length. '+scriptName[prefs.script]+', '+lengthLabel);
+  summary.title='Choose scripts and session length';
+  $('vocabScore').textContent=mastered+' / '+s.attempts;
+  $('vocabScore').setAttribute('aria-label',mastered+' correct out of '+s.attempts+' attempts');
+  $('vocabCount').textContent=mastered+' / '+total+' words';
+  $('vocabFill').style.width=(total?100*mastered/total:0)+'%';
+  $('vocabPracticeNote').hidden=study.canSave;
+  $('vocabEmpty').hidden=!!total;
+  $('vocabExercise').hidden=!word;
+  $('vocabSkipRow').hidden=!word||!!answer;
+  $('vocabComplete').hidden=!complete;
+  $('vocabFeedback').hidden=!answer;
+  restart.disabled=!total;
+  if(complete){
+   $('vocabSummaryText').textContent='You got all '+total+' words right in '+s.attempts+' attempts.';
+  }
+  if(answer){
+   $('vocabOutcome').textContent=answer.skipped?'Skipped':answer.correct?'Correct':'Incorrect';
+   $('vocabFeedback').classList.toggle('missed',!answer.correct);
+   $('vocabKana').textContent=answer.word.kana;
+   $('vocabReading').textContent=answer.word.romaji;
+   $('vocabMeaning').textContent=answer.word.meaning;
+   nextButton.hidden=complete;
+  }
+  fitVocabulary();
+  if(!word)return;
+  $('vocabCue').textContent=recall?'Recall in '+wordScript(word):'Choose the meaning';
+  const prompt=$('vocabPrompt');
+  prompt.lang=recall?'en':'ja';
+  prompt.textContent=recall?word.meaning:word.kana;
+  $('vocabNotice').textContent=s.notice;
+  $('vocabEntry').hidden=!recall;choices.hidden=recall;
+  if(recall){
+   input.readOnly=!!answer;check.disabled=!!answer;
+   input.value=answer?.skipped?'':s.draft;
+   input.placeholder=answer?.skipped?'Skipped':'Kana or romaji';
+   if(answer&&!answer.correct&&!answer.skipped)input.setAttribute('aria-invalid','true');
+   else input.removeAttribute('aria-invalid');
+   if(focus&&!answer)input.focus({preventScroll:true});
+  }else{
+   choices.replaceChildren();
+   for(const meaning of s.choices){
+    const option=document.createElement('button');
+    option.type='button';option.textContent=meaning;option.disabled=!!answer;
+    if(answer){
+     if(meaning===word.meaning)option.className='right';
+     else if(meaning===answer.value)option.className='wrong';
+    }
+    choices.append(option);
+   }
+  }
+ }
+ function submit(value,skip=false){
+  if(practice.hidden||menu.open||!study.session||study.session.result)return;
+  disarmAction();
+  if(!study.answer(value,skip)){
+   $('vocabNotice').textContent=study.session.notice;
+   if(prefs.skill==='recall'){input.focus({preventScroll:true});input.select();}
+   return;
+  }
+  renderPractice();
+  // A second Enter must not start over when the last answer is graded.
+  (study.session.current===-1?$('vocabComplete'):nextButton).focus({preventScroll:true});
+ }
+ choices.addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if(button&&!button.disabled)submit(button.textContent);
+ });
+ input.oninput=()=>{
+  if(!input.readOnly&&study.session){
+   study.session.draft=input.value;study.session.notice='';$('vocabNotice').textContent='';
+  }
+ };
+ // Handle Check directly in embedded previews. Leave IME composition Enter alone.
+ check.onclick=()=>submit(input.value);
+ input.addEventListener('keydown',event=>{
+  if(event.key!=='Enter'||event.isComposing||event.keyCode===229)return;
+  event.preventDefault();
+  if(!event.repeat&&!input.readOnly)submit(input.value);
+ });
+ $('vocabEntry').onsubmit=event=>{event.preventDefault();if(!input.readOnly)submit(input.value);};
+ $('vocabSkip').onclick=()=>submit('',true);
+ function resume(){
+  disarmAction();renderPractice(true);
+  if(prefs.skill==='recognition')choices.firstElementChild?.focus({preventScroll:true});
+ }
+ nextButton.onclick=()=>{study.next();resume();};
+ $('vocabNew').onclick=()=>{study.start();resume();};
+ practice.addEventListener('keydown',event=>{
+  if(event.key==='Enter'&&event.repeat&&event.target.closest('button'))event.preventDefault();
+ });
+ for(const picker of skillPickers){
+  for(const name of modes)picker.add(new Option(name,name.toLowerCase()));
+  picker.onchange=()=>{
+   prefs.skill=picker.value;study.saveSettings();highlight=null;
+   leave();show(practice.hidden?'reference':'practice',null);
+  };
+ }
+ // Both checkboxes and the preferred length are a single pending change.
+ // A temporary small pool should not erase the learner's preferred length.
+ let draft=null;
+ function refreshOptions(){
+  for(const filter of filters){
+   filter.checked=draft.script==='both'||draft.script===filter.value;
+   filter.disabled=filter.checked&&draft.script!=='both';
+  }
+  const count=vocabularyPool(draft.script).length;
+  for(const option of lengthPicker.options){
+   if(option.value==='all')option.textContent='All ('+count+')';
+   option.disabled=Number(option.value)>count;
+  }
+  lengthPicker.value=availableLength(draft.length,count);
+  $('vocabDone').disabled=!count;
+ }
+ function cancelSettings(){
+  draft=null;menu.open=false;
+ }
+ summary.onclick=event=>{
+  event.preventDefault();disarmAction();
+  if(menu.open){cancelSettings();return;}
+  draft={script:prefs.script,length:prefs.length};
+  refreshOptions();menu.open=true;menu.querySelector('.set-options').scrollTop=0;
+ };
+ for(const filter of filters)filter.onchange=()=>{
+  if(!draft)return;
+  const selected=filters.filter(item=>item.checked);
+  draft.script=selected.length===2?'both':selected[0]?.value||draft.script;
+  refreshOptions();
+ };
+ lengthPicker.onchange=()=>{if(draft)draft.length=lengthPicker.value;};
+ $('vocabDone').onclick=()=>{
+  if(!draft)return;
+  const changed=study.configure(draft.script,draft.length);
+  cancelSettings();summary.focus({preventScroll:true});
+  if(changed){
+   highlight=null;renderPractice(true);
+   $('announcement').textContent='New vocabulary session started.';
+  }
+ };
+ bindMenuDismissal(menu,summary,cancelSettings);
+ let pending=null,timer=0,until=0;
+ function disarmAction(){
+  clearTimeout(timer);pending=null;
+  reset.textContent='Reset '+prefs.skill;restart.textContent='Restart session';
+  reset.classList.remove('armed');restart.classList.remove('armed');
+ }
+ function confirm(button){
+  if(pending===button&&Date.now()<until){
+   disarmAction();highlight=null;
+   if(button===restart){
+    study.restart();renderPractice(true);
+    showToast('Session restarted. This session’s results have been undone.');
+   }else{
+    study.reset();showReference();
+    showToast((prefs.skill==='recall'?'Recall':'Recognition')+' progress reset for both scripts.');
+   }
+   return;
+  }
+  disarmAction();pending=button;until=Date.now()+3000;
+  button.textContent=button===reset?'Tap again to reset':'Tap again to restart';
+  button.classList.add('armed');timer=setTimeout(disarmAction,3000);
+ }
+ reset.onclick=()=>confirm(reset);restart.onclick=()=>confirm(restart);
+ function leave(){
+  cancelSettings();disarmAction();
+ }
+ function show(activity,previous){
+  for(const picker of skillPickers)picker.value=prefs.skill;
+  disarmAction();
+  if(activity==='practice'){renderPractice(true);return;}
+  const s=study.session;
+  const follow=previous==='practice'&&s?(s.words[s.current]||s.result?.word):null;
+  showReference(follow);
+ }
+ return {leave,show};
 }
 
 /* QR encoder embedded from qrcode-terminal/vendor/QRCode.
@@ -3286,7 +3861,7 @@ $('nativeShare').onclick=async()=>{
 };
 
 buildSheet();renderSheet();activateMode();disarm();
-startNavigation([kanaSubject]);
+startNavigation([kanaSubject,vocabularySubject]);
 </script>
 </body>
 </html>
