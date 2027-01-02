@@ -1,2 +1,2 @@
 # kana-brush
-A Japanese handwriting practice tool
+A minimalist Japanese learning tool
