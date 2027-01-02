@@ -434,7 +434,7 @@ const HIRAGANA=[
 ['shi','し','M38 15 C37 39 28 67 42 77 Q59 93 82 65','Make a single long downward curve that turns up toward the right.'],
 ['su','す','M15 33 Q49 33 87 28|M54 12 L55 52 C54 67 37 65 36 53 C35 40 56 38 61 53 Q68 71 47 88','Let the descending stroke make a small loop before sweeping down left.'],
 ['se','せ','M14 42 Q52 36 87 34|M66 14 L64 58 Q61 66 51 57|M33 23 L34 68 Q34 82 75 77','Keep both vertical strokes crossing the long horizontal line.'],
-['so','そ','M30 20 Q46 22 67 17 L39 43 Q63 38 81 39 C48 49 43 66 60 78 Q66 82 78 84','Keep the angled top and the lower open curve in the same overall shape.',['M28 18 L36 28|M66 17 L39 43 Q63 38 81 39 C48 49 43 66 60 78 Q66 82 78 84']],
+['so','そ','M30 20 Q46 22 67 17 L39 43 Q63 38 81 39 C48 49 43 66 60 78 Q66 82 78 84','After the zigzag, curve down to the left and finish to the right.',['M28 18 L36 28|M66 17 L39 43 Q63 38 81 39 C48 49 43 66 60 78 Q66 82 78 84','M36 19 Q49 19 63 16 L19 50 Q51 42 81 40 C42 54 24 79 72 84']],
 ['ta','た','M16 32 Q39 33 57 26|M39 14 Q32 51 18 80|M54 45 Q70 41 83 44|M55 65 C46 80 69 83 85 79','Keep the two short right-side strokes separate from the left cross.'],
 ['chi','ち','M20 34 Q47 34 77 26|M47 13 Q43 37 33 53 C61 34 87 54 73 71 Q62 83 42 85','Start with a crossbar and finish with a broad open curve on the right.'],
 ['tsu','つ','M17 40 C44 27 77 25 81 47 Q87 68 49 79','Use one broad arch that sweeps down and back left.'],
@@ -460,9 +460,9 @@ const HIRAGANA=[
 ['yo','よ','M52 13 L53 66 C52 84 29 86 25 73 C20 61 47 58 78 79|M53 34 Q67 34 78 28','Keep one rightward crossbar and a loop at the bottom of the vertical.'],
 ['ra','ら','M41 17 Q52 24 65 26|M34 35 L27 58 C44 45 77 42 79 60 Q80 77 46 85','Keep the top dash separate from the open curved lower stroke.'],
 ['ri','り','M30 18 Q24 39 31 55 L39 44|M66 14 C72 43 68 71 45 86','Make a short left stroke and a longer right stroke that curves down left.'],
-['ru','る','M24 25 L69 19 L39 48 C61 36 86 48 81 66 C77 81 48 87 43 75 C38 63 55 60 65 78','Include the small closed loop at the bottom, unlike ろ.'],
+['ru','る','M24 25 L69 19 L39 48 C61 36 86 48 81 66 C77 81 48 87 43 75 C38 63 55 60 65 78','Include the small closed loop at the bottom, unlike ろ.',['M25 19 L67 16 L19 54 C53 32 79 38 79 59 C79 81 45 92 39 79 C33 65 54 63 60 82']],
 ['re','れ','M31 15 L28 86|M16 37 Q36 32 45 25 L18 63 C36 44 65 16 72 40 L67 67 Q64 83 86 77','Finish with an open rightward tail, not the loop of ね.'],
-['ro','ろ','M24 25 L69 19 L39 48 C62 36 86 48 81 67 Q75 81 51 86','Finish with a broad open curve, without the bottom loop of る.'],
+['ro','ろ','M24 25 L69 19 L39 48 C62 36 86 48 81 67 Q75 81 51 86','Curve out to the right, then sweep left without making a loop.',['M25 19 L67 16 L19 54 C53 32 79 38 79 59 Q80 76 58 84']],
 ['wa','わ','M31 15 L28 86|M16 37 Q37 31 45 25 L19 63 C38 43 66 25 79 45 C91 64 75 77 57 81','Make the left cross and a broad open right-hand bowl, unlike ね.'],
 ['wo','を','M19 27 Q43 28 74 21|M47 13 Q40 38 25 48 C47 35 63 39 61 64|M82 39 C61 49 29 61 35 76 Q41 88 77 81','Use three strokes: the top bar, the small central bend, and the sweeping lower bowl.'],
 ['n','ん','M51 15 L23 75 C39 49 55 50 54 68 C52 91 76 85 85 59','Make one continuous stroke with a long descent and a rising right-hand finish.']
@@ -1105,6 +1105,29 @@ function judgeWord(d,boxes){
  }
  return {kind:'yes',title:'Looks right!',tip:'The small '+tsu+' marks the doubled '+d.double[0]+' in '+d.reading+'.'};
 }
+// The zigzag can be much wider in handwriting. Distinguish these one-stroke
+// forms by the lower third, starting from the higher endpoint in either direction.
+const zigzagKana=new Set(['そ','ろ','る']);
+function lowerCurveKana(stroke){
+ const s=stroke[0][1]<=stroke.at(-1)[1]?stroke:stroke.slice().reverse();
+ const {cy,h,w}=bounds([s]);
+ if(!w||!h)return null;
+ const tail=s.slice(s.findIndex(([,y])=>y>=cy+h/6));
+ const [endX,endY]=tail.at(-1);
+ const dx=(endX-tail[0][0])/w;
+ const returnWidth=(endX-Math.min(...tail.map(([x])=>x)))/w;
+ // る curls up and back down as it returns right. Ignore small pen flicks.
+ if(returnWidth>.12){
+  let bottom=tail[0][1];
+  for(const [,y] of tail){
+   bottom=Math.max(bottom,y);
+   if(Math.min(bottom,endY)-y>.07*h)return 'る';
+  }
+ }
+ if(dx>.12)return 'そ';
+ if(dx<-.08&&returnWidth<.06)return 'ろ';
+ return null;
+}
 function judgeKana(d,strokes){
  const counts=[...new Set(d.strokeCounts)];
  if(!counts.includes(strokes.length)){
@@ -1140,7 +1163,13 @@ function judgeKana(d,strokes){
    return {kind:'no',title:'Check the mark’s position',tip:d.tip};
  }
  const user=norm(strokes);
- const cost=item=>Math.min(...modelsFor(item).map(v=>compare(user,v.normal)));
+ const ending=user.length===1&&zigzagKana.has(d.kana)?lowerCurveKana(user[0]):null;
+ const cost=item=>{
+  const shape=Math.min(...modelsFor(item).map(v=>compare(user,v.normal)));
+  // Penalise a conflicting finish only within the trio. An ambiguous
+  // curve leaves the ordinary template scores unchanged.
+  return ending&&zigzagKana.has(item.kana)&&ending!==item.kana?shape+.06:shape;
+ };
  const score=cost(d);
  let nearest=null,rival=Infinity;
  for(const other of DATA){
